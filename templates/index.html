@@ -3097,12 +3097,28 @@
       }
     });
 
-    // Initial render
+    // Initial render (supports optional ?view=hero|story|dashboard&tab=...&theme=...)
     renderAprioriTable(currentRules);
     renderLeaderboardTable(currentLeaderboard);
-    const savedTheme = localStorage.getItem('hc_dashboard_theme') || 'light';
+    const urlParams = new URLSearchParams(window.location.search);
+    const savedTheme = urlParams.get('theme') || localStorage.getItem('hc_dashboard_theme') || 'light';
     applyTheme(savedTheme);
-    startHeroParticles();
+    const initView = urlParams.get('view');
+    const initTab = urlParams.get('tab');
+    const initPreset = urlParams.get('preset');
+    if (initView && ['hero', 'story', 'dashboard'].includes(initView)) {
+      showView(initView);
+    } else {
+      startHeroParticles();
+    }
+    if (initTab && ['overview', 'patterns', 'evaluation', 'predictor', 'methodology'].includes(initTab)) {
+      activateTab(initTab);
+    }
+    if (initPreset === 'high') {
+      setTimeout(() => document.getElementById('preset-high').click(), 120);
+    } else if (initPreset === 'low') {
+      setTimeout(() => document.getElementById('preset-low').click(), 120);
+    }
   </script>
 </body>
 
