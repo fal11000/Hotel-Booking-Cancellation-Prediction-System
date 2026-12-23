@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="gold">
 
 <head>
   <meta charset="UTF-8" />
@@ -1934,9 +1934,9 @@
     const validThemes = ['light', 'hotel', 'ocean', 'sunset', 'dark', 'gold', 'emerald'];
 
     function applyTheme(themeName) {
-      const resolvedTheme = validThemes.includes(themeName) ? themeName : 'light';
+      const resolvedTheme = validThemes.includes(themeName) ? themeName : 'gold';
       document.documentElement.setAttribute('data-theme', resolvedTheme);
-      localStorage.setItem('hc_dashboard_theme', resolvedTheme);
+      localStorage.setItem('hc_dashboard_theme_v2', resolvedTheme);
 
       document.querySelectorAll('.theme-btn').forEach((btn) => {
         const isSelected = btn.dataset.themeChoice === resolvedTheme;
@@ -2685,7 +2685,7 @@
       if (riskTier === 'high') barColor = '#f43f5e';
       else if (riskTier === 'medium') barColor = '#f59e0b';
 
-      const activeTheme = document.documentElement.getAttribute('data-theme') || 'light';
+      const activeTheme = document.documentElement.getAttribute('data-theme') || 'gold';
       const isDark = ['dark', 'gold', 'emerald'].includes(activeTheme);
 
       Plotly.newPlot('chart-risk-gauge', [{
@@ -2899,10 +2899,10 @@
     }
 
     function updateHeroParticlePalette() {
-      const activeTheme = document.documentElement.getAttribute('data-theme') || 'light';
+      const activeTheme = document.documentElement.getAttribute('data-theme') || 'gold';
       heroIsDarkMode = ['dark', 'gold', 'emerald'].includes(activeTheme);
       const t = getThemeStyle();
-      heroParticleRgb = hexToRgbTuple(t.barLine || t.accent || '#6366f1');
+      heroParticleRgb = hexToRgbTuple(t.barLine || t.accent || '#f59e0b');
     }
 
     function resizeHeroCanvas() {
@@ -3101,7 +3101,7 @@
     renderAprioriTable(currentRules);
     renderLeaderboardTable(currentLeaderboard);
     const urlParams = new URLSearchParams(window.location.search);
-    const savedTheme = urlParams.get('theme') || localStorage.getItem('hc_dashboard_theme') || 'light';
+    const savedTheme = urlParams.get('theme') || localStorage.getItem('hc_dashboard_theme_v2') || 'gold';
     applyTheme(savedTheme);
     const initView = urlParams.get('view');
     const initTab = urlParams.get('tab');
