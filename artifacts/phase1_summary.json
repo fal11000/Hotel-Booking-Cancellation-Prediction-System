@@ -1,0 +1,68 @@
+{
+  "dataset_source": "data/hotel_bookings.csv",
+  "cleaned_dataset_path": "data/cleaned_hotel_bookings.csv",
+  "raw_row_count": 119390,
+  "raw_column_count": 32,
+  "cleaned_row_count": 87228,
+  "cleaned_column_count": 36,
+  "rows_dropped": 32162,
+  "rows_dropped_by_reason": {
+    "zero_guests_adults_children_babies_eq_0": 180,
+    "negative_adr_lt_0": 1,
+    "extreme_adr_gt_5000": 1,
+    "exact_duplicates": 31980
+  },
+  "leakage_columns_removed": [
+    "reservation_status",
+    "reservation_status_date"
+  ],
+  "engineered_features_added": [
+    "total_guests",
+    "total_nights",
+    "room_changed",
+    "prev_cancel_ratio",
+    "expected_revenue",
+    "lead_time_group"
+  ],
+  "overall_cancellation_rate_pct": 27.5233,
+  "canceled_booking_count": 24008,
+  "not_canceled_booking_count": 63220,
+  "total_expected_revenue_at_risk": 11478642.98,
+  "lead_time_group_summary": {
+    "0-7 days": {
+      "bookings": 18203,
+      "cancellations": 1532,
+      "cancellation_rate_pct": 8.42,
+      "expected_revenue_at_risk": 385212.81
+    },
+    "8-30 days": {
+      "bookings": 16326,
+      "cancellations": 4145,
+      "cancellation_rate_pct": 25.39,
+      "expected_revenue_at_risk": 1767350.55
+    },
+    "31-90 days": {
+      "bookings": 22719,
+      "cancellations": 7279,
+      "cancellation_rate_pct": 32.04,
+      "expected_revenue_at_risk": 3305095.17
+    },
+    "91-180 days": {
+      "bookings": 18224,
+      "cancellations": 6380,
+      "cancellation_rate_pct": 35.01,
+      "expected_revenue_at_risk": 3462951.05
+    },
+    "180+ days": {
+      "bookings": 11756,
+      "cancellations": 4672,
+      "cancellation_rate_pct": 39.74,
+      "expected_revenue_at_risk": 2558033.4
+    }
+  },
+  "artifacts_generated": [
+    "artifacts/missing_values_audit.png",
+    "artifacts/lead_time_risk_curve.png",
+    "artifacts/phase1_summary.json"
+  ]
+}

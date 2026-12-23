@@ -1,0 +1,274 @@
+{
+  "monthly_seasonality": [
+    {
+      "month": "Jan",
+      "full_month": "January",
+      "bookings": 4685,
+      "cancellation_rate_pct": 22.13,
+      "avg_adr": 70.16,
+      "avg_lead_time": 34.5,
+      "revenue_at_risk_m": 0.37
+    },
+    {
+      "month": "Feb",
+      "full_month": "February",
+      "bookings": 6083,
+      "cancellation_rate_pct": 23.21,
+      "avg_adr": 74.86,
+      "avg_lead_time": 35.2,
+      "revenue_at_risk_m": 0.45
+    },
+    {
+      "month": "Mar",
+      "full_month": "March",
+      "bookings": 7487,
+      "cancellation_rate_pct": 24.42,
+      "avg_adr": 81.16,
+      "avg_lead_time": 53.5,
+      "revenue_at_risk_m": 0.63
+    },
+    {
+      "month": "Apr",
+      "full_month": "April",
+      "bookings": 7900,
+      "cancellation_rate_pct": 30.46,
+      "avg_adr": 103.7,
+      "avg_lead_time": 75.9,
+      "revenue_at_risk_m": 0.98
+    },
+    {
+      "month": "May",
+      "full_month": "May",
+      "bookings": 8344,
+      "cancellation_rate_pct": 29.27,
+      "avg_adr": 111.31,
+      "avg_lead_time": 92.2,
+      "revenue_at_risk_m": 1.06
+    },
+    {
+      "month": "Jun",
+      "full_month": "June",
+      "bookings": 7756,
+      "cancellation_rate_pct": 30.34,
+      "avg_adr": 119.86,
+      "avg_lead_time": 104.0,
+      "revenue_at_risk_m": 1.2
+    },
+    {
+      "month": "Jul",
+      "full_month": "July",
+      "bookings": 10043,
+      "cancellation_rate_pct": 31.82,
+      "avg_adr": 135.71,
+      "avg_lead_time": 112.0,
+      "revenue_at_risk_m": 2.06
+    },
+    {
+      "month": "Aug",
+      "full_month": "August",
+      "bookings": 11242,
+      "cancellation_rate_pct": 32.22,
+      "avg_adr": 151.06,
+      "avg_lead_time": 102.8,
+      "revenue_at_risk_m": 2.63
+    },
+    {
+      "month": "Sep",
+      "full_month": "September",
+      "bookings": 6682,
+      "cancellation_rate_pct": 24.56,
+      "avg_adr": 112.21,
+      "avg_lead_time": 94.3,
+      "revenue_at_risk_m": 0.72
+    },
+    {
+      "month": "Oct",
+      "full_month": "October",
+      "bookings": 6921,
+      "cancellation_rate_pct": 23.72,
+      "avg_adr": 90.32,
+      "avg_lead_time": 83.0,
+      "revenue_at_risk_m": 0.56
+    },
+    {
+      "month": "Nov",
+      "full_month": "November",
+      "bookings": 4973,
+      "cancellation_rate_pct": 21.15,
+      "avg_adr": 72.97,
+      "avg_lead_time": 47.7,
+      "revenue_at_risk_m": 0.33
+    },
+    {
+      "month": "Dec",
+      "full_month": "December",
+      "bookings": 5112,
+      "cancellation_rate_pct": 26.94,
+      "avg_adr": 81.74,
+      "avg_lead_time": 59.1,
+      "revenue_at_risk_m": 0.49
+    }
+  ],
+  "special_requests_impact": [
+    {
+      "requests_label": "0 Requests",
+      "requests_num": 0,
+      "bookings": 43787,
+      "cancellation_rate_pct": 33.25,
+      "avg_adr": 99.77,
+      "revenue_at_risk_m": 6.75
+    },
+    {
+      "requests_label": "1 Request",
+      "requests_num": 1,
+      "bookings": 28976,
+      "cancellation_rate_pct": 22.44,
+      "avg_adr": 109.79,
+      "revenue_at_risk_m": 3.23
+    },
+    {
+      "requests_label": "2 Requests",
+      "requests_num": 2,
+      "bookings": 11795,
+      "cancellation_rate_pct": 21.32,
+      "avg_adr": 118.7,
+      "revenue_at_risk_m": 1.28
+    },
+    {
+      "requests_label": "3 Requests",
+      "requests_num": 3,
+      "bookings": 2314,
+      "cancellation_rate_pct": 17.11,
+      "avg_adr": 125.23,
+      "revenue_at_risk_m": 0.2
+    },
+    {
+      "requests_label": "4+ Requests",
+      "requests_num": 4,
+      "bookings": 356,
+      "cancellation_rate_pct": 10.11,
+      "avg_adr": 130.98,
+      "revenue_at_risk_m": 0.02
+    }
+  ],
+  "hotel_room_impact": [
+    {
+      "hotel": "City Hotel",
+      "room_changed": 0,
+      "room_status": "Same Room Assigned",
+      "bookings": 47293,
+      "cancellation_rate_pct": 33.24,
+      "avg_adr": 112.43,
+      "revenue_at_risk_m": 6.53
+    },
+    {
+      "hotel": "City Hotel",
+      "room_changed": 1,
+      "room_status": "Room Upgraded / Changed",
+      "bookings": 5980,
+      "cancellation_rate_pct": 5.25,
+      "avg_adr": 101.25,
+      "revenue_at_risk_m": 0.08
+    },
+    {
+      "hotel": "Resort Hotel",
+      "room_changed": 0,
+      "room_status": "Same Room Assigned",
+      "bookings": 26946,
+      "cancellation_rate_pct": 28.47,
+      "avg_adr": 106.43,
+      "revenue_at_risk_m": 4.8
+    },
+    {
+      "hotel": "Resort Hotel",
+      "room_changed": 1,
+      "room_status": "Room Upgraded / Changed",
+      "bookings": 7009,
+      "cancellation_rate_pct": 4.31,
+      "avg_adr": 70.75,
+      "revenue_at_risk_m": 0.07
+    }
+  ],
+  "top_countries_risk": [
+    {
+      "code": "PRT",
+      "label": "Portugal (PRT)",
+      "bookings": 27354,
+      "cancellation_rate_pct": 35.76,
+      "avg_adr": 95.97,
+      "avg_lead_time": 65.2,
+      "avg_nights": 3.1,
+      "revenue_at_risk_m": 4.22
+    },
+    {
+      "code": "GBR",
+      "label": "UK (GBR)",
+      "bookings": 10423,
+      "cancellation_rate_pct": 19.03,
+      "avg_adr": 97.75,
+      "avg_lead_time": 117.5,
+      "avg_nights": 4.9,
+      "revenue_at_risk_m": 1.0
+    },
+    {
+      "code": "FRA",
+      "label": "France (FRA)",
+      "bookings": 8823,
+      "cancellation_rate_pct": 19.63,
+      "avg_adr": 112.7,
+      "avg_lead_time": 74.2,
+      "avg_nights": 3.6,
+      "revenue_at_risk_m": 0.86
+    },
+    {
+      "code": "ESP",
+      "label": "Spain (ESP)",
+      "bookings": 7244,
+      "cancellation_rate_pct": 25.7,
+      "avg_adr": 122.41,
+      "avg_lead_time": 52.2,
+      "avg_nights": 3.1,
+      "revenue_at_risk_m": 0.95
+    },
+    {
+      "code": "DEU",
+      "label": "Germany (DEU)",
+      "bookings": 5385,
+      "cancellation_rate_pct": 19.55,
+      "avg_adr": 105.98,
+      "avg_lead_time": 105.1,
+      "avg_nights": 3.8,
+      "revenue_at_risk_m": 0.49
+    },
+    {
+      "code": "ITA",
+      "label": "Italy (ITA)",
+      "bookings": 3061,
+      "cancellation_rate_pct": 35.12,
+      "avg_adr": 116.25,
+      "avg_lead_time": 83.3,
+      "avg_nights": 3.4,
+      "revenue_at_risk_m": 0.47
+    },
+    {
+      "code": "IRL",
+      "label": "Ireland (IRL)",
+      "bookings": 3015,
+      "cancellation_rate_pct": 22.16,
+      "avg_adr": 100.56,
+      "avg_lead_time": 114.3,
+      "avg_nights": 5.2,
+      "revenue_at_risk_m": 0.36
+    },
+    {
+      "code": "BEL",
+      "label": "Belgium (BEL)",
+      "bookings": 2081,
+      "cancellation_rate_pct": 19.75,
+      "avg_adr": 115.38,
+      "avg_lead_time": 94.3,
+      "avg_nights": 3.7,
+      "revenue_at_risk_m": 0.2
+    }
+  ]
+}

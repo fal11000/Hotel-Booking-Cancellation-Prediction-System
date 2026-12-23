@@ -1,0 +1,542 @@
+{
+  "dataset_rows": 87228,
+  "optimal_k": 6,
+  "kmeans_features": [
+    "lead_time",
+    "adr",
+    "total_nights",
+    "total_guests",
+    "previous_cancellations",
+    "total_of_special_requests"
+  ],
+  "kmeans_evaluation": [
+    {
+      "k": 2,
+      "inertia": 438780.93,
+      "silhouette_score": 0.2242
+    },
+    {
+      "k": 3,
+      "inertia": 379991.33,
+      "silhouette_score": 0.2343
+    },
+    {
+      "k": 4,
+      "inertia": 328082.35,
+      "silhouette_score": 0.2357
+    },
+    {
+      "k": 5,
+      "inertia": 292606.01,
+      "silhouette_score": 0.2079
+    },
+    {
+      "k": 6,
+      "inertia": 268233.64,
+      "silhouette_score": 0.2546
+    },
+    {
+      "k": 7,
+      "inertia": 249832.23,
+      "silhouette_score": 0.1796
+    },
+    {
+      "k": 8,
+      "inertia": 235488.1,
+      "silhouette_score": 0.2028
+    }
+  ],
+  "cluster_personas": [
+    {
+      "cluster_id": 4,
+      "persona_name": "Far-Advance Speculative Bookers",
+      "booking_count": 13194,
+      "cancellation_rate_pct": 39.81,
+      "avg_lead_time": 221.33,
+      "avg_adr": 95.48,
+      "avg_total_nights": 3.9,
+      "avg_total_guests": 1.97,
+      "avg_revenue_at_risk_per_booking": 156.28,
+      "total_revenue_at_risk": 2061945.04
+    },
+    {
+      "cluster_id": 0,
+      "persona_name": "High-ADR Group & Family Travelers",
+      "booking_count": 12748,
+      "cancellation_rate_pct": 38.12,
+      "avg_lead_time": 69.51,
+      "avg_adr": 184.85,
+      "avg_total_nights": 3.64,
+      "avg_total_guests": 3.02,
+      "avg_revenue_at_risk_per_booking": 282.63,
+      "total_revenue_at_risk": 3603008.46
+    },
+    {
+      "cluster_id": 5,
+      "persona_name": "Serial Repeat Cancelers (Outlier)",
+      "booking_count": 39,
+      "cancellation_rate_pct": 33.33,
+      "avg_lead_time": 72.15,
+      "avg_adr": 73.8,
+      "avg_total_nights": 2.38,
+      "avg_total_guests": 1.87,
+      "avg_revenue_at_risk_per_booking": 51.69,
+      "total_revenue_at_risk": 2016.1
+    },
+    {
+      "cluster_id": 3,
+      "persona_name": "Extended-Stay Vacationers",
+      "booking_count": 8450,
+      "cancellation_rate_pct": 29.82,
+      "avg_lead_time": 114.07,
+      "avg_adr": 92.56,
+      "avg_total_nights": 9.18,
+      "avg_total_guests": 1.98,
+      "avg_revenue_at_risk_per_booking": 293.28,
+      "total_revenue_at_risk": 2478178.57
+    },
+    {
+      "cluster_id": 2,
+      "persona_name": "Last-Minute Short-Stay Travelers",
+      "booking_count": 40926,
+      "cancellation_rate_pct": 22.24,
+      "avg_lead_time": 33.02,
+      "avg_adr": 86.56,
+      "avg_total_nights": 2.46,
+      "avg_total_guests": 1.72,
+      "avg_revenue_at_risk_per_booking": 58.4,
+      "total_revenue_at_risk": 2389997.35
+    },
+    {
+      "cluster_id": 1,
+      "persona_name": "Engaged High-Request Planners",
+      "booking_count": 11871,
+      "cancellation_rate_pct": 19.04,
+      "avg_lead_time": 71.71,
+      "avg_adr": 113.07,
+      "avg_total_nights": 3.4,
+      "avg_total_guests": 2.13,
+      "avg_revenue_at_risk_per_booking": 79.48,
+      "total_revenue_at_risk": 943497.46
+    }
+  ],
+  "hierarchical_clustering": {
+    "sample_size": 500,
+    "best_linkage_by_cophenetic": "average",
+    "linkage_comparison": [
+      {
+        "linkage_method": "ward",
+        "cophenetic_correlation": 0.4663,
+        "silhouette_score": 0.1745
+      },
+      {
+        "linkage_method": "complete",
+        "cophenetic_correlation": 0.5437,
+        "silhouette_score": 0.1534
+      },
+      {
+        "linkage_method": "average",
+        "cophenetic_correlation": 0.7541,
+        "silhouette_score": 0.3139
+      }
+    ]
+  },
+  "top_apriori_rules": [
+    {
+      "rank": 1,
+      "antecedents": [
+        "Channel_TA/TO",
+        "LeadTime_180+ days",
+        "Room_Same",
+        "Segment_Online TA"
+      ],
+      "consequent": "Canceled",
+      "support": 0.0371,
+      "confidence": 0.544,
+      "lift": 1.9766
+    },
+    {
+      "rank": 2,
+      "antecedents": [
+        "Channel_TA/TO",
+        "Deposit_No Deposit",
+        "LeadTime_180+ days",
+        "Room_Same",
+        "Segment_Online TA"
+      ],
+      "consequent": "Canceled",
+      "support": 0.037,
+      "confidence": 0.5437,
+      "lift": 1.9753
+    },
+    {
+      "rank": 3,
+      "antecedents": [
+        "LeadTime_180+ days",
+        "Room_Same",
+        "Segment_Online TA"
+      ],
+      "consequent": "Canceled",
+      "support": 0.0371,
+      "confidence": 0.5435,
+      "lift": 1.9745
+    },
+    {
+      "rank": 4,
+      "antecedents": [
+        "Deposit_No Deposit",
+        "LeadTime_180+ days",
+        "Room_Same",
+        "Segment_Online TA"
+      ],
+      "consequent": "Canceled",
+      "support": 0.0371,
+      "confidence": 0.5431,
+      "lift": 1.9732
+    },
+    {
+      "rank": 5,
+      "antecedents": [
+        "Channel_TA/TO",
+        "LeadTime_180+ days",
+        "Segment_Online TA"
+      ],
+      "consequent": "Canceled",
+      "support": 0.0375,
+      "confidence": 0.5187,
+      "lift": 1.8846
+    },
+    {
+      "rank": 6,
+      "antecedents": [
+        "Channel_TA/TO",
+        "Deposit_No Deposit",
+        "LeadTime_180+ days",
+        "Segment_Online TA"
+      ],
+      "consequent": "Canceled",
+      "support": 0.0374,
+      "confidence": 0.5182,
+      "lift": 1.8829
+    },
+    {
+      "rank": 7,
+      "antecedents": [
+        "LeadTime_180+ days",
+        "Segment_Online TA"
+      ],
+      "consequent": "Canceled",
+      "support": 0.0375,
+      "confidence": 0.5182,
+      "lift": 1.8828
+    },
+    {
+      "rank": 8,
+      "antecedents": [
+        "Deposit_No Deposit",
+        "LeadTime_180+ days",
+        "Segment_Online TA"
+      ],
+      "consequent": "Canceled",
+      "support": 0.0375,
+      "confidence": 0.5177,
+      "lift": 1.8811
+    },
+    {
+      "rank": 9,
+      "antecedents": [
+        "Channel_TA/TO",
+        "LeadTime_91-180 days",
+        "Room_Same",
+        "Segment_Online TA"
+      ],
+      "consequent": "Canceled",
+      "support": 0.0582,
+      "confidence": 0.4637,
+      "lift": 1.6846
+    },
+    {
+      "rank": 10,
+      "antecedents": [
+        "Channel_TA/TO",
+        "Deposit_No Deposit",
+        "LeadTime_91-180 days",
+        "Room_Same",
+        "Segment_Online TA"
+      ],
+      "consequent": "Canceled",
+      "support": 0.0581,
+      "confidence": 0.4634,
+      "lift": 1.6835
+    }
+  ],
+  "pca_summary": {
+    "features": [
+      "lead_time",
+      "adr",
+      "total_guests",
+      "total_nights",
+      "room_changed",
+      "prev_cancel_ratio",
+      "total_of_special_requests",
+      "expected_revenue",
+      "booking_changes",
+      "days_in_waiting_list",
+      "previous_cancellations",
+      "previous_bookings_not_canceled",
+      "required_car_parking_spaces"
+    ],
+    "components_for_90pct_variance": 10,
+    "cumulative_variance_at_90pct_cutoff": 0.918,
+    "explained_variance_ratios": [
+      0.184517,
+      0.12505,
+      0.10204,
+      0.087703,
+      0.080064,
+      0.07249,
+      0.072276,
+      0.068566,
+      0.067383,
+      0.057948,
+      0.043938,
+      0.031538,
+      0.006488
+    ],
+    "cumulative_explained_variance": [
+      0.184517,
+      0.309567,
+      0.411608,
+      0.49931,
+      0.579374,
+      0.651864,
+      0.72414,
+      0.792706,
+      0.860089,
+      0.918036,
+      0.961974,
+      0.993512,
+      1.0
+    ]
+  },
+  "segment_channel_risk": [
+    {
+      "market_segment": "Online TA",
+      "distribution_channel": "TA/TO",
+      "bookings": 51254,
+      "cancellations": 18198,
+      "cancellation_rate_pct": 35.51,
+      "expected_revenue_at_risk": 9278699.98
+    },
+    {
+      "market_segment": "Offline TA/TO",
+      "distribution_channel": "TA/TO",
+      "bookings": 13699,
+      "cancellations": 2039,
+      "cancellation_rate_pct": 14.88,
+      "expected_revenue_at_risk": 811341.22
+    },
+    {
+      "market_segment": "Direct",
+      "distribution_channel": "Direct",
+      "bookings": 11467,
+      "cancellations": 1719,
+      "cancellation_rate_pct": 14.99,
+      "expected_revenue_at_risk": 924041.84
+    },
+    {
+      "market_segment": "Corporate",
+      "distribution_channel": "Corporate",
+      "bookings": 3893,
+      "cancellations": 478,
+      "cancellation_rate_pct": 12.28,
+      "expected_revenue_at_risk": 103217.07
+    },
+    {
+      "market_segment": "Groups",
+      "distribution_channel": "TA/TO",
+      "bookings": 3606,
+      "cancellations": 1128,
+      "cancellation_rate_pct": 31.28,
+      "expected_revenue_at_risk": 257762.71
+    },
+    {
+      "market_segment": "Groups",
+      "distribution_channel": "Corporate",
+      "bookings": 665,
+      "cancellations": 92,
+      "cancellation_rate_pct": 13.83,
+      "expected_revenue_at_risk": 27086.54
+    },
+    {
+      "market_segment": "Groups",
+      "distribution_channel": "Direct",
+      "bookings": 650,
+      "cancellations": 112,
+      "cancellation_rate_pct": 17.23,
+      "expected_revenue_at_risk": 30770.5
+    },
+    {
+      "market_segment": "Complementary",
+      "distribution_channel": "Direct",
+      "bookings": 539,
+      "cancellations": 66,
+      "cancellation_rate_pct": 12.24,
+      "expected_revenue_at_risk": 154.0
+    },
+    {
+      "market_segment": "Direct",
+      "distribution_channel": "TA/TO",
+      "bookings": 229,
+      "cancellations": 9,
+      "cancellation_rate_pct": 3.93,
+      "expected_revenue_at_risk": 4391.59
+    },
+    {
+      "market_segment": "Aviation",
+      "distribution_channel": "Corporate",
+      "bookings": 216,
+      "cancellations": 44,
+      "cancellation_rate_pct": 20.37,
+      "expected_revenue_at_risk": 13970.0
+    },
+    {
+      "market_segment": "Corporate",
+      "distribution_channel": "TA/TO",
+      "bookings": 154,
+      "cancellations": 17,
+      "cancellation_rate_pct": 11.04,
+      "expected_revenue_at_risk": 5161.0
+    },
+    {
+      "market_segment": "Corporate",
+      "distribution_channel": "Direct",
+      "bookings": 153,
+      "cancellations": 14,
+      "cancellation_rate_pct": 9.15,
+      "expected_revenue_at_risk": 2037.18
+    },
+    {
+      "market_segment": "Online TA",
+      "distribution_channel": "GDS",
+      "bookings": 136,
+      "cancellations": 28,
+      "cancellation_rate_pct": 20.59,
+      "expected_revenue_at_risk": 10705.86
+    },
+    {
+      "market_segment": "Online TA",
+      "distribution_channel": "Direct",
+      "bookings": 128,
+      "cancellations": 9,
+      "cancellation_rate_pct": 7.03,
+      "expected_revenue_at_risk": 2263.0
+    },
+    {
+      "market_segment": "Offline TA/TO",
+      "distribution_channel": "Corporate",
+      "bookings": 95,
+      "cancellations": 6,
+      "cancellation_rate_pct": 6.32,
+      "expected_revenue_at_risk": 1040.0
+    },
+    {
+      "market_segment": "Direct",
+      "distribution_channel": "Corporate",
+      "bookings": 81,
+      "cancellations": 8,
+      "cancellation_rate_pct": 9.88,
+      "expected_revenue_at_risk": 1256.8
+    },
+    {
+      "market_segment": "Complementary",
+      "distribution_channel": "Corporate",
+      "bookings": 78,
+      "cancellations": 12,
+      "cancellation_rate_pct": 15.38,
+      "expected_revenue_at_risk": 4.0
+    },
+    {
+      "market_segment": "Complementary",
+      "distribution_channel": "TA/TO",
+      "bookings": 75,
+      "cancellations": 7,
+      "cancellation_rate_pct": 9.33,
+      "expected_revenue_at_risk": 111.99
+    },
+    {
+      "market_segment": "Offline TA/TO",
+      "distribution_channel": "GDS",
+      "bookings": 44,
+      "cancellations": 8,
+      "cancellation_rate_pct": 18.18,
+      "expected_revenue_at_risk": 2143.6
+    },
+    {
+      "market_segment": "Online TA",
+      "distribution_channel": "Corporate",
+      "bookings": 34,
+      "cancellations": 6,
+      "cancellation_rate_pct": 17.65,
+      "expected_revenue_at_risk": 697.6
+    },
+    {
+      "market_segment": "Offline TA/TO",
+      "distribution_channel": "Direct",
+      "bookings": 16,
+      "cancellations": 3,
+      "cancellation_rate_pct": 18.75,
+      "expected_revenue_at_risk": 1084.0
+    },
+    {
+      "market_segment": "Aviation",
+      "distribution_channel": "TA/TO",
+      "bookings": 10,
+      "cancellations": 1,
+      "cancellation_rate_pct": 10.0,
+      "expected_revenue_at_risk": 95.0
+    },
+    {
+      "market_segment": "Direct",
+      "distribution_channel": "Undefined",
+      "bookings": 2,
+      "cancellations": 1,
+      "cancellation_rate_pct": 50.0,
+      "expected_revenue_at_risk": 24.0
+    },
+    {
+      "market_segment": "Undefined",
+      "distribution_channel": "Undefined",
+      "bookings": 2,
+      "cancellations": 2,
+      "cancellation_rate_pct": 100.0,
+      "expected_revenue_at_risk": 48.0
+    },
+    {
+      "market_segment": "Direct",
+      "distribution_channel": "GDS",
+      "bookings": 1,
+      "cancellations": 0,
+      "cancellation_rate_pct": 0.0,
+      "expected_revenue_at_risk": 0.0
+    },
+    {
+      "market_segment": "Online TA",
+      "distribution_channel": "Undefined",
+      "bookings": 1,
+      "cancellations": 1,
+      "cancellation_rate_pct": 100.0,
+      "expected_revenue_at_risk": 535.5
+    }
+  ],
+  "artifacts_generated": [
+    "artifacts/correlation_heatmap.png",
+    "artifacts/segment_channel_risk.png",
+    "artifacts/kmeans_elbow_silhouette.png",
+    "artifacts/hierarchical_dendrogram.png",
+    "artifacts/apriori_risk_rules.png",
+    "artifacts/pca_scree_plot.png",
+    "artifacts/pca_clusters_2d.png",
+    "artifacts/phase2_summary.json"
+  ]
+}

@@ -1,0 +1,242 @@
+{
+  "train_rows": 69782,
+  "test_rows": 17446,
+  "numerical_features": [
+    "lead_time",
+    "total_guests",
+    "total_nights",
+    "previous_cancellations",
+    "prev_cancel_ratio",
+    "room_changed",
+    "adr",
+    "total_of_special_requests",
+    "booking_changes",
+    "is_repeated_guest"
+  ],
+  "categorical_features": [
+    "hotel",
+    "deposit_type",
+    "reserved_room_type",
+    "market_segment",
+    "distribution_channel",
+    "customer_type"
+  ],
+  "leaderboard": [
+    {
+      "rank": 1,
+      "model": "Stacking Ensemble",
+      "train_accuracy": 0.8149,
+      "test_accuracy": 0.8091,
+      "precision": 0.723,
+      "recall": 0.4969,
+      "f1_score": 0.589,
+      "roc_auc": 0.8409,
+      "log_loss": 0.4262
+    },
+    {
+      "rank": 2,
+      "model": "HistGradientBoosting",
+      "train_accuracy": 0.8116,
+      "test_accuracy": 0.8064,
+      "precision": 0.7218,
+      "recall": 0.4825,
+      "f1_score": 0.5784,
+      "roc_auc": 0.8405,
+      "log_loss": 0.4221
+    },
+    {
+      "rank": 3,
+      "model": "Random Forest",
+      "train_accuracy": 0.8149,
+      "test_accuracy": 0.8082,
+      "precision": 0.7373,
+      "recall": 0.4711,
+      "f1_score": 0.5748,
+      "roc_auc": 0.838,
+      "log_loss": 0.4277
+    },
+    {
+      "rank": 4,
+      "model": "Decision Tree",
+      "train_accuracy": 0.8142,
+      "test_accuracy": 0.8008,
+      "precision": 0.7045,
+      "recall": 0.4756,
+      "f1_score": 0.5679,
+      "roc_auc": 0.816,
+      "log_loss": 0.6804
+    },
+    {
+      "rank": 5,
+      "model": "Logistic Regression",
+      "train_accuracy": 0.7871,
+      "test_accuracy": 0.788,
+      "precision": 0.7079,
+      "recall": 0.3911,
+      "f1_score": 0.5038,
+      "roc_auc": 0.7991,
+      "log_loss": 0.464
+    }
+  ],
+  "best_model": {
+    "name": "Stacking Ensemble",
+    "train_accuracy": 0.8149,
+    "test_accuracy": 0.8091,
+    "precision": 0.723,
+    "recall": 0.4969,
+    "f1_score": 0.589,
+    "roc_auc": 0.8409,
+    "log_loss": 0.4262,
+    "model_path": "models/best_cancellation_model.joblib",
+    "selection_reason": "Stacking Ensemble achieved the highest Test Accuracy (80.91%), highest ROC-AUC (0.8409), and highest F1-Score (0.589) with a minimal 0.58% train-test generalization gap."
+  },
+  "rejected_models": [
+    {
+      "model": "HistGradientBoosting",
+      "test_accuracy": 0.8064,
+      "roc_auc": 0.8405,
+      "f1_score": 0.5784,
+      "rejection_reason": "Strong single gradient-boosted model with low Log Loss, but edged out by the Stacking Ensemble on Test Accuracy, F1-Score, and ROC-AUC."
+    },
+    {
+      "model": "Random Forest",
+      "test_accuracy": 0.8082,
+      "roc_auc": 0.838,
+      "f1_score": 0.5748,
+      "rejection_reason": "Strong bagged ensemble with 80.82% Test Accuracy, yet achieved slightly lower ROC-AUC and F1-Score than the Stacking Ensemble."
+    },
+    {
+      "model": "Decision Tree",
+      "test_accuracy": 0.8008,
+      "roc_auc": 0.816,
+      "f1_score": 0.5679,
+      "rejection_reason": "Single decision tree yielded lower Test Accuracy (80.08%), lower ROC-AUC, and higher Log Loss than tree ensembles."
+    },
+    {
+      "model": "Logistic Regression",
+      "test_accuracy": 0.788,
+      "roc_auc": 0.7991,
+      "f1_score": 0.5038,
+      "rejection_reason": "Linear decision boundary cannot capture non-linear booking feature interactions, giving the lowest Test Accuracy (78.80%) and F1-Score."
+    }
+  ],
+  "regression_results": {
+    "target": "expected_revenue",
+    "features": [
+      "lead_time",
+      "total_guests",
+      "total_nights",
+      "adr",
+      "total_of_special_requests"
+    ],
+    "linear_regression": {
+      "model": "Multiple Linear Regression",
+      "mae": 80.7897,
+      "mse": 22665.5744,
+      "rmse": 150.5509,
+      "r2_score": 0.8357
+    },
+    "polynomial_regression_deg2": {
+      "model": "Polynomial Regression (degree=2)",
+      "mae": 0.0,
+      "mse": 0.0,
+      "rmse": 0.0,
+      "r2_score": 1.0
+    }
+  },
+  "top_features": [
+    {
+      "feature": "lead_time",
+      "importance": 0.1897
+    },
+    {
+      "feature": "total_of_special_requests",
+      "importance": 0.1281
+    },
+    {
+      "feature": "room_changed",
+      "importance": 0.0947
+    },
+    {
+      "feature": "market_segment_Online TA",
+      "importance": 0.0873
+    },
+    {
+      "feature": "adr",
+      "importance": 0.0713
+    },
+    {
+      "feature": "prev_cancel_ratio",
+      "importance": 0.0513
+    },
+    {
+      "feature": "total_nights",
+      "importance": 0.0435
+    },
+    {
+      "feature": "booking_changes",
+      "importance": 0.0384
+    },
+    {
+      "feature": "deposit_type_Non Refund",
+      "importance": 0.037
+    },
+    {
+      "feature": "deposit_type_No Deposit",
+      "importance": 0.0324
+    }
+  ],
+  "form_options": {
+    "hotel": [
+      "City Hotel",
+      "Resort Hotel"
+    ],
+    "deposit_type": [
+      "No Deposit",
+      "Non Refund",
+      "Refundable"
+    ],
+    "reserved_room_type": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E",
+      "F",
+      "G",
+      "H",
+      "L"
+    ],
+    "market_segment": [
+      "Aviation",
+      "Complementary",
+      "Corporate",
+      "Direct",
+      "Groups",
+      "Offline TA/TO",
+      "Online TA",
+      "Undefined"
+    ],
+    "distribution_channel": [
+      "Corporate",
+      "Direct",
+      "GDS",
+      "TA/TO",
+      "Undefined"
+    ],
+    "customer_type": [
+      "Contract",
+      "Group",
+      "Transient",
+      "Transient-Party"
+    ]
+  },
+  "artifacts_generated": [
+    "models/best_cancellation_model.joblib",
+    "artifacts/model_accuracy_comparison.png",
+    "artifacts/roc_auc_comparison.png",
+    "artifacts/best_model_confusion_matrix.png",
+    "artifacts/feature_importance.png",
+    "artifacts/phase3_summary.json"
+  ]
+}

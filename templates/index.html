@@ -1,0 +1,2999 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hotel Cancellation Intelligence &amp; Revenue Risk System</title>
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%234f46e5'/><text x='16' y='21' font-size='14' font-family='sans-serif' font-weight='bold' text-anchor='middle' fill='white'>HC</text></svg>" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root,
+    html[data-theme="light"] {
+      --bg-app: #f8fafc;
+      --bg-card: #ffffff;
+      --bg-subtle: #f1f5f9;
+      --bg-header: #ffffff;
+      --border-color: #e2e8f0;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --accent: #4f46e5;
+      --accent-hover: #4338ca;
+      --accent-soft: #eef2ff;
+      --accent-border: #c7d2fe;
+      --accent-text: #4338ca;
+      --plot-grid: #f1f5f9;
+      --plot-bar-fill: #e0e7ff;
+      --plot-bar-line: #6366f1;
+      --win-row: rgba(16, 185, 129, 0.12);
+    }
+
+    html[data-theme="dark"] {
+      --bg-app: #0b1120;
+      --bg-card: #111827;
+      --bg-subtle: #1e293b;
+      --bg-header: #0f172a;
+      --border-color: #1f2937;
+      --text-primary: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --accent: #6366f1;
+      --accent-hover: #818cf8;
+      --accent-soft: rgba(99, 102, 241, 0.18);
+      --accent-border: rgba(99, 102, 241, 0.45);
+      --accent-text: #a5b4fc;
+      --plot-grid: #1e293b;
+      --plot-bar-fill: rgba(99, 102, 241, 0.25);
+      --plot-bar-line: #818cf8;
+      --win-row: rgba(16, 185, 129, 0.16);
+    }
+
+    html[data-theme="hotel"] {
+      --bg-app: #f7f6f2;
+      --bg-card: #ffffff;
+      --bg-subtle: #f1efe8;
+      --bg-header: #ffffff;
+      --border-color: #e5e0d5;
+      --text-primary: #1c1917;
+      --text-secondary: #44403c;
+      --text-muted: #78716c;
+      --accent: #0f766e;
+      --accent-hover: #0d9488;
+      --accent-soft: #f0fdfa;
+      --accent-border: #99f6e4;
+      --accent-text: #0f766e;
+      --plot-grid: #f1efe8;
+      --plot-bar-fill: #ccfbf1;
+      --plot-bar-line: #0d9488;
+      --win-row: rgba(16, 185, 129, 0.12);
+    }
+
+    html[data-theme="ocean"] {
+      --bg-app: #f0f7ff;
+      --bg-card: #ffffff;
+      --bg-subtle: #e0f2fe;
+      --bg-header: #ffffff;
+      --border-color: #bae6fd;
+      --text-primary: #0c2438;
+      --text-secondary: #1e496e;
+      --text-muted: #476c8a;
+      --accent: #0284c7;
+      --accent-hover: #0369a1;
+      --accent-soft: #e0f2fe;
+      --accent-border: #7dd3fc;
+      --accent-text: #0369a1;
+      --plot-grid: #e0f2fe;
+      --plot-bar-fill: #bae6fd;
+      --plot-bar-line: #0284c7;
+      --win-row: rgba(16, 185, 129, 0.12);
+    }
+
+    html[data-theme="sunset"] {
+      --bg-app: #fff8f5;
+      --bg-card: #ffffff;
+      --bg-subtle: #ffedd5;
+      --bg-header: #ffffff;
+      --border-color: #fed7aa;
+      --text-primary: #2c140e;
+      --text-secondary: #6b2f21;
+      --text-muted: #9a4a36;
+      --accent: #c2410c;
+      --accent-hover: #9a3412;
+      --accent-soft: #ffedd5;
+      --accent-border: #fdba74;
+      --accent-text: #c2410c;
+      --plot-grid: #ffedd5;
+      --plot-bar-fill: #fed7aa;
+      --plot-bar-line: #ea580c;
+      --win-row: rgba(16, 185, 129, 0.12);
+    }
+
+    html[data-theme="gold"] {
+      --bg-app: #09090b;
+      --bg-card: #141311;
+      --bg-subtle: #211e18;
+      --bg-header: #100f0d;
+      --border-color: #2e2920;
+      --text-primary: #faf8f5;
+      --text-secondary: #e7dfd1;
+      --text-muted: #a89d8b;
+      --accent: #b45309;
+      --accent-hover: #d97706;
+      --accent-soft: rgba(245, 158, 11, 0.16);
+      --accent-border: rgba(245, 158, 11, 0.45);
+      --accent-text: #fbbf24;
+      --plot-grid: #26221a;
+      --plot-bar-fill: rgba(245, 158, 11, 0.24);
+      --plot-bar-line: #f59e0b;
+      --win-row: rgba(16, 185, 129, 0.16);
+    }
+
+    html[data-theme="emerald"] {
+      --bg-app: #051311;
+      --bg-card: #0b1f1b;
+      --bg-subtle: #132e28;
+      --bg-header: #081815;
+      --border-color: #1a3d35;
+      --text-primary: #ecfdf5;
+      --text-secondary: #bbf7d0;
+      --text-muted: #6ee7b7;
+      --accent: #059669;
+      --accent-hover: #047857;
+      --accent-soft: rgba(16, 185, 129, 0.18);
+      --accent-border: rgba(52, 211, 153, 0.45);
+      --accent-text: #34d399;
+      --plot-grid: #132e28;
+      --plot-bar-fill: rgba(16, 185, 129, 0.24);
+      --plot-bar-line: #10b981;
+      --win-row: rgba(52, 211, 153, 0.18);
+    }
+
+    .theme-swatch {
+      width: 15px;
+      height: 15px;
+      border-radius: 9999px;
+      border: 1px solid rgba(148, 163, 184, 0.55);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      cursor: pointer;
+    }
+
+    .theme-swatch:hover {
+      transform: scale(1.12);
+    }
+
+    .theme-swatch.is-active {
+      transform: scale(1.14);
+      box-shadow: 0 0 0 2px var(--bg-card), 0 0 0 3.5px var(--accent);
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--bg-app);
+      color: var(--text-primary);
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .theme-header {
+      background-color: var(--bg-header);
+      border-color: var(--border-color);
+    }
+
+    .theme-card {
+      background-color: var(--bg-card);
+      border-color: var(--border-color);
+    }
+
+    .theme-glass {
+      background-color: color-mix(in srgb, var(--bg-card) 82%, transparent);
+      border-color: var(--border-color);
+    }
+
+    .theme-subtle {
+      background-color: var(--bg-subtle);
+      border-color: var(--border-color);
+    }
+
+    .theme-text {
+      color: var(--text-primary);
+    }
+
+    .theme-subtext {
+      color: var(--text-secondary);
+    }
+
+    .theme-muted {
+      color: var(--text-muted);
+    }
+
+    .theme-border {
+      border-color: var(--border-color);
+    }
+
+    .theme-accent-bg {
+      background-color: var(--accent);
+    }
+
+    .theme-accent-bg:hover {
+      background-color: var(--accent-hover);
+    }
+
+    .theme-accent-soft {
+      background-color: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: var(--accent-text);
+    }
+
+    .theme-input {
+      background-color: var(--bg-card);
+      border-color: var(--border-color);
+      color: var(--text-primary);
+    }
+
+    .theme-win-row {
+      background-color: var(--win-row);
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .clickable-card {
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+    }
+
+    .clickable-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+      box-shadow: 0 8px 20px -6px rgba(15, 23, 42, 0.14);
+    }
+
+    .zoomable-img {
+      cursor: zoom-in;
+      transition: opacity 0.15s ease;
+    }
+
+    .zoomable-img:hover {
+      opacity: 0.92;
+    }
+
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .view-enter {
+      animation: fadeSlideUp 0.35s ease-out forwards;
+    }
+
+    html[data-theme="dark"] .chart-img,
+    html[data-theme="gold"] .chart-img,
+    html[data-theme="emerald"] .chart-img {
+      background-color: #ffffff;
+      padding: 6px;
+    }
+
+    @keyframes heroFloatA {
+      0% { transform: translate3d(-6%, -4%, 0) scale(1); }
+      50% { transform: translate3d(8%, 6%, 0) scale(1.12); }
+      100% { transform: translate3d(2%, -8%, 0) scale(0.96); }
+    }
+
+    @keyframes heroFloatB {
+      0% { transform: translate3d(6%, 5%, 0) scale(1.04); }
+      50% { transform: translate3d(-7%, -5%, 0) scale(0.94); }
+      100% { transform: translate3d(4%, 9%, 0) scale(1.1); }
+    }
+
+    @keyframes heroFloatC {
+      0% { transform: translate3d(-4%, 6%, 0) scale(0.95); }
+      50% { transform: translate3d(6%, -4%, 0) scale(1.14); }
+      100% { transform: translate3d(-2%, 2%, 0) scale(1); }
+    }
+
+    @keyframes heroGridDrift {
+      0% { background-position: 0px 0px; }
+      100% { background-position: 56px 56px; }
+    }
+
+    @keyframes heroPulseGlow {
+      0%, 100% { opacity: 0.45; transform: scale(0.98); }
+      50% { opacity: 0.78; transform: scale(1.06); }
+    }
+
+    .hero-dot-grid {
+      background-image: radial-gradient(color-mix(in srgb, var(--text-muted) 28%, transparent) 1px, transparent 1px);
+      background-size: 28px 28px;
+      mask-image: radial-gradient(ellipse 75% 68% at 50% 50%, #000 35%, transparent 92%);
+      -webkit-mask-image: radial-gradient(ellipse 75% 68% at 50% 50%, #000 35%, transparent 92%);
+      animation: heroGridDrift 28s linear infinite;
+    }
+
+    .hero-orb-1 {
+      background: radial-gradient(circle, var(--plot-bar-line) 0%, transparent 70%);
+      opacity: 0.24;
+      filter: blur(85px);
+      animation: heroFloatA 16s ease-in-out infinite alternate;
+    }
+
+    .hero-orb-2 {
+      background: radial-gradient(circle, var(--accent) 0%, transparent 72%);
+      opacity: 0.22;
+      filter: blur(95px);
+      animation: heroFloatB 20s ease-in-out infinite alternate;
+    }
+
+    .hero-orb-3 {
+      background: radial-gradient(circle, var(--accent-text) 0%, transparent 72%);
+      opacity: 0.14;
+      filter: blur(90px);
+      animation: heroFloatC 18s ease-in-out infinite alternate;
+    }
+
+    .hero-center-glow {
+      background: radial-gradient(ellipse at center, color-mix(in srgb, var(--accent) 18%, transparent) 0%, transparent 68%);
+      filter: blur(40px);
+      animation: heroPulseGlow 6s ease-in-out infinite;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .hero-dot-grid,
+      .hero-orb-1,
+      .hero-orb-2,
+      .hero-orb-3,
+      .hero-center-glow {
+        animation: none;
+      }
+    }
+  </style>
+</head>
+
+<body class="min-h-screen flex flex-col antialiased">
+
+  <!-- ================================================================ -->
+  <!-- STAGE 1: INITIAL LANDING HERO SCREEN                             -->
+  <!-- ================================================================ -->
+  <section id="view-hero" class="relative overflow-hidden min-h-screen flex flex-col justify-between px-6 py-6 w-full view-enter">
+    <!-- Animated Multi-Layer Background (Theme-Reactive Orbs + Dot Matrix + Particle Network) -->
+    <div class="pointer-events-none absolute inset-0 z-0 overflow-hidden" aria-hidden="true">
+      <div class="hero-dot-grid absolute inset-0"></div>
+      <div class="hero-orb-1 absolute -top-24 -left-20 w-[440px] h-[440px] rounded-full"></div>
+      <div class="hero-orb-2 absolute top-1/4 -right-24 w-[480px] h-[480px] rounded-full"></div>
+      <div class="hero-orb-3 absolute -bottom-28 left-1/3 w-[420px] h-[420px] rounded-full"></div>
+      <div class="hero-center-glow absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[620px] h-[300px] rounded-full"></div>
+      <canvas id="hero-bg-canvas" class="absolute inset-0 w-full h-full"></canvas>
+    </div>
+
+    <div class="relative z-10 w-full flex items-center justify-between">
+      <div class="flex items-center gap-2">
+        <div
+          class="h-8 w-8 rounded-lg theme-accent-bg text-white flex items-center justify-center font-bold text-xs shadow-sm">
+          HC
+        </div>
+        <span class="text-xs font-semibold tracking-wide uppercase theme-muted">Hospitality Analytics</span>
+      </div>
+
+      <!-- Theme Switcher (7 Themes) -->
+      <div class="flex flex-wrap items-center gap-1 p-1 rounded-lg border theme-subtle shrink-0" role="group"
+        aria-label="Theme Switcher">
+        <button type="button" data-theme-choice="light"
+          class="theme-btn inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium transition-colors cursor-pointer"><span
+            class="w-2.5 h-2.5 rounded-full border border-slate-300"
+            style="background: linear-gradient(135deg, #ffffff 50%, #4f46e5 50%);"></span>Light</button>
+        <button type="button" data-theme-choice="hotel"
+          class="theme-btn inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium transition-colors cursor-pointer"><span
+            class="w-2.5 h-2.5 rounded-full border border-stone-300"
+            style="background: linear-gradient(135deg, #f7f6f2 50%, #0f766e 50%);"></span>Hotel</button>
+        <button type="button" data-theme-choice="ocean"
+          class="theme-btn inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium transition-colors cursor-pointer"><span
+            class="w-2.5 h-2.5 rounded-full border border-sky-300"
+            style="background: linear-gradient(135deg, #f0f7ff 50%, #0284c7 50%);"></span>Ocean</button>
+        <button type="button" data-theme-choice="sunset"
+          class="theme-btn inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium transition-colors cursor-pointer"><span
+            class="w-2.5 h-2.5 rounded-full border border-orange-300"
+            style="background: linear-gradient(135deg, #fff8f5 50%, #c2410c 50%);"></span>Sunset</button>
+        <button type="button" data-theme-choice="dark"
+          class="theme-btn inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium transition-colors cursor-pointer"><span
+            class="w-2.5 h-2.5 rounded-full border border-slate-600"
+            style="background: linear-gradient(135deg, #0b1120 50%, #6366f1 50%);"></span>Dark</button>
+        <button type="button" data-theme-choice="gold"
+          class="theme-btn inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium transition-colors cursor-pointer"><span
+            class="w-2.5 h-2.5 rounded-full border border-amber-500/60"
+            style="background: linear-gradient(135deg, #09090b 50%, #f59e0b 50%);"></span>Gold</button>
+        <button type="button" data-theme-choice="emerald"
+          class="theme-btn inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium transition-colors cursor-pointer"><span
+            class="w-2.5 h-2.5 rounded-full border border-emerald-500/60"
+            style="background: linear-gradient(135deg, #051311 50%, #10b981 50%);"></span>Emerald</button>
+      </div>
+    </div>
+
+    <div class="relative z-10 max-w-4xl mx-auto text-center my-auto py-12 space-y-6">
+      <div>
+        <span
+          class="inline-flex items-center px-3.5 py-1 rounded-full text-xs font-semibold border theme-accent-soft shadow-sm backdrop-blur-sm">
+          INT234 Predictive Analytics Capstone
+        </span>
+      </div>
+
+      <div>
+        <button type="button" id="hero-title-btn" onclick="showView('story')"
+          class="group inline-block text-center cursor-pointer focus:outline-none">
+          <h1
+            class="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight theme-text transition-all duration-200 group-hover:scale-[1.02]"
+            style="line-height: 1.15;">
+            <span class="group-hover:underline decoration-2 underline-offset-8"
+              style="text-decoration-color: var(--accent);">
+              Hotel Booking Cancellation Prediction
+            </span>
+          </h1>
+          <p
+            class="mt-4 text-sm sm:text-base theme-muted flex items-center justify-center gap-2 transition-colors group-hover:opacity-100">
+            <span>Click the title to explore the Problem Statement &amp; Solution</span>
+            <span class="inline-block transition-transform duration-200 group-hover:translate-x-1"
+              style="color: var(--accent);">&rarr;</span>
+          </p>
+        </button>
+      </div>
+
+      <div class="pt-4 flex flex-wrap items-center justify-center gap-3 text-xs">
+        <span class="theme-glass backdrop-blur-md border rounded-full px-3.5 py-1.5 theme-subtext shadow-sm">
+          <strong class="theme-text">{{ "{:,}".format(phase1.cleaned_row_count) }}</strong> Cleaned Bookings
+        </span>
+        <span class="theme-glass backdrop-blur-md border rounded-full px-3.5 py-1.5 theme-subtext shadow-sm">
+          <strong style="color: var(--accent);">{{ "%.2f"|format(phase1.overall_cancellation_rate_pct) }}%</strong>
+          Cancellation Rate
+        </span>
+        <span class="theme-glass backdrop-blur-md border rounded-full px-3.5 py-1.5 theme-subtext shadow-sm">
+          <strong class="text-rose-500">${{ "%.2f"|format(phase1.total_expected_revenue_at_risk / 1000000) }}M</strong>
+          Revenue at Risk
+        </span>
+        <span class="theme-glass backdrop-blur-md border rounded-full px-3.5 py-1.5 theme-subtext shadow-sm">
+          <strong class="text-emerald-500">{{ "%.2f"|format(phase3.best_model.test_accuracy * 100) }}%</strong> Accuracy
+          ({{ "%.4f"|format(phase3.best_model.roc_auc) }} AUC)
+        </span>
+      </div>
+    </div>
+
+    <div class="relative z-10 w-full flex items-center justify-center pb-2">
+      <button type="button" id="skip-to-dashboard-btn" onclick="showView('dashboard')"
+        class="text-xs font-medium theme-muted hover:underline underline-offset-4 cursor-pointer transition-opacity">
+        Skip to Dashboard &rarr;
+      </button>
+    </div>
+  </section>
+
+  <!-- ================================================================ -->
+  <!-- STAGE 2: DETAILED PROBLEM STATEMENT & SOLUTION VIEW              -->
+  <!-- ================================================================ -->
+  <section id="view-story" class="hidden min-h-screen flex-col w-full">
+    <header class="theme-header border-b sticky top-0 z-30 w-full">
+      <div class="w-full px-4 sm:px-8 py-3 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <button type="button" onclick="showView('hero')"
+            class="px-3 py-1.5 rounded-lg text-xs font-medium theme-subtle border theme-subtext hover:opacity-80 cursor-pointer">
+            &larr; Back to Title
+          </button>
+          <div>
+            <h2 class="text-sm sm:text-base font-semibold theme-text">Hotel Booking Cancellation Prediction</h2>
+            <p class="text-[11px] theme-muted">Problem Statement, Research Gaps &amp; End-to-End Solution</p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <div class="flex flex-wrap items-center gap-1 p-1 rounded-lg border theme-subtle shrink-0" role="group"
+            aria-label="Theme Switcher">
+            <button type="button" data-theme-choice="light"
+              class="theme-btn inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium transition-colors cursor-pointer"><span
+                class="w-2.5 h-2.5 rounded-full border border-slate-300"
+                style="background: linear-gradient(135deg, #ffffff 50%, #4f46e5 50%);"></span>Light</button>
+            <button type="button" data-theme-choice="hotel"
+              class="theme-btn inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium transition-colors cursor-pointer"><span
+                class="w-2.5 h-2.5 rounded-full border border-stone-300"
+                style="background: linear-gradient(135deg, #f7f6f2 50%, #0f766e 50%);"></span>Hotel</button>
+            <button type="button" data-theme-choice="ocean"
+              class="theme-btn inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium transition-colors cursor-pointer"><span
+                class="w-2.5 h-2.5 rounded-full border border-sky-300"
+                style="background: linear-gradient(135deg, #f0f7ff 50%, #0284c7 50%);"></span>Ocean</button>
+            <button type="button" data-theme-choice="sunset"
+              class="theme-btn inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium transition-colors cursor-pointer"><span
+                class="w-2.5 h-2.5 rounded-full border border-orange-300"
+                style="background: linear-gradient(135deg, #fff8f5 50%, #c2410c 50%);"></span>Sunset</button>
+            <button type="button" data-theme-choice="dark"
+              class="theme-btn inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium transition-colors cursor-pointer"><span
+                class="w-2.5 h-2.5 rounded-full border border-slate-600"
+                style="background: linear-gradient(135deg, #0b1120 50%, #6366f1 50%);"></span>Dark</button>
+            <button type="button" data-theme-choice="gold"
+              class="theme-btn inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium transition-colors cursor-pointer"><span
+                class="w-2.5 h-2.5 rounded-full border border-amber-500/60"
+                style="background: linear-gradient(135deg, #09090b 50%, #f59e0b 50%);"></span>Gold</button>
+            <button type="button" data-theme-choice="emerald"
+              class="theme-btn inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium transition-colors cursor-pointer"><span
+                class="w-2.5 h-2.5 rounded-full border border-emerald-500/60"
+                style="background: linear-gradient(135deg, #051311 50%, #10b981 50%);"></span>Emerald</button>
+          </div>
+          <button type="button" onclick="showView('dashboard')"
+            class="px-4 py-1.5 rounded-lg theme-accent-bg text-white text-xs font-semibold shadow-sm cursor-pointer">
+            Launch Dashboard &rarr;
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div class="w-full max-w-7xl mx-auto px-4 sm:px-8 py-8 space-y-8 flex-1">
+      <!-- Section 1: The Problem Statement (In Detail) -->
+      <div class="theme-card border rounded-2xl p-6 sm:p-8 shadow-sm space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 border-b theme-border pb-4">
+          <div>
+            <span class="text-[11px] font-semibold uppercase tracking-wider" style="color: var(--accent);">Section
+              1</span>
+            <h2 class="text-xl sm:text-2xl font-bold theme-text mt-0.5">The Problem Statement (In Detail)</h2>
+          </div>
+          <span
+            class="px-3 py-1 rounded-full text-xs font-semibold bg-rose-500/10 text-rose-500 border border-rose-500/20 self-start sm:self-auto">
+            {{ "%.2f"|format(phase1.overall_cancellation_rate_pct) }}% Cancellation Rate &bull; ${{
+            "%.2f"|format(phase1.total_expected_revenue_at_risk / 1000000) }}M at Risk
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <div class="theme-subtle border rounded-xl p-5 space-y-3">
+            <h3 class="text-sm font-semibold theme-text">Core Hospitality Revenue &amp; Inventory Challenge</h3>
+            <p class="text-sm theme-subtext leading-relaxed">
+              Unexpected and last-minute hotel booking cancellations leave rooms unsold, waste perishable room
+              inventory, distort staffing and overbooking forecasts, and cause direct revenue loss. Across our cleaned
+              dataset of <strong>{{ "{:,}".format(phase1.cleaned_row_count) }} bookings</strong>, <strong>{{
+                "%.2f"|format(phase1.overall_cancellation_rate_pct) }}%</strong> ({{
+              "{:,}".format(phase1.canceled_booking_count) }} reservations) were canceled—putting <strong>${{
+                "{:,.2f}".format(phase1.total_expected_revenue_at_risk) }} (${{
+                "%.2f"|format(phase1.total_expected_revenue_at_risk / 1000000) }}M)</strong> in expected room revenue
+              directly at risk.
+            </p>
+          </div>
+
+          <div class="theme-subtle border rounded-xl p-5 space-y-3">
+            <h3 class="text-sm font-semibold theme-text">Why Simple Heuristic Rules Fail</h3>
+            <p class="text-sm theme-subtext leading-relaxed">
+              Cancellations cannot be predicted using a single threshold like lead time or deposit policy alone.
+              Cancellation probability emerges from complex, non-linear interactions across <strong>lead time</strong>,
+              <strong>deposit type</strong>, <strong>market segment</strong>, <strong>distribution channel</strong>,
+              <strong>previous cancellation history</strong>, <strong>room assignment changes</strong>, <strong>special
+                requests</strong>, and <strong>party size</strong>.
+            </p>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="text-sm font-semibold theme-text mb-3">3 Research Gaps in Conventional Approaches</h3>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="border theme-border rounded-xl p-4 theme-card">
+              <span
+                class="inline-flex px-2.5 py-0.5 rounded-full text-[11px] font-semibold border theme-accent-soft">Research
+                Gap 1</span>
+              <h4 class="mt-2.5 text-sm font-semibold theme-text">Binary Prediction Without Revenue Impact</h4>
+              <p class="mt-1.5 text-xs theme-subtext leading-relaxed">
+                Most models classify <code class="theme-subtle px-1 rounded">0/1</code> cancellations without
+                quantifying financial exposure (<code class="theme-subtle px-1 rounded">adr &times; total_nights</code>)
+                to prioritize high-value reservations.
+              </p>
+            </div>
+            <div class="border theme-border rounded-xl p-4 theme-card">
+              <span
+                class="inline-flex px-2.5 py-0.5 rounded-full text-[11px] font-semibold border theme-accent-soft">Research
+                Gap 2</span>
+              <h4 class="mt-2.5 text-sm font-semibold theme-text">Static EDA Without Personas or Rules</h4>
+              <p class="mt-1.5 text-xs theme-subtext leading-relaxed">
+                Basic charts miss latent behavioral guest segments and multi-attribute risk combinations uncovered by
+                clustering, PCA, and association rule mining.
+              </p>
+            </div>
+            <div class="border theme-border rounded-xl p-4 theme-card">
+              <span
+                class="inline-flex px-2.5 py-0.5 rounded-full text-[11px] font-semibold border theme-accent-soft">Research
+                Gap 3</span>
+              <h4 class="mt-2.5 text-sm font-semibold theme-text">Non-Actionable Offline Notebooks</h4>
+              <p class="mt-1.5 text-xs theme-subtext leading-relaxed">
+                Offline notebooks often leak post-booking status fields and lack real-time scoring interfaces with
+                concrete hotel mitigation steps.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section 2: Our End-to-End Solution (Step-by-Step) -->
+      <div class="theme-card border rounded-2xl p-6 sm:p-8 shadow-sm space-y-6">
+        <div class="border-b theme-border pb-4">
+          <span class="text-[11px] font-semibold uppercase tracking-wider text-emerald-500">Section 2</span>
+          <h2 class="text-xl sm:text-2xl font-bold theme-text mt-0.5">Our End-to-End Solution (Step-by-Step)</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div class="theme-subtle border rounded-xl p-5 space-y-2.5">
+            <div class="flex items-center gap-2.5">
+              <span
+                class="h-7 w-7 rounded-lg theme-accent-bg text-white flex items-center justify-center text-xs font-bold">1</span>
+              <h3 class="text-sm sm:text-base font-semibold theme-text">Leakage-Free Data Engineering</h3>
+            </div>
+            <p class="text-xs sm:text-sm theme-subtext leading-relaxed">
+              Audited and cleaned <strong>{{ "{:,}".format(phase1.raw_row_count) }}</strong> raw records down to
+              <strong>{{ "{:,}".format(phase1.cleaned_row_count) }}</strong> valid bookings (handling nulls, zero-guest
+              records, ADR outliers, and exact duplicates). Explicitly dropped target-leakage columns (<code
+                class="theme-card px-1 rounded border theme-border">reservation_status</code>, <code
+                class="theme-card px-1 rounded border theme-border">reservation_status_date</code>) and engineered
+              <strong>6 domain features</strong> (<code
+                class="theme-card px-1 rounded border theme-border">expected_revenue</code>, <code
+                class="theme-card px-1 rounded border theme-border">prev_cancel_ratio</code>, <code
+                class="theme-card px-1 rounded border theme-border">room_changed</code>, <code
+                class="theme-card px-1 rounded border theme-border">total_guests</code>, <code
+                class="theme-card px-1 rounded border theme-border">total_nights</code>, <code
+                class="theme-card px-1 rounded border theme-border">lead_time_group</code>).
+            </p>
+          </div>
+
+          <div class="theme-subtle border rounded-xl p-5 space-y-2.5">
+            <div class="flex items-center gap-2.5">
+              <span
+                class="h-7 w-7 rounded-lg theme-accent-bg text-white flex items-center justify-center text-xs font-bold">2</span>
+              <h3 class="text-sm sm:text-base font-semibold theme-text">Unsupervised Pattern Discovery</h3>
+            </div>
+            <p class="text-xs sm:text-sm theme-subtext leading-relaxed">
+              Applied K-Means (<code class="theme-card px-1 rounded border theme-border">k-means++</code>, optimal
+              <strong>K={{ phase2.optimal_k }}</strong>) to uncover <strong>6 behavioral guest personas</strong> (such
+              as <em>Far-Advance Speculative Bookers</em> at <strong>39.81%</strong> cancel rate and <em>High-ADR Group
+                &amp; Family Travelers</em> at <strong>38.12%</strong>). Combined with Hierarchical Clustering (linkage
+              evaluation), PCA (<strong>{{ phase2.pca_summary.components_for_90pct_variance }}</strong> PCs retaining
+              <strong>{{ "%.2f"|format(phase2.pca_summary.cumulative_variance_at_90pct_cutoff * 100) }}%</strong>
+              variance), and Apriori Association Rules (up to <strong>1.98x lift</strong>).
+            </p>
+          </div>
+
+          <div class="theme-subtle border rounded-xl p-5 space-y-2.5">
+            <div class="flex items-center gap-2.5">
+              <span
+                class="h-7 w-7 rounded-lg theme-accent-bg text-white flex items-center justify-center text-xs font-bold">3</span>
+              <h3 class="text-sm sm:text-base font-semibold theme-text">Categorization Evaluation &amp; Revenue
+                Regression</h3>
+            </div>
+            <p class="text-xs sm:text-sm theme-subtext leading-relaxed">
+              Trained and compared <strong>{{ phase3.leaderboard | length }} categorization models</strong> ({% for m in
+              phase3.leaderboard %}{{ m.model }}{% if not loop.last %}, {% endif %}{% endfor %}) on an identical 80/20
+              stratified split. Selected the winning <strong>{{ phase3.best_model.name }} ({{
+                "%.2f"|format(phase3.best_model.test_accuracy * 100) }}% Accuracy, {{
+                "%.4f"|format(phase3.best_model.roc_auc) }} ROC-AUC)</strong> with documented rejection reasons for
+              weaker models, alongside Multiple Linear (R&sup2; = {{
+              "%.4f"|format(phase3.regression_results.linear_regression.r2_score) }}) vs. Polynomial Regression
+              (degree=2, R&sup2; = {{ "%.4f"|format(phase3.regression_results.polynomial_regression_deg2.r2_score) }})
+              for revenue estimation.
+            </p>
+          </div>
+
+          <div class="theme-subtle border rounded-xl p-5 space-y-2.5">
+            <div class="flex items-center gap-2.5">
+              <span
+                class="h-7 w-7 rounded-lg theme-accent-bg text-white flex items-center justify-center text-xs font-bold">4</span>
+              <h3 class="text-sm sm:text-base font-semibold theme-text">Actionable Cancellation Management Dashboard
+              </h3>
+            </div>
+            <p class="text-xs sm:text-sm theme-subtext leading-relaxed">
+              Deployed the serialized preprocessing + Stacking Ensemble pipeline into a live Flask + Tailwind +
+              Plotly.js web application (<code class="theme-card px-1 rounded border theme-border">/predict</code>) that
+              converts model probabilities into instant risk tiers (<strong>Low &lt; 35%</strong>, <strong>Medium
+                35–65%</strong>, <strong>High &gt; 65%</strong>), dollar revenue at risk, and concrete hotel actions
+              (25% advance deposit &amp; 72h SMS confirmation, reminder + free room upgrade, or standard confirmation).
+            </p>
+          </div>
+        </div>
+
+        <div class="pt-4 flex flex-col sm:flex-row items-center justify-center gap-4">
+          <button type="button" id="launch-dashboard-btn" onclick="showView('dashboard')"
+            class="px-8 py-3.5 rounded-xl theme-accent-bg text-white text-sm sm:text-base font-semibold shadow-md hover:shadow-lg transition-all cursor-pointer">
+            Launch Executive Dashboard &rarr;
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================================ -->
+  <!-- STAGE 3: MAIN 5-TAB EXECUTIVE DASHBOARD                          -->
+  <!-- ================================================================ -->
+  <div id="view-dashboard" class="hidden min-h-screen flex-col">
+
+    <!-- Full-Width Single-Row Top Navigation Bar -->
+    <header class="theme-header border-b sticky top-0 z-30 w-full">
+      <div class="w-full px-4 sm:px-6">
+        <div class="flex flex-wrap xl:flex-nowrap items-center justify-between py-2.5 gap-3">
+          <!-- Brand (Clickable -> Returns to Problem Statement & Solution View) -->
+          <button type="button" id="navbar-story-btn" onclick="showView('story')"
+            title="Click to return to Problem Statement & Solution"
+            class="group flex items-center gap-2.5 shrink-0 text-left cursor-pointer">
+            <div
+              class="h-8 w-8 rounded-lg theme-accent-bg text-white flex items-center justify-center font-bold text-xs shadow-sm">
+              HC
+            </div>
+            <div>
+              <h1
+                class="text-sm font-semibold theme-text leading-tight whitespace-nowrap group-hover:underline underline-offset-4">
+                Hotel Booking Cancellation Prediction
+              </h1>
+              <p class="text-[11px] theme-muted whitespace-nowrap">
+                &larr; Problem Statement &amp; Solution
+              </p>
+            </div>
+          </button>
+
+          <!-- 5 Clean Single-Line Navigation Tabs -->
+          <nav class="flex flex-wrap lg:flex-nowrap items-center gap-1" aria-label="Dashboard Tabs">
+            <button type="button" data-tab="overview"
+              class="nav-tab px-3 py-1.5 rounded-lg text-xs sm:text-[13px] font-medium whitespace-nowrap transition-colors border theme-accent-soft cursor-pointer">
+              1. Executive Overview
+            </button>
+            <button type="button" data-tab="patterns"
+              class="nav-tab px-3 py-1.5 rounded-lg text-xs sm:text-[13px] font-medium whitespace-nowrap transition-colors border border-transparent theme-subtext hover:opacity-80 cursor-pointer">
+              2. Risk Patterns
+            </button>
+            <button type="button" data-tab="evaluation"
+              class="nav-tab px-3 py-1.5 rounded-lg text-xs sm:text-[13px] font-medium whitespace-nowrap transition-colors border border-transparent theme-subtext hover:opacity-80 cursor-pointer">
+              3. Model Evaluation
+            </button>
+            <button type="button" data-tab="predictor"
+              class="nav-tab px-3 py-1.5 rounded-lg text-xs sm:text-[13px] font-medium whitespace-nowrap transition-colors border border-transparent theme-subtext hover:opacity-80 cursor-pointer">
+              4. Live Predictor
+            </button>
+            <button type="button" data-tab="methodology"
+              class="nav-tab px-3 py-1.5 rounded-lg text-xs sm:text-[13px] font-medium whitespace-nowrap transition-colors border border-transparent theme-subtext hover:opacity-80 cursor-pointer">
+              5. Research &amp; Methodology
+            </button>
+          </nav>
+
+          <!-- Compact 7-Theme Swatch + Selector -->
+          <div class="flex items-center gap-1.5 px-2 py-1 rounded-lg border theme-subtle shrink-0" role="group"
+            aria-label="Theme Switcher">
+            <div class="flex items-center gap-1.5 px-0.5">
+              <button type="button" data-theme-choice="light" title="Slate Light" aria-label="Slate Light Theme"
+                class="theme-swatch" style="background: linear-gradient(135deg, #ffffff 50%, #4f46e5 50%);"></button>
+              <button type="button" data-theme-choice="hotel" title="Hotel Ivory" aria-label="Hotel Ivory Theme"
+                class="theme-swatch" style="background: linear-gradient(135deg, #f7f6f2 50%, #0f766e 50%);"></button>
+              <button type="button" data-theme-choice="ocean" title="Resort Ocean" aria-label="Resort Ocean Theme"
+                class="theme-swatch" style="background: linear-gradient(135deg, #f0f7ff 50%, #0284c7 50%);"></button>
+              <button type="button" data-theme-choice="sunset" title="Coral Sunset" aria-label="Coral Sunset Theme"
+                class="theme-swatch" style="background: linear-gradient(135deg, #fff8f5 50%, #c2410c 50%);"></button>
+              <button type="button" data-theme-choice="dark" title="Midnight Dark" aria-label="Midnight Dark Theme"
+                class="theme-swatch" style="background: linear-gradient(135deg, #0b1120 50%, #6366f1 50%);"></button>
+              <button type="button" data-theme-choice="gold" title="Luxury Gold" aria-label="Luxury Gold Theme"
+                class="theme-swatch" style="background: linear-gradient(135deg, #09090b 50%, #f59e0b 50%);"></button>
+              <button type="button" data-theme-choice="emerald" title="Forest Emerald" aria-label="Forest Emerald Theme"
+                class="theme-swatch" style="background: linear-gradient(135deg, #051311 50%, #10b981 50%);"></button>
+            </div>
+            <select id="dashboard-theme-select" aria-label="Select Theme"
+              class="theme-select theme-input text-xs font-medium rounded border px-1.5 py-0.5 focus:outline-none cursor-pointer">
+              <option value="light">Light</option>
+              <option value="hotel">Hotel</option>
+              <option value="ocean">Ocean</option>
+              <option value="sunset">Sunset</option>
+              <option value="dark">Dark</option>
+              <option value="gold">Gold</option>
+              <option value="emerald">Emerald</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Full-Screen Fit Main Content -->
+    <main class="w-full flex-1 flex flex-col px-4 sm:px-6 py-4">
+
+      <!-- ================================================================ -->
+      <!-- TAB 1: EXECUTIVE OVERVIEW (CLICKABLE KPIs + INTERACTIVE CHARTS)  -->
+      <!-- ================================================================ -->
+      <section id="tab-overview" class="tab-panel active flex-1 gap-4">
+        <!-- 4 Clickable KPI Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 shrink-0">
+          <div onclick="activateTab('methodology')" class="clickable-card theme-card border rounded-xl p-4 shadow-sm"
+            title="Click to inspect Data Engineering & Cleaning Pipeline">
+            <div class="flex items-center justify-between">
+              <p class="text-[11px] font-semibold uppercase tracking-wider theme-muted">Total Cleaned Bookings</p>
+              <span class="text-[11px] font-medium" style="color: var(--accent);">Pipeline &rarr;</span>
+            </div>
+            <p class="mt-1.5 text-3xl font-bold theme-text">{{ "{:,}".format(phase1.cleaned_row_count) }}</p>
+            <p class="mt-1 text-xs theme-muted">
+              Cleaned from {{ "{:,}".format(phase1.raw_row_count) }} raw rows ({{ "{:,}".format(phase1.rows_dropped) }}
+              dropped)
+            </p>
+          </div>
+
+          <div onclick="activateTab('patterns')" class="clickable-card theme-card border rounded-xl p-4 shadow-sm"
+            title="Click to explore Cancellation Personas & Apriori Rules">
+            <div class="flex items-center justify-between">
+              <p class="text-[11px] font-semibold uppercase tracking-wider theme-muted">Overall Cancellation Rate</p>
+              <span class="text-[11px] font-medium" style="color: var(--accent);">Patterns &rarr;</span>
+            </div>
+            <p class="mt-1.5 text-3xl font-bold" style="color: var(--accent);">{{
+              "%.2f"|format(phase1.overall_cancellation_rate_pct) }}%</p>
+            <p class="mt-1 text-xs theme-muted">
+              {{ "{:,}".format(phase1.canceled_booking_count) }} canceled vs. {{
+              "{:,}".format(phase1.not_canceled_booking_count) }} honored
+            </p>
+          </div>
+
+          <div onclick="activateTab('predictor')" class="clickable-card theme-card border rounded-xl p-4 shadow-sm"
+            title="Click to simulate Booking Revenue Risk">
+            <div class="flex items-center justify-between">
+              <p class="text-[11px] font-semibold uppercase tracking-wider theme-muted">Total Expected Revenue at Risk
+              </p>
+              <span class="text-[11px] font-medium text-rose-500">Simulate &rarr;</span>
+            </div>
+            <p class="mt-1.5 text-3xl font-bold text-rose-500">${{ "%.2f"|format(phase1.total_expected_revenue_at_risk /
+              1000000) }}M</p>
+            <p class="mt-1 text-xs theme-muted">
+              Exact exposure: ${{ "{:,.2f}".format(phase1.total_expected_revenue_at_risk) }}
+            </p>
+          </div>
+
+          <div onclick="activateTab('evaluation')" class="clickable-card theme-card border rounded-xl p-4 shadow-sm"
+            title="Click to open Model Evaluation & Accuracies">
+            <div class="flex items-center justify-between">
+              <p class="text-[11px] font-semibold uppercase tracking-wider theme-muted">Best Model Accuracy &amp; AUC
+              </p>
+              <span class="text-[11px] font-medium text-emerald-500">Evaluate &rarr;</span>
+            </div>
+            <p class="mt-1.5 text-3xl font-bold text-emerald-500">{{ "%.2f"|format(phase3.best_model.test_accuracy *
+              100) }}% <span class="text-lg font-semibold theme-muted">({{ "%.4f"|format(phase3.best_model.roc_auc) }}
+                AUC)</span></p>
+            <p class="mt-1 text-xs theme-muted">
+              Winner: {{ phase3.best_model.name }} (5-model comparison)
+            </p>
+          </div>
+        </div>
+
+        <!-- Row 1: Core Lead-Time & Channel Interactive Charts -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <div class="theme-card border rounded-xl p-4 shadow-sm flex flex-col">
+            <div class="flex items-center justify-between mb-2 shrink-0">
+              <div>
+                <h2 class="text-base font-semibold theme-text">1. Lead-Time Risk Curve</h2>
+                <p class="text-xs theme-muted">Click any bar to simulate that booking lead-time window in Live Predictor
+                </p>
+              </div>
+              <button type="button"
+                onclick="openLightbox('/artifacts/lead_time_risk_curve.png', 'Lead-Time Risk Curve (Static High-Res)')"
+                class="px-2.5 py-1 rounded-md text-xs font-medium theme-subtle border theme-subtext hover:opacity-80 cursor-pointer shrink-0">
+                View PNG
+              </button>
+            </div>
+            <div id="chart-lead-time" class="w-full h-[330px]"></div>
+            <div class="mt-2 px-3 py-2 rounded-lg theme-subtle border text-xs theme-subtext leading-relaxed">
+              <span class="font-semibold theme-text">What this graph shows:</span> Tracks how cancellation probability
+              rises sharply with advance booking time — jumping from <strong class="theme-text">8.42%</strong> (0–7
+              days) to <strong class="theme-text">39.74%</strong> (180+ days), with peak financial exposure in 91–180
+              day bookings (<strong class="theme-text">$3.46M</strong> at risk).
+            </div>
+          </div>
+
+          <div class="theme-card border rounded-xl p-4 shadow-sm flex flex-col">
+            <div class="flex items-center justify-between mb-2 shrink-0">
+              <div>
+                <h2 class="text-base font-semibold theme-text">2. Market Segment &times; Channel Risk Breakdown</h2>
+                <p class="text-xs theme-muted">Click any bar to pre-fill that segment &amp; channel in Live Predictor
+                </p>
+              </div>
+              <button type="button"
+                onclick="openLightbox('/artifacts/segment_channel_risk.png', 'Market Segment x Distribution Channel Heatmap')"
+                class="px-2.5 py-1 rounded-md text-xs font-medium theme-subtle border theme-subtext hover:opacity-80 cursor-pointer shrink-0">
+                View Heatmap
+              </button>
+            </div>
+            <div id="chart-segment-channel" class="w-full h-[330px]"></div>
+            <div class="mt-2 px-3 py-2 rounded-lg theme-subtle border text-xs theme-subtext leading-relaxed">
+              <span class="font-semibold theme-text">What this graph shows:</span> Ranks the top booking segment–channel
+              combinations by volume and color-codes their cancellation percentage. <strong class="theme-text">Online TA
+                &bull; TA/TO</strong> dominates booking volume (51,372 bookings) with an elevated <strong
+                class="theme-text">35.5%</strong> cancel rate compared to Corporate/Direct channels (~12–15%).
+            </div>
+          </div>
+        </div>
+
+        <!-- Row 2: Monthly Seasonality & Special Requests Commitment -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <div class="theme-card border rounded-xl p-4 shadow-sm flex flex-col">
+            <div class="mb-2 shrink-0">
+              <h2 class="text-base font-semibold theme-text">3. Monthly Seasonality: Volume &amp; Cancellation Trend
+              </h2>
+              <p class="text-xs theme-muted">Click any month to simulate that month's average ADR &amp; lead time in
+                Live Predictor</p>
+            </div>
+            <div id="chart-monthly-seasonality" class="w-full h-[330px]"></div>
+            <div class="mt-2 px-3 py-2 rounded-lg theme-subtle border text-xs theme-subtext leading-relaxed">
+              <span class="font-semibold theme-text">What this graph shows:</span> Maps booking volume and cancellation
+              rate across all 12 arrival months. Demand peaks in summer (<strong
+                class="theme-text">July–August</strong>: 11,242 bookings &amp; <strong class="theme-text">$151.06 avg
+                ADR</strong> in Aug), coinciding with peak churn (<strong class="theme-text">32.22%</strong>) and
+              <strong class="theme-text">$2.63M</strong> revenue lost in August alone.
+            </div>
+          </div>
+
+          <div class="theme-card border rounded-xl p-4 shadow-sm flex flex-col">
+            <div class="mb-2 shrink-0">
+              <h2 class="text-base font-semibold theme-text">4. Special Requests Commitment Effect</h2>
+              <p class="text-xs theme-muted">Click any bar to test how guest engagement reduces cancellation probability
+              </p>
+            </div>
+            <div id="chart-special-requests" class="w-full h-[330px]"></div>
+            <div class="mt-2 px-3 py-2 rounded-lg theme-subtle border text-xs theme-subtext leading-relaxed">
+              <span class="font-semibold theme-text">What this graph shows:</span> Shows why special requests rank #2 in
+              model importance. Bookings with <strong class="theme-text">0 requests</strong> cancel at <strong
+                class="theme-text">33.25%</strong> ($6.75M at risk), whereas engaged guests making <strong
+                class="theme-text">4+ requests</strong> cancel only <strong class="theme-text">10.11%</strong> — a
+              <strong class="theme-text">3.3&times;</strong> drop in risk.
+            </div>
+          </div>
+        </div>
+
+        <!-- Row 3: Hotel Property x Room Change & Top Geographic Markets -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <div class="theme-card border rounded-xl p-4 shadow-sm flex flex-col">
+            <div class="mb-2 shrink-0">
+              <h2 class="text-base font-semibold theme-text">5. Hotel Type &times; Room Assignment Impact</h2>
+              <p class="text-xs theme-muted">Click any bar to set Hotel Type &amp; Room Changed status in Live Predictor
+              </p>
+            </div>
+            <div id="chart-hotel-room" class="w-full h-[330px]"></div>
+            <div class="mt-2 px-3 py-2 rounded-lg theme-subtle border text-xs theme-subtext leading-relaxed">
+              <span class="font-semibold theme-text">What this graph shows:</span> Compares cancellation churn across
+              City vs. Resort hotels split by room reassignment. When guests receive a room upgrade/change (<code
+                class="theme-card px-1 rounded">room_changed = 1</code>), cancellations fall sharply to <strong
+                class="theme-text">5.25%</strong> (City) and <strong class="theme-text">4.31%</strong> (Resort) vs.
+              33.24% / 28.47% when unchanged.
+            </div>
+          </div>
+
+          <div class="theme-card border rounded-xl p-4 shadow-sm flex flex-col">
+            <div class="mb-2 shrink-0">
+              <h2 class="text-base font-semibold theme-text">6. Top 8 Source Countries: Revenue Risk &amp; Cancel %</h2>
+              <p class="text-xs theme-muted">Click any country bar to load its typical booking profile into Live
+                Predictor</p>
+            </div>
+            <div id="chart-country-risk" class="w-full h-[330px]"></div>
+            <div class="mt-2 px-3 py-2 rounded-lg theme-subtle border text-xs theme-subtext leading-relaxed">
+              <span class="font-semibold theme-text">What this graph shows:</span> Ranks the top 8 guest origin
+              countries by financial revenue at risk and cancellation rate. <strong class="theme-text">Portugal
+                (PRT)</strong> leads exposure with <strong class="theme-text">$4.22M</strong> at risk (35.76% cancel
+              rate) alongside <strong class="theme-text">Italy (35.12%)</strong>, while UK, France, and Germany stay
+              near ~19%.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================ -->
+      <!-- TAB 2: RISK PATTERNS (UNSUPERVISED INSIGHTS & ALL GRAPHS)        -->
+      <!-- ================================================================ -->
+      <section id="tab-patterns" class="tab-panel gap-5">
+        <!-- Clickable K-Means Guest Personas -->
+        <div class="theme-card border rounded-xl p-5 shadow-sm">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-4">
+            <div>
+              <h2 class="text-base font-semibold theme-text">K-Means Guest Personas (Optimal K = {{ phase2.optimal_k }})
+              </h2>
+              <p class="text-xs theme-muted">Click any persona card to simulate its typical booking profile in the Live
+                Predictor</p>
+            </div>
+            <span
+              class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium border theme-accent-soft">
+              Click Card to Simulate &rarr;
+            </span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-3.5">
+            {% for p in phase2.cluster_personas %}
+            <button type="button" onclick='simulatePersona({{ p | tojson }})'
+              class="clickable-card theme-subtle border rounded-lg p-3.5 text-left w-full">
+              <div class="flex items-start justify-between gap-2">
+                <h3 class="text-xs font-semibold theme-text leading-snug">{{ p.persona_name }}</h3>
+                {% if p.cancellation_rate_pct >= 35 %}
+                <span
+                  class="shrink-0 px-2 py-0.5 text-[11px] font-semibold rounded-full bg-rose-500/15 text-rose-500">{{
+                  "%.1f"|format(p.cancellation_rate_pct) }}%</span>
+                {% elif p.cancellation_rate_pct >= 25 %}
+                <span
+                  class="shrink-0 px-2 py-0.5 text-[11px] font-semibold rounded-full bg-amber-500/15 text-amber-500">{{
+                  "%.1f"|format(p.cancellation_rate_pct) }}%</span>
+                {% else %}
+                <span
+                  class="shrink-0 px-2 py-0.5 text-[11px] font-semibold rounded-full bg-emerald-500/15 text-emerald-500">{{
+                  "%.1f"|format(p.cancellation_rate_pct) }}%</span>
+                {% endif %}
+              </div>
+              <dl class="mt-3 grid grid-cols-2 gap-x-2 gap-y-2 text-xs">
+                <div>
+                  <dt class="theme-muted text-[11px]">Bookings</dt>
+                  <dd class="font-semibold theme-text">{{ "{:,}".format(p.booking_count) }}</dd>
+                </div>
+                <div>
+                  <dt class="theme-muted text-[11px]">Avg Lead</dt>
+                  <dd class="font-semibold theme-text">{{ "%.1f"|format(p.avg_lead_time) }}d</dd>
+                </div>
+                <div>
+                  <dt class="theme-muted text-[11px]">Avg ADR</dt>
+                  <dd class="font-semibold theme-text">${{ "%.2f"|format(p.avg_adr) }}</dd>
+                </div>
+                <div>
+                  <dt class="theme-muted text-[11px]">Rev Risk</dt>
+                  <dd class="font-semibold theme-text">${{ "{:,.0f}".format(p.total_revenue_at_risk) }}</dd>
+                </div>
+              </dl>
+            </button>
+            {% endfor %}
+          </div>
+        </div>
+
+        <!-- Searchable / Sortable Apriori Rules Table -->
+        <div class="theme-card border rounded-xl p-5 shadow-sm">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-4">
+            <div>
+              <h2 class="text-base font-semibold theme-text">Top 10 High-Risk Association Rules (Apriori)</h2>
+              <p class="text-xs theme-muted">Filter rules or click any rule row to simulate that exact risk pattern</p>
+            </div>
+            <input id="rule-search" type="text" placeholder="Filter rules (e.g. 180+ days, Online TA)..."
+              class="theme-input border rounded-lg px-3 py-1.5 text-xs w-full sm:w-64 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          </div>
+          <div class="overflow-x-auto">
+            <table class="min-w-full divide-y theme-border text-xs">
+              <thead class="theme-subtle uppercase theme-muted">
+                <tr>
+                  <th class="px-3 py-2 text-left font-semibold cursor-pointer hover:opacity-80"
+                    onclick="sortRulesTable('rank')">Rank &#8597;</th>
+                  <th class="px-3 py-2 text-left font-semibold">Antecedent Risk Pattern (Click Row to Simulate)</th>
+                  <th class="px-3 py-2 text-right font-semibold cursor-pointer hover:opacity-80"
+                    onclick="sortRulesTable('support')">Support &#8597;</th>
+                  <th class="px-3 py-2 text-right font-semibold cursor-pointer hover:opacity-80"
+                    onclick="sortRulesTable('confidence')">Confidence &#8597;</th>
+                  <th class="px-3 py-2 text-right font-semibold cursor-pointer hover:opacity-80"
+                    onclick="sortRulesTable('lift')">Lift &#8597;</th>
+                </tr>
+              </thead>
+              <tbody id="apriori-tbody" class="divide-y theme-border"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- All Unsupervised Discovery Graphs (Every Graph Clickable to Zoom) -->
+        <div class="theme-card border rounded-xl p-5 shadow-sm">
+          <div class="mb-4">
+            <h2 class="text-base font-semibold theme-text">Pattern Discovery Visual Gallery</h2>
+            <p class="text-xs theme-muted">Click any graph to open high-resolution full-screen view</p>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div class="theme-subtle border rounded-lg p-3">
+              <h3 class="text-xs font-semibold theme-text mb-1">K-Means Elbow &amp; Silhouette (K=2..8)</h3>
+              <img src="/artifacts/kmeans_elbow_silhouette.png" alt="K-Means Elbow & Silhouette"
+                onclick="openLightbox(this.src, 'K-Means Elbow Curve & Silhouette Score')"
+                class="zoomable-img chart-img w-full rounded border theme-border" />
+            </div>
+            <div class="theme-subtle border rounded-lg p-3">
+              <h3 class="text-xs font-semibold theme-text mb-1">Hierarchical Clustering (Ward Dendrogram)</h3>
+              <img src="/artifacts/hierarchical_dendrogram.png" alt="Hierarchical Dendrogram"
+                onclick="openLightbox(this.src, 'Truncated Ward Dendrogram (500 Stratified Bookings)')"
+                class="zoomable-img chart-img w-full rounded border theme-border" />
+            </div>
+            <div class="theme-subtle border rounded-lg p-3">
+              <h3 class="text-xs font-semibold theme-text mb-1">Apriori Risk Rules (Support vs Confidence)</h3>
+              <img src="/artifacts/apriori_risk_rules.png" alt="Apriori Risk Rules"
+                onclick="openLightbox(this.src, 'Apriori Cancellation Rules (Colored by Lift)')"
+                class="zoomable-img chart-img w-full rounded border theme-border" />
+            </div>
+            <div class="theme-subtle border rounded-lg p-3">
+              <h3 class="text-xs font-semibold theme-text mb-1">PCA Scree &amp; 90% Variance Cutoff</h3>
+              <img src="/artifacts/pca_scree_plot.png" alt="PCA Scree Plot"
+                onclick="openLightbox(this.src, 'PCA Scree & Cumulative Explained Variance (10 PCs = 91.80%)')"
+                class="zoomable-img chart-img w-full rounded border theme-border" />
+            </div>
+            <div class="theme-subtle border rounded-lg p-3">
+              <h3 class="text-xs font-semibold theme-text mb-1">2D PCA Projection of Guest Personas</h3>
+              <img src="/artifacts/pca_clusters_2d.png" alt="2D PCA Clusters"
+                onclick="openLightbox(this.src, '2D PCA Projection of K-Means Guest Personas')"
+                class="zoomable-img chart-img w-full rounded border theme-border" />
+            </div>
+            <div class="theme-subtle border rounded-lg p-3">
+              <h3 class="text-xs font-semibold theme-text mb-1">Numerical Feature Correlation Heatmap</h3>
+              <img src="/artifacts/correlation_heatmap.png" alt="Correlation Heatmap"
+                onclick="openLightbox(this.src, 'Correlation Heatmap of Booking & Risk Features')"
+                class="zoomable-img chart-img w-full rounded border theme-border" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================ -->
+      <!-- TAB 3: MODEL EVALUATION (ALL ACCURACIES, ALL GRAPHS, CLICKABLE)  -->
+      <!-- ================================================================ -->
+      <section id="tab-evaluation" class="tab-panel gap-5">
+        <!-- Winner Highlight Banner -->
+        <div
+          class="theme-card border rounded-xl p-5 shadow-sm flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+          <div class="space-y-1">
+            <div class="flex items-center gap-2">
+              <span
+                class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-500/15 text-emerald-500 border border-emerald-500/30">
+                Best Selected Categorization Model
+              </span>
+              <span class="text-xs theme-muted">5 Categorization Models Evaluated</span>
+            </div>
+            <h2 class="text-xl font-bold theme-text">{{ phase3.best_model.name }}</h2>
+            <p class="text-xs sm:text-sm theme-subtext">{{ phase3.best_model.selection_reason }}</p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3 shrink-0">
+            <div class="theme-subtle border rounded-lg px-3.5 py-2 text-center">
+              <p class="text-[11px] theme-muted uppercase">Test Accuracy</p>
+              <p class="text-lg font-bold text-emerald-500">{{ "%.2f"|format(phase3.best_model.test_accuracy * 100) }}%
+              </p>
+            </div>
+            <div class="theme-subtle border rounded-lg px-3.5 py-2 text-center">
+              <p class="text-[11px] theme-muted uppercase">ROC-AUC</p>
+              <p class="text-lg font-bold theme-text">{{ "%.4f"|format(phase3.best_model.roc_auc) }}</p>
+            </div>
+            <div class="theme-subtle border rounded-lg px-3.5 py-2 text-center">
+              <p class="text-[11px] theme-muted uppercase">F1-Score</p>
+              <p class="text-lg font-bold theme-text">{{ "%.4f"|format(phase3.best_model.f1_score) }}</p>
+            </div>
+            <button type="button" onclick="activateTab('predictor')"
+              class="px-4 py-2.5 rounded-lg theme-accent-bg text-white text-xs font-semibold shadow-sm cursor-pointer">
+              Run Live Prediction &rarr;
+            </button>
+          </div>
+        </div>
+
+        <!-- Sortable 5-Model Accuracies Leaderboard + Clicked Model Detail Card -->
+        <div class="grid grid-cols-1 xl:grid-cols-12 gap-5">
+          <div class="xl:col-span-8 theme-card border rounded-xl p-5 shadow-sm">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-3">
+              <div>
+                <h3 class="text-base font-semibold theme-text">5-Model Categorization Accuracies &amp; Metrics</h3>
+                <p class="text-xs theme-muted">Click column headers to sort, or click any model row to inspect its
+                  selection/rejection details</p>
+              </div>
+              <span class="text-xs theme-muted">{{ "{:,}".format(phase3.train_rows) }} Train / {{
+                "{:,}".format(phase3.test_rows) }} Test</span>
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="min-w-full divide-y theme-border text-xs sm:text-sm">
+                <thead class="theme-subtle text-xs uppercase theme-muted">
+                  <tr>
+                    <th class="px-2.5 py-2.5 text-left font-semibold cursor-pointer" onclick="sortLeaderboard('rank')">
+                      Rank &#8597;</th>
+                    <th class="px-2.5 py-2.5 text-left font-semibold cursor-pointer" onclick="sortLeaderboard('model')">
+                      Model &#8597;</th>
+                    <th class="px-2.5 py-2.5 text-right font-semibold cursor-pointer"
+                      onclick="sortLeaderboard('train_accuracy')">Train Acc &#8597;</th>
+                    <th class="px-2.5 py-2.5 text-right font-semibold cursor-pointer"
+                      onclick="sortLeaderboard('test_accuracy')">Test Acc &#8597;</th>
+                    <th class="px-2.5 py-2.5 text-right font-semibold cursor-pointer"
+                      onclick="sortLeaderboard('precision')">Precision &#8597;</th>
+                    <th class="px-2.5 py-2.5 text-right font-semibold cursor-pointer"
+                      onclick="sortLeaderboard('recall')">Recall &#8597;</th>
+                    <th class="px-2.5 py-2.5 text-right font-semibold cursor-pointer"
+                      onclick="sortLeaderboard('f1_score')">F1 &#8597;</th>
+                    <th class="px-2.5 py-2.5 text-right font-semibold cursor-pointer"
+                      onclick="sortLeaderboard('roc_auc')">ROC-AUC &#8597;</th>
+                    <th class="px-2.5 py-2.5 text-right font-semibold cursor-pointer"
+                      onclick="sortLeaderboard('log_loss')">LogLoss &#8597;</th>
+                  </tr>
+                </thead>
+                <tbody id="eval-leaderboard-tbody" class="divide-y theme-border"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Interactive Model Inspector Card -->
+          <div class="xl:col-span-4 theme-card border rounded-xl p-5 shadow-sm flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <h3 class="text-sm font-semibold theme-text">Model Decision Inspector</h3>
+                <span id="inspected-badge"
+                  class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-500/15 text-emerald-500">Selected
+                  Winner</span>
+              </div>
+              <p id="inspected-model-name" class="text-lg font-bold theme-text">{{ phase3.best_model.name }}</p>
+              <p id="inspected-model-reason" class="mt-2 text-xs sm:text-sm theme-subtext leading-relaxed">{{
+                phase3.best_model.selection_reason }}</p>
+
+              <div class="mt-4 grid grid-cols-2 gap-3 text-xs">
+                <div class="theme-subtle border rounded-lg p-3">
+                  <p class="theme-muted">Train Accuracy</p>
+                  <p id="inspected-train-acc" class="mt-1 text-base font-bold theme-text">{{
+                    "%.2f"|format(phase3.best_model.train_accuracy * 100) }}%</p>
+                </div>
+                <div class="theme-subtle border rounded-lg p-3">
+                  <p class="theme-muted">Test Accuracy</p>
+                  <p id="inspected-test-acc" class="mt-1 text-base font-bold text-emerald-500">{{
+                    "%.2f"|format(phase3.best_model.test_accuracy * 100) }}%</p>
+                </div>
+                <div class="theme-subtle border rounded-lg p-3">
+                  <p class="theme-muted">Train-Test Gap</p>
+                  <p id="inspected-gap" class="mt-1 text-base font-bold theme-text">{{
+                    "%.2f"|format((phase3.best_model.train_accuracy - phase3.best_model.test_accuracy) * 100) }}%</p>
+                </div>
+                <div class="theme-subtle border rounded-lg p-3">
+                  <p class="theme-muted">ROC-AUC / F1</p>
+                  <p id="inspected-auc-f1" class="mt-1 text-base font-bold theme-text">{{
+                    "%.4f"|format(phase3.best_model.roc_auc) }} / {{ "%.4f"|format(phase3.best_model.f1_score) }}</p>
+                </div>
+              </div>
+            </div>
+
+            <p class="mt-4 text-[11px] theme-muted">
+              Tip: Click any of the 5 rows in the leaderboard table to compare its selection/rejection rationale.
+            </p>
+          </div>
+        </div>
+
+        <!-- Interactive Plotly Charts: Accuracies + ROC-AUC/F1 -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+          <div class="theme-card border rounded-xl p-5 shadow-sm">
+            <div class="mb-2">
+              <h3 class="text-base font-semibold theme-text">Interactive Model Accuracy Comparison (%)</h3>
+              <p class="text-xs theme-muted">Train vs. Test Accuracy across all 5 categorization models</p>
+            </div>
+            <div id="chart-model-accuracies" class="w-full h-80"></div>
+          </div>
+
+          <div class="theme-card border rounded-xl p-5 shadow-sm">
+            <div class="mb-2">
+              <h3 class="text-base font-semibold theme-text">ROC-AUC &amp; F1-Score Comparison</h3>
+              <p class="text-xs theme-muted">Ranking discrimination (ROC-AUC) and minority-class balance (F1-Score)</p>
+            </div>
+            <div id="chart-roc-f1" class="w-full h-80"></div>
+          </div>
+        </div>
+
+        <!-- All Model Evaluation Static PNG Graphs (2x2 Grid, Clickable to Zoom) -->
+        <div class="theme-card border rounded-xl p-5 shadow-sm">
+          <div class="mb-4">
+            <h3 class="text-base font-semibold theme-text">All Model Evaluation Graphs (Notebook Exports)</h3>
+            <p class="text-xs theme-muted">Click any graph to open high-resolution full-screen zoom</p>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <div class="theme-subtle border rounded-lg p-3.5">
+              <h4 class="text-xs font-semibold theme-text mb-2">1. Categorization Model Accuracy Graph (Train vs. Test
+                %)</h4>
+              <img src="/artifacts/model_accuracy_comparison.png" alt="Model Accuracy Comparison"
+                onclick="openLightbox(this.src, '5-Model Categorization Accuracy Comparison (Train vs. Test)')"
+                class="zoomable-img chart-img w-full rounded border theme-border" />
+            </div>
+            <div class="theme-subtle border rounded-lg p-3.5">
+              <h4 class="text-xs font-semibold theme-text mb-2">2. Multi-Model ROC-AUC Curves</h4>
+              <img src="/artifacts/roc_auc_comparison.png" alt="ROC AUC Comparison"
+                onclick="openLightbox(this.src, 'ROC-AUC Curve Comparison Across 5 Categorization Models')"
+                class="zoomable-img chart-img w-full rounded border theme-border" />
+            </div>
+            <div class="theme-subtle border rounded-lg p-3.5">
+              <h4 class="text-xs font-semibold theme-text mb-2">3. Best Model Confusion Matrix ({{
+                phase3.best_model.name }})</h4>
+              <img src="/artifacts/best_model_confusion_matrix.png" alt="Confusion Matrix"
+                onclick="openLightbox(this.src, 'Confusion Matrix: ' + phase3Data.best_model.name)"
+                class="zoomable-img chart-img w-full rounded border theme-border" />
+            </div>
+            <div class="theme-subtle border rounded-lg p-3.5">
+              <h4 class="text-xs font-semibold theme-text mb-2">4. Top 10 Predictive Features</h4>
+              <img src="/artifacts/feature_importance.png" alt="Feature Importance"
+                onclick="openLightbox(this.src, 'Top 10 Most Important Predictive Features')"
+                class="zoomable-img chart-img w-full rounded border theme-border" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Why Selected vs Why Rejected + Revenue Regression Comparison -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+          <div class="lg:col-span-2 theme-card border rounded-xl p-5 shadow-sm space-y-4">
+            <h3 class="text-base font-semibold theme-text">Model Selection &amp; Rejection Summary</h3>
+            <div class="p-4 rounded-lg bg-emerald-500/10 border border-emerald-500/30">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-sm font-semibold text-emerald-500">Selected: {{ phase3.best_model.name }}</span>
+                <span class="text-xs font-semibold text-emerald-500">Acc {{
+                  "%.2f"|format(phase3.best_model.test_accuracy * 100) }}% &bull; AUC {{
+                  "%.4f"|format(phase3.best_model.roc_auc) }}</span>
+              </div>
+              <p class="mt-1.5 text-sm theme-text">{{ phase3.best_model.selection_reason }}</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              {% for rej in phase3.rejected_models %}
+              <button type="button" onclick="inspectModelByName('{{ rej.model }}')"
+                class="clickable-card p-3.5 rounded-lg theme-subtle border text-left">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-xs font-semibold theme-text">{{ rej.model }}</span>
+                  <span class="text-[11px] font-medium theme-muted">{{ "%.2f"|format(rej.test_accuracy * 100) }}% Acc
+                    &bull; {{ "%.4f"|format(rej.roc_auc) }} AUC</span>
+                </div>
+                <p class="mt-1.5 text-xs theme-subtext">{{ rej.rejection_reason }}</p>
+              </button>
+              {% endfor %}
+            </div>
+          </div>
+
+          <div class="theme-card border rounded-xl p-5 shadow-sm flex flex-col justify-between">
+            <div>
+              <h3 class="text-base font-semibold theme-text">Revenue Regression Evaluation</h3>
+              <p class="text-xs theme-muted mt-1">Predicting <code
+                  class="theme-subtle px-1 rounded">expected_revenue</code></p>
+
+              <div class="mt-4 space-y-3">
+                <div class="p-3.5 rounded-lg border theme-subtle">
+                  <p class="text-xs font-semibold theme-text">{{ phase3.regression_results.linear_regression.model }}
+                  </p>
+                  <div class="mt-2 grid grid-cols-2 gap-2 text-xs theme-subtext">
+                    <div><span class="theme-muted">MAE:</span> <span class="font-semibold theme-text">${{
+                        "%.2f"|format(phase3.regression_results.linear_regression.mae) }}</span></div>
+                    <div><span class="theme-muted">RMSE:</span> <span class="font-semibold theme-text">${{
+                        "%.2f"|format(phase3.regression_results.linear_regression.rmse) }}</span></div>
+                    <div><span class="theme-muted">MSE:</span> <span class="font-semibold theme-text">{{
+                        "{:,.1f}".format(phase3.regression_results.linear_regression.mse) }}</span></div>
+                    <div><span class="theme-muted">R&sup2;:</span> <span class="font-semibold"
+                        style="color: var(--accent);">{{
+                        "%.4f"|format(phase3.regression_results.linear_regression.r2_score) }}</span></div>
+                  </div>
+                </div>
+
+                <div class="p-3.5 rounded-lg border theme-accent-soft">
+                  <p class="text-xs font-semibold">{{ phase3.regression_results.polynomial_regression_deg2.model }}</p>
+                  <div class="mt-2 grid grid-cols-2 gap-2 text-xs">
+                    <div>MAE: <span class="font-semibold">${{
+                        "%.2f"|format(phase3.regression_results.polynomial_regression_deg2.mae) }}</span></div>
+                    <div>RMSE: <span class="font-semibold">${{
+                        "%.2f"|format(phase3.regression_results.polynomial_regression_deg2.rmse) }}</span></div>
+                    <div>MSE: <span class="font-semibold">{{
+                        "%.2f"|format(phase3.regression_results.polynomial_regression_deg2.mse) }}</span></div>
+                    <div>R&sup2;: <span class="font-bold text-emerald-500">{{
+                        "%.4f"|format(phase3.regression_results.polynomial_regression_deg2.r2_score) }}</span></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <p class="mt-4 text-xs theme-muted leading-relaxed">
+              Degree-2 polynomial terms capture the exact <code
+                class="theme-subtle px-1 rounded">adr &times; total_nights</code> interaction, lifting R&sup2; from
+              0.8357 to 1.0000.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================ -->
+      <!-- TAB 4: LIVE CANCELLATION PREDICTOR (FULLY FUNCTIONAL + HISTORY)  -->
+      <!-- ================================================================ -->
+      <section id="tab-predictor" class="tab-panel flex-1 gap-5">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+
+          <!-- Left: Booking Input Form -->
+          <div class="lg:col-span-7 theme-card border rounded-xl p-5 shadow-sm flex flex-col justify-between">
+            <div>
+              <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-4">
+                <div>
+                  <h2 class="text-base font-semibold theme-text">Live Booking Risk Simulator</h2>
+                  <p class="text-xs theme-muted">Real-time inference via {{ phase3.best_model.name }} pipeline</p>
+                </div>
+                <div class="flex flex-wrap gap-1.5">
+                  <button type="button" id="preset-high"
+                    class="px-2.5 py-1.5 text-xs font-medium rounded-lg border border-rose-500/30 bg-rose-500/10 text-rose-500 hover:bg-rose-500/20 cursor-pointer">
+                    High-Risk Preset
+                  </button>
+                  <button type="button" id="preset-medium"
+                    class="px-2.5 py-1.5 text-xs font-medium rounded-lg border border-amber-500/30 bg-amber-500/10 text-amber-500 hover:bg-amber-500/20 cursor-pointer">
+                    Medium-Risk Preset
+                  </button>
+                  <button type="button" id="preset-low"
+                    class="px-2.5 py-1.5 text-xs font-medium rounded-lg border border-emerald-500/30 bg-emerald-500/10 text-emerald-500 hover:bg-emerald-500/20 cursor-pointer">
+                    Low-Risk Preset
+                  </button>
+                  <button type="button" id="preset-reset"
+                    class="px-2.5 py-1.5 text-xs font-medium rounded-lg border theme-subtle theme-subtext hover:opacity-80 cursor-pointer">
+                    Reset
+                  </button>
+                </div>
+              </div>
+
+              <form id="predict-form" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+                <div>
+                  <label for="hotel" class="block text-xs font-medium theme-subtext mb-1">Hotel Type</label>
+                  <select id="hotel" name="hotel"
+                    class="theme-input w-full rounded-lg border px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                    {% for opt in phase3.form_options.hotel %}
+                    <option value="{{ opt }}">{{ opt }}</option>
+                    {% endfor %}
+                  </select>
+                </div>
+
+                <div>
+                  <label for="lead_time" class="block text-xs font-medium theme-subtext mb-1">Lead Time (days)</label>
+                  <input id="lead_time" name="lead_time" type="number" min="0" max="800" value="120" required
+                    class="theme-input w-full rounded-lg border px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+                </div>
+
+                <div>
+                  <label for="adr" class="block text-xs font-medium theme-subtext mb-1">ADR ($ / night)</label>
+                  <input id="adr" name="adr" type="number" min="0" max="5000" step="0.01" value="145" required
+                    class="theme-input w-full rounded-lg border px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+                </div>
+
+                <div>
+                  <label for="total_guests" class="block text-xs font-medium theme-subtext mb-1">Total Guests</label>
+                  <input id="total_guests" name="total_guests" type="number" min="1" max="20" value="2" required
+                    class="theme-input w-full rounded-lg border px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+                </div>
+
+                <div>
+                  <label for="total_nights" class="block text-xs font-medium theme-subtext mb-1">Total Nights</label>
+                  <input id="total_nights" name="total_nights" type="number" min="1" max="60" value="4" required
+                    class="theme-input w-full rounded-lg border px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+                </div>
+
+                <div>
+                  <label for="deposit_type" class="block text-xs font-medium theme-subtext mb-1">Deposit Type</label>
+                  <select id="deposit_type" name="deposit_type"
+                    class="theme-input w-full rounded-lg border px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                    {% for opt in phase3.form_options.deposit_type %}
+                    <option value="{{ opt }}">{{ opt }}</option>
+                    {% endfor %}
+                  </select>
+                </div>
+
+                <div>
+                  <label for="market_segment" class="block text-xs font-medium theme-subtext mb-1">Market
+                    Segment</label>
+                  <select id="market_segment" name="market_segment"
+                    class="theme-input w-full rounded-lg border px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                    {% for opt in phase3.form_options.market_segment %}
+                    <option value="{{ opt }}" {% if opt=='Online TA' %}selected{% endif %}>{{ opt }}</option>
+                    {% endfor %}
+                  </select>
+                </div>
+
+                <div>
+                  <label for="distribution_channel" class="block text-xs font-medium theme-subtext mb-1">Distribution
+                    Channel</label>
+                  <select id="distribution_channel" name="distribution_channel"
+                    class="theme-input w-full rounded-lg border px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                    {% for opt in phase3.form_options.distribution_channel %}
+                    <option value="{{ opt }}" {% if opt=='TA/TO' %}selected{% endif %}>{{ opt }}</option>
+                    {% endfor %}
+                  </select>
+                </div>
+
+                <div>
+                  <label for="customer_type" class="block text-xs font-medium theme-subtext mb-1">Customer Type</label>
+                  <select id="customer_type" name="customer_type"
+                    class="theme-input w-full rounded-lg border px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                    {% for opt in phase3.form_options.customer_type %}
+                    <option value="{{ opt }}" {% if opt=='Transient' %}selected{% endif %}>{{ opt }}</option>
+                    {% endfor %}
+                  </select>
+                </div>
+
+                <div>
+                  <label for="reserved_room_type" class="block text-xs font-medium theme-subtext mb-1">Reserved Room
+                    Type</label>
+                  <select id="reserved_room_type" name="reserved_room_type"
+                    class="theme-input w-full rounded-lg border px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                    {% for opt in phase3.form_options.reserved_room_type %}
+                    <option value="{{ opt }}">{{ opt }}</option>
+                    {% endfor %}
+                  </select>
+                </div>
+
+                <div>
+                  <label for="room_changed" class="block text-xs font-medium theme-subtext mb-1">Room Changed</label>
+                  <select id="room_changed" name="room_changed"
+                    class="theme-input w-full rounded-lg border px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                    <option value="0">No</option>
+                    <option value="1">Yes</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label for="previous_cancellations" class="block text-xs font-medium theme-subtext mb-1">Previous
+                    Cancellations</label>
+                  <input id="previous_cancellations" name="previous_cancellations" type="number" min="0" max="50"
+                    value="0" required
+                    class="theme-input w-full rounded-lg border px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+                </div>
+
+                <div>
+                  <label for="total_of_special_requests" class="block text-xs font-medium theme-subtext mb-1">Special
+                    Requests</label>
+                  <input id="total_of_special_requests" name="total_of_special_requests" type="number" min="0" max="10"
+                    value="0" required
+                    class="theme-input w-full rounded-lg border px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+                </div>
+
+                <div>
+                  <label for="booking_changes" class="block text-xs font-medium theme-subtext mb-1">Booking
+                    Changes</label>
+                  <input id="booking_changes" name="booking_changes" type="number" min="0" max="30" value="0" required
+                    class="theme-input w-full rounded-lg border px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+                </div>
+
+                <div>
+                  <label for="is_repeated_guest" class="block text-xs font-medium theme-subtext mb-1">Repeated
+                    Guest</label>
+                  <select id="is_repeated_guest" name="is_repeated_guest"
+                    class="theme-input w-full rounded-lg border px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                    <option value="0">No</option>
+                    <option value="1">Yes</option>
+                  </select>
+                </div>
+
+                <div class="sm:col-span-2 md:col-span-3 pt-2">
+                  <button type="submit" id="predict-submit-btn"
+                    class="w-full sm:w-auto px-6 py-2.5 rounded-lg theme-accent-bg text-white text-sm font-semibold shadow-sm transition-colors cursor-pointer">
+                    Predict Cancellation Risk
+                  </button>
+                </div>
+              </form>
+            </div>
+
+            <p class="mt-4 text-xs theme-muted">
+              Dropdown options loaded dynamically from <code
+                class="theme-subtle px-1 rounded">artifacts/phase3_summary.json</code>.
+            </p>
+          </div>
+
+          <!-- Right: Live Prediction Output -->
+          <div class="lg:col-span-5 theme-card border rounded-xl p-5 shadow-sm flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <h2 class="text-base font-semibold theme-text">Risk Assessment Output</h2>
+                <span id="risk-badge" class="px-3 py-1 rounded-full text-xs font-semibold theme-subtle theme-subtext">
+                  Awaiting Prediction
+                </span>
+              </div>
+
+              <div id="chart-risk-gauge" class="w-full h-64"></div>
+
+              <div class="mt-3 space-y-3">
+                <div class="p-4 rounded-lg border theme-subtle flex items-center justify-between">
+                  <div>
+                    <p class="text-xs font-medium uppercase tracking-wider theme-muted">Estimated Revenue at Risk</p>
+                    <p class="text-xs theme-muted mt-0.5">Calculated as ADR &times; Total Nights</p>
+                  </div>
+                  <p id="rev-at-risk-val" class="text-2xl font-bold theme-text">$0.00</p>
+                </div>
+
+                <div id="action-card" class="p-4 rounded-lg border theme-accent-soft">
+                  <p class="text-xs font-semibold uppercase tracking-wider">Recommended Hotel Action</p>
+                  <p id="recommended-action-text" class="mt-1.5 text-sm font-medium theme-text">
+                    Submit booking attributes to generate an operational intervention plan.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <p id="predict-status" class="mt-4 text-xs theme-muted">
+              Endpoint: POST /predict &bull; Zero page reload
+            </p>
+          </div>
+        </div>
+
+        <!-- Recent Predictions Log (Clickable to Reload Any Scenario) -->
+        <div class="theme-card border rounded-xl p-5 shadow-sm">
+          <div class="flex items-center justify-between mb-3">
+            <div>
+              <h3 class="text-sm font-semibold theme-text">Recent Live Predictions History</h3>
+              <p class="text-xs theme-muted">Click any previous prediction row to reload its inputs and compare
+                scenarios</p>
+            </div>
+            <button type="button" onclick="clearHistory()"
+              class="px-2.5 py-1 rounded-md text-xs theme-subtle border theme-subtext hover:opacity-80 cursor-pointer">
+              Clear Log
+            </button>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="min-w-full divide-y theme-border text-xs">
+              <thead class="theme-subtle uppercase theme-muted">
+                <tr>
+                  <th class="px-3 py-2 text-left font-semibold">Hotel &amp; Segment</th>
+                  <th class="px-3 py-2 text-right font-semibold">Lead Time</th>
+                  <th class="px-3 py-2 text-right font-semibold">ADR / Nights</th>
+                  <th class="px-3 py-2 text-right font-semibold">Cancel Prob</th>
+                  <th class="px-3 py-2 text-center font-semibold">Risk Tier</th>
+                  <th class="px-3 py-2 text-right font-semibold">Revenue at Risk</th>
+                </tr>
+              </thead>
+              <tbody id="history-tbody" class="divide-y theme-border">
+                <tr>
+                  <td colspan="6" class="px-3 py-3 text-center theme-muted">Run predictions above to log scenarios here.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================ -->
+      <!-- TAB 5: RESEARCH GAP & METHODOLOGY (CLICKABLE NAVIGATION + AUDIT) -->
+      <!-- ================================================================ -->
+      <section id="tab-methodology" class="tab-panel gap-5">
+        <div class="theme-card border rounded-xl p-5 shadow-sm">
+          <div class="mb-4">
+            <h2 class="text-base font-semibold theme-text">3 Core Research Gaps Solved</h2>
+            <p class="text-xs theme-muted">Click any gap card to jump directly to its live interactive view</p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <button type="button" onclick="activateTab('predictor')"
+              class="clickable-card p-5 rounded-xl border theme-subtle text-left">
+              <div class="flex items-center justify-between">
+                <span
+                  class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold border theme-accent-soft">Gap
+                  1 Solved</span>
+                <span class="text-xs font-medium" style="color: var(--accent);">Open Simulator &rarr;</span>
+              </div>
+              <h3 class="mt-3 text-sm font-semibold theme-text">Binary Prediction &rarr; Revenue-at-Risk Quantification
+              </h3>
+              <p class="mt-2 text-xs theme-subtext leading-relaxed">
+                Standard studies optimize accuracy alone without measuring financial exposure. We engineer <code
+                  class="theme-card px-1 rounded border theme-border">expected_revenue</code> (quantifying
+                <strong>$11.48M</strong> at risk), compare Linear vs. Polynomial (degree=2, R&sup2; = 1.0000) revenue
+                models, and surface dollar exposure on every live prediction.
+              </p>
+            </button>
+
+            <button type="button" onclick="activateTab('patterns')"
+              class="clickable-card p-5 rounded-xl border theme-subtle text-left">
+              <div class="flex items-center justify-between">
+                <span
+                  class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold border theme-accent-soft">Gap
+                  2 Solved</span>
+                <span class="text-xs font-medium" style="color: var(--accent);">Open Patterns &rarr;</span>
+              </div>
+              <h3 class="mt-3 text-sm font-semibold theme-text">Static EDA &rarr; Unsupervised Personas &amp; Apriori
+                Rules</h3>
+              <p class="mt-2 text-xs theme-subtext leading-relaxed">
+                Instead of single-variable histograms, Phase 2 integrates <code
+                  class="theme-card px-1 rounded border theme-border">k-means++</code> (6 behavioral personas up to
+                39.8% risk), Hierarchical linkage comparison, PCA dimensionality reduction (10 PCs = 91.80% variance),
+                and Apriori association rules (up to 1.98x lift).
+              </p>
+            </button>
+
+            <button type="button" onclick="activateTab('evaluation')"
+              class="clickable-card p-5 rounded-xl border theme-subtle text-left">
+              <div class="flex items-center justify-between">
+                <span
+                  class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold border theme-accent-soft">Gap
+                  3 Solved</span>
+                <span class="text-xs font-medium" style="color: var(--accent);">Open Evaluation &rarr;</span>
+              </div>
+              <h3 class="mt-3 text-sm font-semibold theme-text">Black-Box Notebook &rarr; Actionable Management System
+              </h3>
+              <p class="mt-2 text-xs theme-subtext leading-relaxed">
+                We eliminate target leakage (<code
+                  class="theme-card px-1 rounded border theme-border">reservation_status</code>, <code
+                  class="theme-card px-1 rounded border theme-border">reservation_status_date</code>), benchmark 5
+                categorization algorithms, and deploy the winning <strong>Stacking Ensemble</strong> into a live Flask
+                decision dashboard with risk-tiered interventions.
+              </p>
+            </button>
+          </div>
+        </div>
+
+        <div class="theme-card border rounded-xl p-5 shadow-sm">
+          <div class="mb-4">
+            <h2 class="text-base font-semibold theme-text">End-to-End Data Science &amp; Machine Learning Architecture
+            </h2>
+            <p class="text-xs theme-muted">Click any pipeline row to navigate to that section of the dashboard</p>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="min-w-full divide-y theme-border text-sm">
+              <thead class="theme-subtle text-xs uppercase theme-muted">
+                <tr>
+                  <th class="px-4 py-3 text-left font-semibold">Pipeline Stage</th>
+                  <th class="px-4 py-3 text-left font-semibold">Data Science &amp; ML Techniques Applied</th>
+                  <th class="px-4 py-3 text-left font-semibold">Engineering Best Practice</th>
+                  <th class="px-4 py-3 text-left font-semibold">Verified Outcome</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y theme-border text-xs sm:text-sm">
+                <tr onclick="activateTab('overview')" class="cursor-pointer hover:opacity-80">
+                  <td class="px-4 py-3 font-semibold theme-text">Data Engineering &amp; Leakage Defense</td>
+                  <td class="px-4 py-3 theme-subtext">Domain imputation, outlier filtering (<code
+                      class="theme-subtle px-1 rounded">adr &lt; 0</code> or <code
+                      class="theme-subtle px-1 rounded">&gt; 5000</code>), deduplication, feature engineering</td>
+                  <td class="px-4 py-3 theme-subtext">Dropped post-outcome leakage fields (<code
+                      class="theme-subtle px-1 rounded">reservation_status</code>, <code
+                      class="theme-subtle px-1 rounded">reservation_status_date</code>)</td>
+                  <td class="px-4 py-3 theme-text">119,390 &rarr; 87,228 clean rows; 6 engineered features</td>
+                </tr>
+                <tr onclick="activateTab('patterns')" class="cursor-pointer hover:opacity-80">
+                  <td class="px-4 py-3 font-semibold theme-text">Unsupervised Segmentation &amp; PCA</td>
+                  <td class="px-4 py-3 theme-subtext"><code class="theme-subtle px-1 rounded">k-means++</code>
+                    clustering, Hierarchical linkage comparison (Ward, Complete, Average), PCA</td>
+                  <td class="px-4 py-3 theme-subtext">Standardized behavioral features validated via Elbow, Silhouette,
+                    and Cophenetic correlation</td>
+                  <td class="px-4 py-3 theme-text">6 guest personas (K=6, Silhouette 0.2546); 10 PCs = 91.80% var</td>
+                </tr>
+                <tr onclick="activateTab('patterns')" class="cursor-pointer hover:opacity-80">
+                  <td class="px-4 py-3 font-semibold theme-text">Association Rule Mining</td>
+                  <td class="px-4 py-3 theme-subtext">One-hot transaction encoding, Apriori itemsets (<code
+                      class="theme-subtle px-1 rounded">min_support=0.02</code>), Lift ranking</td>
+                  <td class="px-4 py-3 theme-subtext">Isolated high-lift multi-factor cancellation rules beyond
+                    single-variable correlations</td>
+                  <td class="px-4 py-3 theme-text">89 actionable rules; top rule 54.40% confidence &amp; 1.98x lift</td>
+                </tr>
+                <tr onclick="activateTab('evaluation')" class="cursor-pointer hover:opacity-80">
+                  <td class="px-4 py-3 font-semibold theme-text">5-Model Categorization &amp; Stacking</td>
+                  <td class="px-4 py-3 theme-subtext">Logistic Regression, Decision Tree, Random Forest,
+                    HistGradientBoosting, Stacking Ensemble</td>
+                  <td class="px-4 py-3 theme-subtext">80/20 stratified split + unified <code
+                      class="theme-subtle px-1 rounded">ColumnTransformer</code> fitted strictly on train folds</td>
+                  <td class="px-4 py-3 theme-text">Stacking Ensemble wins with 80.91% Accuracy &amp; 0.8409 ROC-AUC</td>
+                </tr>
+                <tr onclick="activateTab('predictor')" class="cursor-pointer hover:opacity-80">
+                  <td class="px-4 py-3 font-semibold theme-text">Revenue Modeling &amp; Live Deployment</td>
+                  <td class="px-4 py-3 theme-subtext">Linear vs. Polynomial (degree=2) regression on <code
+                      class="theme-subtle px-1 rounded">expected_revenue</code> + Flask REST API</td>
+                  <td class="px-4 py-3 theme-subtext">Serialized preprocessing + model pipeline via <code
+                      class="theme-subtle px-1 rounded">joblib</code> for real-time inference</td>
+                  <td class="px-4 py-3 theme-text">Polynomial R&sup2; = 1.0000; live risk-tiered scoring at <code
+                      class="theme-subtle px-1 rounded">/predict</code></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="mt-5 grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="theme-subtle border rounded-lg p-3.5">
+              <h4 class="text-xs font-semibold theme-text mb-2">Phase 1 Audit: Missing Values Removed</h4>
+              <img src="/artifacts/missing_values_audit.png" alt="Missing Values Audit"
+                onclick="openLightbox(this.src, 'Raw Dataset Missing Values Audit')"
+                class="zoomable-img chart-img w-full rounded border theme-border" />
+            </div>
+            <div class="theme-subtle border rounded-lg p-3.5">
+              <h4 class="text-xs font-semibold theme-text mb-2">Phase 1 Audit: Lead-Time Risk Curve</h4>
+              <img src="/artifacts/lead_time_risk_curve.png" alt="Lead Time Risk Curve"
+                onclick="openLightbox(this.src, 'Cancellation Rate (%) Across Booking Lead Time Groups')"
+                class="zoomable-img chart-img w-full rounded border theme-border" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Global High-Res Image Zoom Modal (Lightbox) -->
+  <div id="lightbox-modal"
+    class="fixed inset-0 z-50 hidden bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4"
+    onclick="if (event.target === this) closeLightbox()">
+    <div class="theme-card border rounded-2xl max-w-5xl w-full p-4 shadow-2xl">
+      <div class="flex items-center justify-between gap-4 pb-3 border-b theme-border">
+        <h3 id="lightbox-title" class="text-sm sm:text-base font-semibold theme-text">Chart Preview</h3>
+        <div class="flex items-center gap-2">
+          <a id="lightbox-download" href="#" download
+            class="px-3 py-1.5 rounded-lg text-xs font-medium theme-subtle border theme-subtext hover:opacity-80">
+            Download PNG
+          </a>
+          <button type="button" onclick="closeLightbox()"
+            class="px-3 py-1.5 rounded-lg text-xs font-semibold theme-accent-bg text-white cursor-pointer">
+            Close
+          </button>
+        </div>
+      </div>
+      <div class="mt-3 flex justify-center">
+        <img id="lightbox-img" src="" alt="Enlarged Chart" class="max-h-[78vh] w-auto rounded-lg bg-white p-2" />
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const phase1Data = {{ phase1 | tojson }};
+    const phase2Data = {{ phase2 | tojson }};
+    const phase3Data = {{ phase3 | tojson }};
+    const overviewExtraData = {{ overview_charts | tojson }};
+
+    const plotlyConfig = { responsive: true, displayModeBar: false };
+    let currentView = 'hero';
+    let activeTab = 'overview';
+    let overviewRendered = false;
+    let evaluationRendered = false;
+    let gaugeInitialized = false;
+    let needsGaugeRedraw = false;
+    let lastPredictionData = null;
+
+    // ----------------------------------------------------------------
+    // Multi-Stage View Navigation (Hero -> Problem/Solution -> Dashboard)
+    // ----------------------------------------------------------------
+    function showView(viewName) {
+      currentView = viewName;
+      const views = {
+        hero: document.getElementById('view-hero'),
+        story: document.getElementById('view-story'),
+        dashboard: document.getElementById('view-dashboard')
+      };
+
+      Object.entries(views).forEach(([key, el]) => {
+        if (!el) return;
+        if (key === viewName) {
+          el.classList.remove('hidden');
+          el.classList.add('flex');
+          el.classList.remove('view-enter');
+          void el.offsetWidth;
+          el.classList.add('view-enter');
+        } else {
+          el.classList.add('hidden');
+          el.classList.remove('flex');
+        }
+      });
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      if (viewName === 'hero') {
+        startHeroParticles();
+      } else {
+        stopHeroParticles();
+      }
+
+      if (viewName === 'dashboard') {
+        requestAnimationFrame(() => {
+          if (!overviewRendered) {
+            renderOverviewCharts();
+            overviewRendered = true;
+          }
+          resizeActiveCharts();
+        });
+      }
+    }
+
+    // State for interactive sorting and prediction history
+    let currentLeaderboard = [...phase3Data.leaderboard];
+    let leaderboardSortDir = {};
+    let currentRules = [...phase2Data.top_apriori_rules];
+    let rulesSortDir = {};
+    let predictionHistory = [];
+
+    // ----------------------------------------------------------------
+    // Lightbox Modal Controls
+    // ----------------------------------------------------------------
+    function openLightbox(src, title) {
+      document.getElementById('lightbox-img').src = src;
+      document.getElementById('lightbox-title').textContent = title;
+      document.getElementById('lightbox-download').href = src;
+      document.getElementById('lightbox-modal').classList.remove('hidden');
+    }
+
+    function closeLightbox() {
+      document.getElementById('lightbox-modal').classList.add('hidden');
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeLightbox();
+    });
+
+    // ----------------------------------------------------------------
+    // Theme Management (Light / Hotel / Dark)
+    // ----------------------------------------------------------------
+    function getThemeStyle() {
+      const cs = getComputedStyle(document.documentElement);
+      return {
+        bgCard: cs.getPropertyValue('--bg-card').trim(),
+        textPrimary: cs.getPropertyValue('--text-primary').trim(),
+        textSecondary: cs.getPropertyValue('--text-secondary').trim(),
+        plotGrid: cs.getPropertyValue('--plot-grid').trim(),
+        accent: cs.getPropertyValue('--accent').trim(),
+        barFill: cs.getPropertyValue('--plot-bar-fill').trim(),
+        barLine: cs.getPropertyValue('--plot-bar-line').trim(),
+        border: cs.getPropertyValue('--border-color').trim(),
+        bgSubtle: cs.getPropertyValue('--bg-subtle').trim()
+      };
+    }
+
+    const validThemes = ['light', 'hotel', 'ocean', 'sunset', 'dark', 'gold', 'emerald'];
+
+    function applyTheme(themeName) {
+      const resolvedTheme = validThemes.includes(themeName) ? themeName : 'light';
+      document.documentElement.setAttribute('data-theme', resolvedTheme);
+      localStorage.setItem('hc_dashboard_theme', resolvedTheme);
+
+      document.querySelectorAll('.theme-btn').forEach((btn) => {
+        const isSelected = btn.dataset.themeChoice === resolvedTheme;
+        if (isSelected) {
+          btn.className = 'theme-btn inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-semibold transition-colors theme-card theme-text shadow-sm cursor-pointer';
+        } else {
+          btn.className = 'theme-btn inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium transition-colors theme-muted hover:opacity-80 cursor-pointer';
+        }
+      });
+
+      document.querySelectorAll('.theme-swatch').forEach((dot) => {
+        const isSelected = dot.dataset.themeChoice === resolvedTheme;
+        dot.classList.toggle('is-active', isSelected);
+        dot.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
+      });
+
+      document.querySelectorAll('.theme-select').forEach((sel) => {
+        sel.value = resolvedTheme;
+      });
+
+      if (currentView === 'dashboard') {
+        if (activeTab === 'overview' || overviewRendered) {
+          renderOverviewCharts();
+          overviewRendered = true;
+        }
+        if (evaluationRendered) {
+          renderEvaluationCharts();
+        }
+        if (lastPredictionData) {
+          renderGauge(lastPredictionData.cancellation_probability_pct, lastPredictionData.risk_tier);
+          needsGaugeRedraw = false;
+        }
+      } else {
+        overviewRendered = false;
+        evaluationRendered = false;
+        if (lastPredictionData) needsGaugeRedraw = true;
+      }
+
+      updateHeroParticlePalette();
+    }
+
+    document.querySelectorAll('.theme-btn, .theme-swatch').forEach((btn) => {
+      btn.addEventListener('click', () => applyTheme(btn.dataset.themeChoice));
+    });
+    document.querySelectorAll('.theme-select').forEach((sel) => {
+      sel.addEventListener('change', (e) => applyTheme(e.target.value));
+    });
+
+    // ----------------------------------------------------------------
+    // Tab Switching Logic
+    // ----------------------------------------------------------------
+    const tabButtons = document.querySelectorAll('.nav-tab');
+    const tabPanels = document.querySelectorAll('.tab-panel');
+
+    function activateTab(tabName) {
+      activeTab = tabName;
+      tabButtons.forEach((btn) => {
+        const isActive = btn.dataset.tab === tabName;
+        if (isActive) {
+          btn.className = 'nav-tab px-3 py-1.5 rounded-lg text-xs sm:text-[13px] font-medium whitespace-nowrap transition-colors border theme-accent-soft cursor-pointer';
+        } else {
+          btn.className = 'nav-tab px-3 py-1.5 rounded-lg text-xs sm:text-[13px] font-medium whitespace-nowrap transition-colors border border-transparent theme-subtext hover:opacity-80 cursor-pointer';
+        }
+      });
+
+      tabPanels.forEach((panel) => {
+        panel.classList.toggle('active', panel.id === 'tab-' + tabName);
+      });
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      resizeActiveCharts();
+    }
+
+    function resizeActiveCharts() {
+      if (currentView !== 'dashboard') return;
+      if (activeTab === 'overview') {
+        if (!overviewRendered) {
+          renderOverviewCharts();
+          overviewRendered = true;
+        } else {
+          ['chart-lead-time', 'chart-segment-channel', 'chart-monthly-seasonality',
+            'chart-special-requests', 'chart-hotel-room', 'chart-country-risk'].forEach((id) => {
+              const el = document.getElementById(id);
+              if (el) Plotly.Plots.resize(el);
+            });
+        }
+      } else if (activeTab === 'evaluation') {
+        if (!evaluationRendered) {
+          renderEvaluationCharts();
+          evaluationRendered = true;
+        } else {
+          Plotly.Plots.resize(document.getElementById('chart-model-accuracies'));
+          Plotly.Plots.resize(document.getElementById('chart-roc-f1'));
+        }
+      } else if (activeTab === 'predictor') {
+        if (!gaugeInitialized) {
+          runPrediction();
+          gaugeInitialized = true;
+        } else if (needsGaugeRedraw && lastPredictionData) {
+          renderGauge(lastPredictionData.cancellation_probability_pct, lastPredictionData.risk_tier);
+          needsGaugeRedraw = false;
+          Plotly.Plots.resize(document.getElementById('chart-risk-gauge'));
+        } else {
+          Plotly.Plots.resize(document.getElementById('chart-risk-gauge'));
+        }
+      }
+    }
+
+    tabButtons.forEach((btn) => {
+      btn.addEventListener('click', () => activateTab(btn.dataset.tab));
+    });
+    window.addEventListener('resize', resizeActiveCharts);
+
+    // ----------------------------------------------------------------
+    // Tab 1 Charts + Click-to-Simulate Interactions
+    // ----------------------------------------------------------------
+    function renderOverviewCharts() {
+      const t = getThemeStyle();
+      const leadLabels = ['0-7 days', '8-30 days', '31-90 days', '91-180 days', '180+ days'];
+      const leadMidpoints = { '0-7 days': 4, '8-30 days': 18, '31-90 days': 60, '91-180 days': 135, '180+ days': 240 };
+      const leadSummary = phase1Data.lead_time_group_summary;
+
+      const cancelRates = leadLabels.map((lbl) => leadSummary[lbl].cancellation_rate_pct);
+      const revRiskM = leadLabels.map((lbl) => +(leadSummary[lbl].expected_revenue_at_risk / 1000000).toFixed(2));
+      const bookingsText = leadLabels.map((lbl) => leadSummary[lbl].bookings.toLocaleString() + ' bookings');
+
+      Plotly.newPlot('chart-lead-time', [
+        {
+          x: leadLabels,
+          y: revRiskM,
+          type: 'bar',
+          name: 'Revenue at Risk ($M)',
+          marker: { color: t.barFill, line: { color: t.barLine, width: 1.2 } },
+          text: revRiskM.map((v) => '$' + v.toFixed(2) + 'M'),
+          textposition: 'inside',
+          textfont: { color: t.textPrimary },
+          yaxis: 'y2',
+          customdata: bookingsText,
+          hovertemplate: '<b>%{x}</b><br>Revenue at Risk: $%{y:.2f}M<br>%{customdata}<br><i>Click to simulate</i><extra></extra>'
+        },
+        {
+          x: leadLabels,
+          y: cancelRates,
+          type: 'scatter',
+          mode: 'lines+markers',
+          name: 'Cancellation Rate (%)',
+          line: { color: t.accent, width: 3 },
+          marker: { size: 9, color: t.accent },
+          hovertemplate: '<b>%{x}</b><br>Cancellation Rate: %{y:.2f}%<br><i>Click to simulate</i><extra></extra>'
+        }
+      ], {
+        margin: { t: 36, r: 72, b: 96, l: 72 },
+        paper_bgcolor: t.bgCard,
+        plot_bgcolor: t.bgCard,
+        xaxis: {
+          title: { text: 'Lead Time Group', standoff: 14 },
+          tickangle: -45,
+          ticks: 'outside',
+          ticklen: 6,
+          tickcolor: 'rgba(0,0,0,0)',
+          automargin: true
+        },
+        yaxis: {
+          title: { text: 'Cancellation Rate (%)', standoff: 12 },
+          range: [0, 48],
+          gridcolor: t.plotGrid,
+          automargin: true
+        },
+        yaxis2: {
+          title: { text: 'Revenue at Risk ($M)', standoff: 12 },
+          overlaying: 'y',
+          side: 'right',
+          range: [0, 4.5],
+          showgrid: false,
+          automargin: true
+        },
+        legend: { orientation: 'h', y: 1.12, x: 0 },
+        font: { family: 'Inter, sans-serif', size: 12, color: t.textSecondary }
+      }, plotlyConfig);
+
+      document.getElementById('chart-lead-time').on('plotly_click', (ev) => {
+        const lbl = ev.points[0].x;
+        applyPreset({ lead_time: leadMidpoints[lbl] || 90 });
+        activateTab('predictor');
+      });
+
+      const topSegCh = phase2Data.segment_channel_risk.slice(0, 8).reverse();
+      const segLabels = topSegCh.map((r) => r.market_segment + ' \u2022 ' + r.distribution_channel);
+      const segBookings = topSegCh.map((r) => r.bookings);
+      const segRates = topSegCh.map((r) => r.cancellation_rate_pct);
+      const segHover = topSegCh.map((r) =>
+        'Bookings: ' + r.bookings.toLocaleString() +
+        '<br>Cancel Rate: ' + r.cancellation_rate_pct.toFixed(2) + '%' +
+        '<br>Revenue at Risk: $' + r.expected_revenue_at_risk.toLocaleString() +
+        '<br><i>Click to simulate in Predictor</i>'
+      );
+
+      Plotly.newPlot('chart-segment-channel', [{
+        y: segLabels,
+        x: segBookings,
+        type: 'bar',
+        orientation: 'h',
+        marker: {
+          color: segRates,
+          colorscale: [[0, '#94a3b8'], [0.5, '#f59e0b'], [1, '#e11d48']],
+          cmin: 5,
+          cmax: 40,
+          colorbar: { title: { text: 'Cancel Rate (%)', side: 'right' }, thickness: 12, xpad: 14 }
+        },
+        text: segRates.map((r) => r.toFixed(1) + '%'),
+        textposition: 'outside',
+        cliponaxis: false,
+        textfont: { color: t.textSecondary },
+        customdata: segHover,
+        hovertemplate: '<b>%{y}</b><br>%{customdata}<extra></extra>'
+      }], {
+        margin: { t: 20, r: 85, b: 68, l: 225 },
+        paper_bgcolor: t.bgCard,
+        plot_bgcolor: t.bgCard,
+        xaxis: {
+          title: { text: 'Booking Volume', standoff: 14 },
+          range: [0, Math.max(...segBookings) * 1.18],
+          gridcolor: t.plotGrid,
+          ticks: 'outside',
+          ticklen: 6,
+          tickcolor: 'rgba(0,0,0,0)',
+          automargin: true
+        },
+        yaxis: {
+          title: { text: 'Segment \u2022 Channel', standoff: 22 },
+          ticks: 'outside',
+          ticklen: 8,
+          tickcolor: 'rgba(0,0,0,0)',
+          automargin: true
+        },
+        font: { family: 'Inter, sans-serif', size: 11.5, color: t.textSecondary }
+      }, plotlyConfig);
+
+      document.getElementById('chart-segment-channel').on('plotly_click', (ev) => {
+        const parts = String(ev.points[0].y).split(' \u2022 ');
+        if (parts.length === 2) {
+          applyPreset({ market_segment: parts[0], distribution_channel: parts[1] });
+          activateTab('predictor');
+        }
+      });
+
+      // Chart 3: Monthly Seasonality (Booking Volume + Cancellation Rate %)
+      const mRows = overviewExtraData.monthly_seasonality;
+      const mLabels = mRows.map((r) => r.month);
+      const mBookings = mRows.map((r) => r.bookings);
+      const mCancelRates = mRows.map((r) => r.cancellation_rate_pct);
+      const mCustom = mRows.map((r) =>
+        '<b>' + r.full_month + '</b><br>Avg ADR: $' + r.avg_adr.toFixed(2) +
+        '<br>Revenue at Risk: $' + r.revenue_at_risk_m.toFixed(2) + 'M<br><i>Click to simulate in Predictor</i>'
+      );
+
+      Plotly.newPlot('chart-monthly-seasonality', [
+        {
+          x: mLabels,
+          y: mBookings,
+          type: 'bar',
+          name: 'Booking Volume',
+          yaxis: 'y2',
+          marker: { color: t.barFill, line: { color: t.barLine, width: 1.2 } },
+          customdata: mCustom,
+          hovertemplate: '%{customdata}<br>Bookings: %{y:,}<extra></extra>'
+        },
+        {
+          x: mLabels,
+          y: mCancelRates,
+          type: 'scatter',
+          mode: 'lines+markers',
+          name: 'Cancellation Rate (%)',
+          line: { color: '#f43f5e', width: 3 },
+          marker: { size: 8, color: '#f43f5e' },
+          customdata: mCustom,
+          hovertemplate: '%{customdata}<br>Cancel Rate: %{y:.2f}%<extra></extra>'
+        }
+      ], {
+        margin: { t: 36, r: 72, b: 86, l: 68 },
+        paper_bgcolor: t.bgCard,
+        plot_bgcolor: t.bgCard,
+        xaxis: {
+          title: { text: 'Arrival Month', standoff: 14 },
+          tickangle: -45,
+          ticks: 'outside',
+          ticklen: 6,
+          tickcolor: 'rgba(0,0,0,0)',
+          automargin: true
+        },
+        yaxis: {
+          title: { text: 'Cancellation Rate (%)', standoff: 12 },
+          range: [15, 38],
+          gridcolor: t.plotGrid,
+          automargin: true
+        },
+        yaxis2: {
+          title: { text: 'Booking Volume', standoff: 12 },
+          overlaying: 'y',
+          side: 'right',
+          range: [0, 13500],
+          showgrid: false,
+          automargin: true
+        },
+        legend: { orientation: 'h', y: 1.13, x: 0 },
+        font: { family: 'Inter, sans-serif', size: 11.5, color: t.textSecondary }
+      }, plotlyConfig);
+
+      document.getElementById('chart-monthly-seasonality').on('plotly_click', (ev) => {
+        const idx = ev.points[0].pointIndex;
+        const row = mRows[idx];
+        if (row) {
+          applyPreset({ lead_time: Math.round(row.avg_lead_time), adr: Math.round(row.avg_adr) });
+          activateTab('predictor');
+        }
+      });
+
+      // Chart 4: Special Requests Commitment Effect
+      const srRows = overviewExtraData.special_requests_impact;
+      const srLabels = srRows.map((r) => r.requests_label);
+      const srRates = srRows.map((r) => r.cancellation_rate_pct);
+      const srCustom = srRows.map((r) =>
+        'Bookings: ' + r.bookings.toLocaleString() +
+        '<br>Avg ADR: $' + r.avg_adr.toFixed(2) +
+        '<br>Revenue at Risk: $' + r.revenue_at_risk_m.toFixed(2) + 'M<br><i>Click to test in Predictor</i>'
+      );
+
+      Plotly.newPlot('chart-special-requests', [{
+        x: srLabels,
+        y: srRates,
+        type: 'bar',
+        marker: {
+          color: ['#e11d48', '#f59e0b', '#eab308', '#10b981', '#059669'],
+          line: { width: 0 }
+        },
+        text: srRates.map((v) => v.toFixed(1) + '%'),
+        textposition: 'outside',
+        cliponaxis: false,
+        textfont: { color: t.textSecondary },
+        customdata: srCustom,
+        hovertemplate: '<b>%{x}</b><br>Cancel Rate: %{y:.2f}%<br>%{customdata}<extra></extra>'
+      }], {
+        margin: { t: 28, r: 24, b: 92, l: 68 },
+        paper_bgcolor: t.bgCard,
+        plot_bgcolor: t.bgCard,
+        xaxis: {
+          title: { text: 'Special Requests Made by Guest', standoff: 14 },
+          tickangle: -45,
+          ticks: 'outside',
+          ticklen: 6,
+          tickcolor: 'rgba(0,0,0,0)',
+          automargin: true
+        },
+        yaxis: {
+          title: { text: 'Cancellation Rate (%)', standoff: 12 },
+          range: [0, 41],
+          gridcolor: t.plotGrid,
+          automargin: true
+        },
+        font: { family: 'Inter, sans-serif', size: 11.5, color: t.textSecondary }
+      }, plotlyConfig);
+
+      document.getElementById('chart-special-requests').on('plotly_click', (ev) => {
+        const idx = ev.points[0].pointIndex;
+        const row = srRows[idx];
+        if (row) {
+          applyPreset({ total_of_special_requests: row.requests_num });
+          activateTab('predictor');
+        }
+      });
+
+      // Chart 5: Hotel Type x Room Assignment Impact
+      const hrRows = overviewExtraData.hotel_room_impact;
+      const hotels = ['City Hotel', 'Resort Hotel'];
+      const sameRoomRates = hotels.map((h) => hrRows.find((r) => r.hotel === h && r.room_changed === 0).cancellation_rate_pct);
+      const changedRoomRates = hotels.map((h) => hrRows.find((r) => r.hotel === h && r.room_changed === 1).cancellation_rate_pct);
+
+      Plotly.newPlot('chart-hotel-room', [
+        {
+          x: hotels,
+          y: sameRoomRates,
+          type: 'bar',
+          name: 'Same Room Assigned (0)',
+          marker: { color: '#f43f5e' },
+          text: sameRoomRates.map((v) => v.toFixed(2) + '%'),
+          textposition: 'outside',
+          cliponaxis: false,
+          textfont: { color: t.textSecondary },
+          hovertemplate: '<b>%{x} • Same Room</b><br>Cancel Rate: %{y:.2f}%<br><i>Click to simulate</i><extra></extra>'
+        },
+        {
+          x: hotels,
+          y: changedRoomRates,
+          type: 'bar',
+          name: 'Room Upgraded / Changed (1)',
+          marker: { color: '#10b981' },
+          text: changedRoomRates.map((v) => v.toFixed(2) + '%'),
+          textposition: 'outside',
+          cliponaxis: false,
+          textfont: { color: t.textSecondary },
+          hovertemplate: '<b>%{x} • Room Changed</b><br>Cancel Rate: %{y:.2f}%<br><i>Click to simulate</i><extra></extra>'
+        }
+      ], {
+        barmode: 'group',
+        margin: { t: 36, r: 24, b: 82, l: 68 },
+        paper_bgcolor: t.bgCard,
+        plot_bgcolor: t.bgCard,
+        xaxis: {
+          title: { text: 'Hotel Property Type', standoff: 14 },
+          ticks: 'outside',
+          ticklen: 6,
+          tickcolor: 'rgba(0,0,0,0)',
+          automargin: true
+        },
+        yaxis: {
+          title: { text: 'Cancellation Rate (%)', standoff: 12 },
+          range: [0, 41],
+          gridcolor: t.plotGrid,
+          automargin: true
+        },
+        legend: { orientation: 'h', y: 1.13, x: 0 },
+        font: { family: 'Inter, sans-serif', size: 11.5, color: t.textSecondary }
+      }, plotlyConfig);
+
+      document.getElementById('chart-hotel-room').on('plotly_click', (ev) => {
+        const pt = ev.points[0];
+        const rcVal = pt.data.name.includes('Changed') ? '1' : '0';
+        applyPreset({ hotel: pt.x, room_changed: rcVal });
+        activateTab('predictor');
+      });
+
+      // Chart 6: Top 8 Source Countries by Revenue Risk & Cancellation Rate
+      const cRows = overviewExtraData.top_countries_risk;
+      const cLabels = cRows.map((r) => r.label);
+      const cRevM = cRows.map((r) => r.revenue_at_risk_m);
+      const cRates = cRows.map((r) => r.cancellation_rate_pct);
+      const cCustom = cRows.map((r) =>
+        'Bookings: ' + r.bookings.toLocaleString() +
+        '<br>Avg ADR: $' + r.avg_adr.toFixed(2) +
+        '<br>Avg Lead Time: ' + r.avg_lead_time + ' days<br><i>Click to simulate typical booking</i>'
+      );
+
+      Plotly.newPlot('chart-country-risk', [
+        {
+          x: cLabels,
+          y: cRevM,
+          type: 'bar',
+          name: 'Revenue at Risk ($M)',
+          marker: { color: t.barFill, line: { color: t.barLine, width: 1.2 } },
+          text: cRevM.map((v) => '$' + v.toFixed(2) + 'M'),
+          textposition: 'outside',
+          cliponaxis: false,
+          textfont: { color: t.textSecondary },
+          customdata: cCustom,
+          hovertemplate: '<b>%{x}</b><br>Revenue at Risk: $%{y:.2f}M<br>%{customdata}<extra></extra>'
+        },
+        {
+          x: cLabels,
+          y: cRates,
+          type: 'scatter',
+          mode: 'lines+markers',
+          name: 'Cancellation Rate (%)',
+          yaxis: 'y2',
+          line: { color: '#f59e0b', width: 3 },
+          marker: { size: 8, color: '#f59e0b' },
+          customdata: cCustom,
+          hovertemplate: '<b>%{x}</b><br>Cancel Rate: %{y:.2f}%<br>%{customdata}<extra></extra>'
+        }
+      ], {
+        margin: { t: 36, r: 70, b: 96, l: 68 },
+        paper_bgcolor: t.bgCard,
+        plot_bgcolor: t.bgCard,
+        xaxis: {
+          title: { text: 'Guest Source Country', standoff: 14 },
+          tickangle: -45,
+          ticks: 'outside',
+          ticklen: 6,
+          tickcolor: 'rgba(0,0,0,0)',
+          automargin: true
+        },
+        yaxis: {
+          title: { text: 'Revenue at Risk ($M)', standoff: 12 },
+          range: [0, 5.1],
+          gridcolor: t.plotGrid,
+          automargin: true
+        },
+        yaxis2: {
+          title: { text: 'Cancellation Rate (%)', standoff: 12 },
+          overlaying: 'y',
+          side: 'right',
+          range: [10, 44],
+          showgrid: false,
+          automargin: true
+        },
+        legend: { orientation: 'h', y: 1.13, x: 0 },
+        font: { family: 'Inter, sans-serif', size: 11.5, color: t.textSecondary }
+      }, plotlyConfig);
+
+      document.getElementById('chart-country-risk').on('plotly_click', (ev) => {
+        const idx = ev.points[0].pointIndex;
+        const row = cRows[idx];
+        if (row) {
+          applyPreset({
+            lead_time: Math.round(row.avg_lead_time),
+            adr: Math.round(row.avg_adr),
+            total_nights: Math.max(1, Math.round(row.avg_nights))
+          });
+          activateTab('predictor');
+        }
+      });
+    }
+
+    // ----------------------------------------------------------------
+    // Tab 2: Persona Simulation & Apriori Sort/Filter
+    // ----------------------------------------------------------------
+    function simulatePersona(persona) {
+      applyPreset({
+        lead_time: Math.round(persona.avg_lead_time),
+        adr: Math.round(persona.avg_adr),
+        total_nights: Math.max(1, Math.round(persona.avg_total_nights)),
+        total_guests: Math.max(1, Math.round(persona.avg_total_guests)),
+        previous_cancellations: persona.persona_name.includes('Repeat') ? 3 : 0,
+        total_of_special_requests: persona.persona_name.includes('Request') ? 2 : 0
+      });
+      activateTab('predictor');
+    }
+
+    function renderAprioriTable(rows) {
+      const tbody = document.getElementById('apriori-tbody');
+      if (!rows.length) {
+        tbody.innerHTML = '<tr><td colspan="5" class="px-3 py-4 text-center theme-muted">No matching association rules found.</td></tr>';
+        return;
+      }
+      tbody.innerHTML = rows.map((rule) => {
+        const badges = rule.antecedents.map((item) =>
+          `<span class="px-1.5 py-0.5 text-[11px] rounded theme-subtle border theme-subtext">${item}</span>`
+        ).join('');
+        return `
+          <tr class="cursor-pointer hover:opacity-80" onclick='simulateRule(${JSON.stringify(rule.antecedents)})'>
+            <td class="px-3 py-2 font-medium theme-muted">#${rule.rank}</td>
+            <td class="px-3 py-2"><div class="flex flex-wrap gap-1">${badges}</div></td>
+            <td class="px-3 py-2 text-right theme-subtext">${(rule.support * 100).toFixed(2)}%</td>
+            <td class="px-3 py-2 text-right font-medium theme-text">${(rule.confidence * 100).toFixed(2)}%</td>
+            <td class="px-3 py-2 text-right"><span class="inline-flex px-2 py-0.5 text-[11px] font-semibold rounded-full border theme-accent-soft">${rule.lift.toFixed(2)}x</span></td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function simulateRule(antecedents) {
+      const preset = { room_changed: '0', deposit_type: 'No Deposit' };
+      antecedents.forEach((token) => {
+        if (token.startsWith('LeadTime_180+')) preset.lead_time = 240;
+        else if (token.startsWith('LeadTime_91-180')) preset.lead_time = 135;
+        if (token.startsWith('Segment_')) preset.market_segment = token.replace('Segment_', '');
+        if (token.startsWith('Channel_')) preset.distribution_channel = token.replace('Channel_', '');
+        if (token.startsWith('Deposit_')) preset.deposit_type = token.replace('Deposit_', '');
+        if (token === 'Room_Changed') preset.room_changed = '1';
+      });
+      applyPreset(preset);
+      activateTab('predictor');
+    }
+
+    function sortRulesTable(col) {
+      rulesSortDir[col] = !rulesSortDir[col];
+      const asc = rulesSortDir[col];
+      currentRules.sort((a, b) => asc ? a[col] - b[col] : b[col] - a[col]);
+      renderAprioriTable(currentRules);
+    }
+
+    document.getElementById('rule-search').addEventListener('input', (e) => {
+      const q = e.target.value.trim().toLowerCase();
+      const filtered = phase2Data.top_apriori_rules.filter((r) =>
+        r.antecedents.join(' ').toLowerCase().includes(q)
+      );
+      currentRules = filtered;
+      renderAprioriTable(currentRules);
+    });
+
+    // ----------------------------------------------------------------
+    // Tab 3: Model Evaluation Leaderboard Sorting, Inspector & Plotly Charts
+    // ----------------------------------------------------------------
+    function inspectModelByName(modelName) {
+      const m = phase3Data.leaderboard.find((row) => row.model === modelName);
+      if (!m) return;
+
+      const isBest = m.model === phase3Data.best_model.name;
+      const rej = phase3Data.rejected_models.find((r) => r.model === modelName);
+
+      document.getElementById('inspected-model-name').textContent = m.model;
+      document.getElementById('inspected-train-acc').textContent = (m.train_accuracy * 100).toFixed(2) + '%';
+      document.getElementById('inspected-test-acc').textContent = (m.test_accuracy * 100).toFixed(2) + '%';
+      document.getElementById('inspected-gap').textContent = ((m.train_accuracy - m.test_accuracy) * 100).toFixed(2) + '%';
+      document.getElementById('inspected-auc-f1').textContent = m.roc_auc.toFixed(4) + ' / ' + m.f1_score.toFixed(4);
+
+      const badge = document.getElementById('inspected-badge');
+      const reasonEl = document.getElementById('inspected-model-reason');
+      if (isBest) {
+        badge.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-500/15 text-emerald-500';
+        badge.textContent = 'Selected Winner';
+        reasonEl.textContent = phase3Data.best_model.selection_reason;
+      } else {
+        badge.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-slate-500/15 theme-subtext';
+        badge.textContent = 'Rejected Candidate';
+        reasonEl.textContent = rej ? rej.rejection_reason : 'Outperformed by the selected winner.';
+      }
+    }
+
+    function renderLeaderboardTable(rows) {
+      const tbody = document.getElementById('eval-leaderboard-tbody');
+      tbody.innerHTML = rows.map((m) => {
+        const isBest = m.model === phase3Data.best_model.name;
+        const rowCls = isBest ? 'theme-win-row font-medium cursor-pointer' : 'theme-subtext cursor-pointer hover:opacity-80';
+        const pill = isBest ? `<span class="px-1.5 py-0.5 text-[10px] font-semibold rounded-full bg-emerald-600 text-white">Selected</span>` : '';
+        return `
+          <tr class="${rowCls}" onclick="inspectModelByName('${m.model}')">
+            <td class="px-2.5 py-2.5 font-semibold">#${m.rank}</td>
+            <td class="px-2.5 py-2.5"><div class="flex items-center gap-1.5"><span class="font-semibold theme-text">${m.model}</span>${pill}</div></td>
+            <td class="px-2.5 py-2.5 text-right">${(m.train_accuracy * 100).toFixed(2)}%</td>
+            <td class="px-2.5 py-2.5 text-right font-semibold ${isBest ? 'text-emerald-500' : 'theme-text'}">${(m.test_accuracy * 100).toFixed(2)}%</td>
+            <td class="px-2.5 py-2.5 text-right">${m.precision.toFixed(4)}</td>
+            <td class="px-2.5 py-2.5 text-right">${m.recall.toFixed(4)}</td>
+            <td class="px-2.5 py-2.5 text-right">${m.f1_score.toFixed(4)}</td>
+            <td class="px-2.5 py-2.5 text-right font-bold ${isBest ? 'text-emerald-500' : 'theme-text'}">${m.roc_auc.toFixed(4)}</td>
+            <td class="px-2.5 py-2.5 text-right">${m.log_loss.toFixed(4)}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function sortLeaderboard(col) {
+      leaderboardSortDir[col] = !leaderboardSortDir[col];
+      const asc = leaderboardSortDir[col];
+      currentLeaderboard.sort((a, b) => {
+        if (typeof a[col] === 'string') {
+          return asc ? a[col].localeCompare(b[col]) : b[col].localeCompare(a[col]);
+        }
+        return asc ? a[col] - b[col] : b[col] - a[col];
+      });
+      renderLeaderboardTable(currentLeaderboard);
+    }
+
+    function renderEvaluationCharts() {
+      const t = getThemeStyle();
+      const rows = phase3Data.leaderboard;
+      const modelNames = rows.map((r) => r.model);
+      const trainAccs = rows.map((r) => +(r.train_accuracy * 100).toFixed(2));
+      const testAccs = rows.map((r) => +(r.test_accuracy * 100).toFixed(2));
+      const rocVals = rows.map((r) => r.roc_auc);
+      const f1Vals = rows.map((r) => r.f1_score);
+
+      Plotly.newPlot('chart-model-accuracies', [
+        {
+          x: modelNames,
+          y: trainAccs,
+          type: 'bar',
+          name: 'Train Accuracy (%)',
+          text: trainAccs.map((v) => v.toFixed(2) + '%'),
+          textposition: 'outside',
+          marker: { color: t.accent },
+          hovertemplate: '<b>%{x}</b><br>Train Accuracy: %{y:.2f}%<extra></extra>'
+        },
+        {
+          x: modelNames,
+          y: testAccs,
+          type: 'bar',
+          name: 'Test Accuracy (%)',
+          text: testAccs.map((v) => v.toFixed(2) + '%'),
+          textposition: 'outside',
+          marker: { color: '#10b981' },
+          hovertemplate: '<b>%{x}</b><br>Test Accuracy: %{y:.2f}%<extra></extra>'
+        }
+      ], {
+        barmode: 'group',
+        margin: { t: 36, r: 24, b: 118, l: 72 },
+        paper_bgcolor: t.bgCard,
+        plot_bgcolor: t.bgCard,
+        yaxis: { title: { text: 'Accuracy (%)', standoff: 12 }, range: [75, 84], gridcolor: t.plotGrid, automargin: true },
+        xaxis: {
+          title: { text: 'Categorization Model', standoff: 16 },
+          tickangle: -45,
+          ticks: 'outside',
+          ticklen: 6,
+          tickcolor: 'rgba(0,0,0,0)',
+          automargin: true
+        },
+        legend: { orientation: 'h', y: 1.12, x: 0 },
+        font: { family: 'Inter, sans-serif', size: 11.5, color: t.textSecondary }
+      }, plotlyConfig);
+
+      Plotly.newPlot('chart-roc-f1', [
+        {
+          x: modelNames,
+          y: rocVals,
+          type: 'bar',
+          name: 'ROC-AUC',
+          text: rocVals.map((v) => v.toFixed(4)),
+          textposition: 'outside',
+          marker: { color: t.accent },
+          hovertemplate: '<b>%{x}</b><br>ROC-AUC: %{y:.4f}<extra></extra>'
+        },
+        {
+          x: modelNames,
+          y: f1Vals,
+          type: 'bar',
+          name: 'F1-Score',
+          text: f1Vals.map((v) => v.toFixed(4)),
+          textposition: 'outside',
+          marker: { color: '#f59e0b' },
+          hovertemplate: '<b>%{x}</b><br>F1-Score: %{y:.4f}<extra></extra>'
+        }
+      ], {
+        barmode: 'group',
+        margin: { t: 36, r: 24, b: 118, l: 72 },
+        paper_bgcolor: t.bgCard,
+        plot_bgcolor: t.bgCard,
+        yaxis: { title: { text: 'Score (0 - 1)', standoff: 12 }, range: [0.4, 0.95], gridcolor: t.plotGrid, automargin: true },
+        xaxis: {
+          title: { text: 'Categorization Model', standoff: 16 },
+          tickangle: -45,
+          ticks: 'outside',
+          ticklen: 6,
+          tickcolor: 'rgba(0,0,0,0)',
+          automargin: true
+        },
+        legend: { orientation: 'h', y: 1.12, x: 0 },
+        font: { family: 'Inter, sans-serif', size: 11.5, color: t.textSecondary }
+      }, plotlyConfig);
+    }
+
+    // ----------------------------------------------------------------
+    // Tab 4: Live Cancellation Predictor + Gauge + History
+    // ----------------------------------------------------------------
+    function renderGauge(probPct, riskTier) {
+      const t = getThemeStyle();
+      let barColor = '#10b981';
+      if (riskTier === 'high') barColor = '#f43f5e';
+      else if (riskTier === 'medium') barColor = '#f59e0b';
+
+      const activeTheme = document.documentElement.getAttribute('data-theme') || 'light';
+      const isDark = ['dark', 'gold', 'emerald'].includes(activeTheme);
+
+      Plotly.newPlot('chart-risk-gauge', [{
+        type: 'indicator',
+        mode: 'gauge+number',
+        value: probPct,
+        number: { suffix: '%', font: { size: 34, color: t.textPrimary, family: 'Inter, sans-serif' } },
+        title: { text: 'Predicted Cancellation Probability', font: { size: 13, color: t.textSecondary } },
+        gauge: {
+          axis: { range: [0, 100], tickwidth: 1, tickcolor: t.textMuted },
+          bar: { color: barColor, thickness: 0.3 },
+          bgcolor: t.bgSubtle,
+          borderwidth: 1,
+          bordercolor: t.border,
+          steps: isDark
+            ? [
+              { range: [0, 35], color: 'rgba(16, 185, 129, 0.16)' },
+              { range: [35, 65], color: 'rgba(245, 158, 11, 0.18)' },
+              { range: [65, 100], color: 'rgba(244, 63, 94, 0.18)' }
+            ]
+            : [
+              { range: [0, 35], color: '#ecfdf5' },
+              { range: [35, 65], color: '#fffbeb' },
+              { range: [65, 100], color: '#fff1f2' }
+            ],
+          threshold: {
+            line: { color: t.textPrimary, width: 2 },
+            thickness: 0.75,
+            value: probPct
+          }
+        }
+      }], {
+        margin: { t: 45, r: 25, b: 15, l: 25 },
+        paper_bgcolor: t.bgCard,
+        font: { family: 'Inter, sans-serif', color: t.textSecondary }
+      }, plotlyConfig);
+    }
+
+    function renderHistoryTable() {
+      const tbody = document.getElementById('history-tbody');
+      if (!predictionHistory.length) {
+        tbody.innerHTML = '<tr><td colspan="6" class="px-3 py-3 text-center theme-muted">Run predictions above to log scenarios here.</td></tr>';
+        return;
+      }
+      tbody.innerHTML = predictionHistory.map((item, idx) => {
+        let tierBadge = 'bg-emerald-500/15 text-emerald-500';
+        if (item.result.risk_tier === 'high') tierBadge = 'bg-rose-500/15 text-rose-500';
+        else if (item.result.risk_tier === 'medium') tierBadge = 'bg-amber-500/15 text-amber-500';
+
+        return `
+          <tr class="cursor-pointer hover:opacity-80" onclick="reloadHistory(${idx})">
+            <td class="px-3 py-2 font-medium theme-text">${item.payload.hotel} &bull; ${item.payload.market_segment}</td>
+            <td class="px-3 py-2 text-right theme-subtext">${item.payload.lead_time}d</td>
+            <td class="px-3 py-2 text-right theme-subtext">$${item.payload.adr} / ${item.payload.total_nights}n</td>
+            <td class="px-3 py-2 text-right font-semibold theme-text">${item.result.cancellation_probability_pct.toFixed(2)}%</td>
+            <td class="px-3 py-2 text-center"><span class="px-2 py-0.5 rounded-full text-[11px] font-semibold ${tierBadge}">${item.result.risk_level}</span></td>
+            <td class="px-3 py-2 text-right font-semibold theme-text">$${Number(item.result.estimated_revenue_at_risk).toLocaleString(undefined, { minimumFractionDigits: 2 })}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function reloadHistory(idx) {
+      const item = predictionHistory[idx];
+      if (!item) return;
+      applyPreset(item.payload, false);
+    }
+
+    function clearHistory() {
+      predictionHistory = [];
+      renderHistoryTable();
+    }
+
+    async function runPrediction(logToHistory = true) {
+      const form = document.getElementById('predict-form');
+      const formData = new FormData(form);
+      const payload = {};
+      formData.forEach((value, key) => {
+        payload[key] = value;
+      });
+
+      const statusEl = document.getElementById('predict-status');
+      statusEl.textContent = 'Scoring booking via ' + phase3Data.best_model.name + '...';
+
+      try {
+        const res = await fetch('/predict', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          statusEl.textContent = data.error || 'Prediction failed.';
+          return;
+        }
+
+        lastPredictionData = data;
+        renderGauge(data.cancellation_probability_pct, data.risk_tier);
+
+        const badge = document.getElementById('risk-badge');
+        const actionCard = document.getElementById('action-card');
+        const actionText = document.getElementById('recommended-action-text');
+        const revEl = document.getElementById('rev-at-risk-val');
+
+        revEl.textContent = '$' + Number(data.estimated_revenue_at_risk).toLocaleString(undefined, {
+          minimumFractionDigits: 2,
+          maximumFractionDigits: 2
+        });
+        actionText.textContent = data.recommended_action;
+
+        if (data.risk_tier === 'high') {
+          badge.className = 'px-3 py-1 rounded-full text-xs font-semibold bg-rose-500/15 text-rose-500 border border-rose-500/30';
+          badge.textContent = 'High Risk (>65%)';
+          actionCard.className = 'p-4 rounded-lg border border-rose-500/30 bg-rose-500/10 text-rose-500';
+        } else if (data.risk_tier === 'medium') {
+          badge.className = 'px-3 py-1 rounded-full text-xs font-semibold bg-amber-500/15 text-amber-500 border border-amber-500/30';
+          badge.textContent = 'Medium Risk (35–65%)';
+          actionCard.className = 'p-4 rounded-lg border border-amber-500/30 bg-amber-500/10 text-amber-500';
+        } else {
+          badge.className = 'px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/15 text-emerald-500 border border-emerald-500/30';
+          badge.textContent = 'Low Risk (<35%)';
+          actionCard.className = 'p-4 rounded-lg border border-emerald-500/30 bg-emerald-500/10 text-emerald-500';
+        }
+
+        if (logToHistory) {
+          predictionHistory.unshift({ payload: { ...payload }, result: data });
+          predictionHistory = predictionHistory.slice(0, 8);
+          renderHistoryTable();
+        }
+
+        statusEl.textContent = 'Scored live via ' + data.model_used + ' (POST /predict • 200 OK)';
+      } catch (err) {
+        statusEl.textContent = 'Network error while calling /predict.';
+      }
+    }
+
+    document.getElementById('predict-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      runPrediction(true);
+    });
+
+    function applyPreset(values, shouldLog = true) {
+      Object.entries(values).forEach(([key, val]) => {
+        const el = document.getElementById(key);
+        if (el) el.value = val;
+      });
+      runPrediction(shouldLog);
+    }
+
+    document.getElementById('preset-high').addEventListener('click', () => {
+      applyPreset({
+        hotel: 'City Hotel', lead_time: 240, adr: 185, total_guests: 3, total_nights: 5,
+        deposit_type: 'No Deposit', market_segment: 'Online TA', distribution_channel: 'TA/TO',
+        customer_type: 'Transient', reserved_room_type: 'A', room_changed: '0',
+        previous_cancellations: 2, total_of_special_requests: 0, booking_changes: 0, is_repeated_guest: '0'
+      });
+    });
+
+    document.getElementById('preset-medium').addEventListener('click', () => {
+      applyPreset({
+        hotel: 'City Hotel', lead_time: 10, adr: 120, total_guests: 2, total_nights: 3,
+        deposit_type: 'No Deposit', market_segment: 'Online TA', distribution_channel: 'TA/TO',
+        customer_type: 'Transient', reserved_room_type: 'A', room_changed: '0',
+        previous_cancellations: 0, total_of_special_requests: 0, booking_changes: 0, is_repeated_guest: '0'
+      });
+    });
+
+    document.getElementById('preset-low').addEventListener('click', () => {
+      applyPreset({
+        hotel: 'Resort Hotel', lead_time: 5, adr: 110, total_guests: 2, total_nights: 2,
+        deposit_type: 'No Deposit', market_segment: 'Direct', distribution_channel: 'Direct',
+        customer_type: 'Transient', reserved_room_type: 'D', room_changed: '1',
+        previous_cancellations: 0, total_of_special_requests: 2, booking_changes: 1, is_repeated_guest: '1'
+      });
+    });
+
+    document.getElementById('preset-reset').addEventListener('click', () => {
+      document.getElementById('predict-form').reset();
+      runPrediction(false);
+    });
+
+    // ----------------------------------------------------------------
+    // Interactive Hero Background Particle Network (Theme-Reactive)
+    // ----------------------------------------------------------------
+    const heroCanvas = document.getElementById('hero-bg-canvas');
+    const heroCtx = heroCanvas ? heroCanvas.getContext('2d') : null;
+    let heroParticles = [];
+    let heroAnimId = null;
+    let heroMouse = { x: null, y: null };
+    let heroParticleRgb = '99, 102, 241';
+    let heroIsDarkMode = false;
+
+    function hexToRgbTuple(hex) {
+      const clean = (hex || '').replace('#', '').trim();
+      if (clean.length === 3) {
+        const r = parseInt(clean[0] + clean[0], 16);
+        const g = parseInt(clean[1] + clean[1], 16);
+        const b = parseInt(clean[2] + clean[2], 16);
+        return r + ', ' + g + ', ' + b;
+      }
+      if (clean.length === 6) {
+        const r = parseInt(clean.slice(0, 2), 16);
+        const g = parseInt(clean.slice(2, 4), 16);
+        const b = parseInt(clean.slice(4, 6), 16);
+        return r + ', ' + g + ', ' + b;
+      }
+      return '99, 102, 241';
+    }
+
+    function updateHeroParticlePalette() {
+      const activeTheme = document.documentElement.getAttribute('data-theme') || 'light';
+      heroIsDarkMode = ['dark', 'gold', 'emerald'].includes(activeTheme);
+      const t = getThemeStyle();
+      heroParticleRgb = hexToRgbTuple(t.barLine || t.accent || '#6366f1');
+    }
+
+    function resizeHeroCanvas() {
+      if (!heroCanvas || !heroCtx) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const w = heroCanvas.offsetWidth || window.innerWidth;
+      const h = heroCanvas.offsetHeight || window.innerHeight;
+      heroCanvas.width = w * dpr;
+      heroCanvas.height = h * dpr;
+      heroCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      if (!heroParticles.length) {
+        const count = Math.min(54, Math.max(28, Math.floor((w * h) / 26000)));
+        for (let i = 0; i < count; i++) {
+          heroParticles.push({
+            x: Math.random() * w,
+            y: Math.random() * h,
+            vx: (Math.random() - 0.5) * 0.45,
+            vy: (Math.random() - 0.5) * 0.45,
+            radius: 1.4 + Math.random() * 1.8
+          });
+        }
+      }
+    }
+
+    function drawHeroParticlesFrame() {
+      if (!heroCanvas || !heroCtx || currentView !== 'hero') {
+        heroAnimId = null;
+        return;
+      }
+
+      const w = heroCanvas.offsetWidth || window.innerWidth;
+      const h = heroCanvas.offsetHeight || window.innerHeight;
+      heroCtx.clearRect(0, 0, w, h);
+
+      const dotAlpha = heroIsDarkMode ? 0.52 : 0.34;
+      const lineAlphaBase = heroIsDarkMode ? 0.24 : 0.16;
+
+      for (let i = 0; i < heroParticles.length; i++) {
+        const p = heroParticles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+
+        if (p.x < 0 || p.x > w) p.vx *= -1;
+        if (p.y < 0 || p.y > h) p.vy *= -1;
+
+        heroCtx.beginPath();
+        heroCtx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+        heroCtx.fillStyle = 'rgba(' + heroParticleRgb + ', ' + dotAlpha + ')';
+        heroCtx.fill();
+
+        for (let j = i + 1; j < heroParticles.length; j++) {
+          const q = heroParticles[j];
+          const dx = p.x - q.x;
+          const dy = p.y - q.y;
+          const dist = Math.sqrt(dx * dx + dy * dy);
+          if (dist < 135) {
+            const alpha = lineAlphaBase * (1 - dist / 135);
+            heroCtx.beginPath();
+            heroCtx.moveTo(p.x, p.y);
+            heroCtx.lineTo(q.x, q.y);
+            heroCtx.strokeStyle = 'rgba(' + heroParticleRgb + ', ' + alpha.toFixed(3) + ')';
+            heroCtx.lineWidth = 1;
+            heroCtx.stroke();
+          }
+        }
+
+        if (heroMouse.x !== null && heroMouse.y !== null) {
+          const mdx = p.x - heroMouse.x;
+          const mdy = p.y - heroMouse.y;
+          const mdist = Math.sqrt(mdx * mdx + mdy * mdy);
+          if (mdist < 165) {
+            const mAlpha = (heroIsDarkMode ? 0.38 : 0.26) * (1 - mdist / 165);
+            heroCtx.beginPath();
+            heroCtx.moveTo(p.x, p.y);
+            heroCtx.lineTo(heroMouse.x, heroMouse.y);
+            heroCtx.strokeStyle = 'rgba(' + heroParticleRgb + ', ' + mAlpha.toFixed(3) + ')';
+            heroCtx.lineWidth = 1.1;
+            heroCtx.stroke();
+          }
+        }
+      }
+
+      heroAnimId = requestAnimationFrame(drawHeroParticlesFrame);
+    }
+
+    function startHeroParticles() {
+      if (!heroCanvas || !heroCtx) return;
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      updateHeroParticlePalette();
+      resizeHeroCanvas();
+      if (!heroAnimId) {
+        heroAnimId = requestAnimationFrame(drawHeroParticlesFrame);
+      }
+    }
+
+    function stopHeroParticles() {
+      if (heroAnimId) {
+        cancelAnimationFrame(heroAnimId);
+        heroAnimId = null;
+      }
+    }
+
+    const heroSection = document.getElementById('view-hero');
+    if (heroSection) {
+      heroSection.addEventListener('mousemove', (e) => {
+        const rect = heroSection.getBoundingClientRect();
+        heroMouse.x = e.clientX - rect.left;
+        heroMouse.y = e.clientY - rect.top;
+      });
+      heroSection.addEventListener('mouseleave', () => {
+        heroMouse.x = null;
+        heroMouse.y = null;
+      });
+    }
+    window.addEventListener('resize', () => {
+      if (currentView === 'hero') resizeHeroCanvas();
+    });
+
+    // Initial render
+    renderAprioriTable(currentRules);
+    renderLeaderboardTable(currentLeaderboard);
+    const savedTheme = localStorage.getItem('hc_dashboard_theme') || 'light';
+    applyTheme(savedTheme);
+    startHeroParticles();
+  </script>
+</body>
+
+</html>
