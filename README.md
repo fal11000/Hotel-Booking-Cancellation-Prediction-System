@@ -358,6 +358,6 @@ curl -X POST http://127.0.0.1:5050/predict \
 
 <div align="center">
 
-Built by **[Falansh Srivastava](https://github.com/fal11000)** • Predictive Analytics Capstone (`INT234`)
+Built by **[Falansh Srivastava](https://github.com/fal11000)** • Hotel Booking Cancellation Prediction &amp; Revenue Risk System
 
 </div>
