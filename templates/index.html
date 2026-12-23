@@ -268,20 +268,40 @@
       opacity: 0.92;
     }
 
-    @keyframes fadeSlideUp {
+    @keyframes flipPageEnter {
       from {
         opacity: 0;
-        transform: translateY(14px);
+        transform: perspective(1400px) rotateY(-20deg) scale(0.975);
       }
 
       to {
         opacity: 1;
-        transform: translateY(0);
+        transform: perspective(1400px) rotateY(0deg) scale(1);
+      }
+    }
+
+    @keyframes tabFlipEnter {
+      from {
+        opacity: 0;
+        transform: perspective(1400px) rotateY(14deg) scale(0.985);
+      }
+
+      to {
+        opacity: 1;
+        transform: perspective(1400px) rotateY(0deg) scale(1);
       }
     }
 
     .view-enter {
-      animation: fadeSlideUp 0.35s ease-out forwards;
+      transform-origin: center center;
+      backface-visibility: hidden;
+      animation: flipPageEnter 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .tab-panel.tab-flip {
+      transform-origin: center center;
+      backface-visibility: hidden;
+      animation: tabFlipEnter 0.44s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
     html[data-theme="dark"] .chart-img,
@@ -359,7 +379,9 @@
       .hero-orb-1,
       .hero-orb-2,
       .hero-orb-3,
-      .hero-center-glow {
+      .hero-center-glow,
+      .view-enter,
+      .tab-panel.tab-flip {
         animation: none;
       }
     }
@@ -1205,7 +1227,7 @@
           </div>
 
           <!-- Interactive Model Inspector Card -->
-          <div class="xl:col-span-4 theme-card border rounded-xl p-5 shadow-sm flex flex-col justify-between">
+          <div id="model-inspector-card" class="xl:col-span-4 theme-card border rounded-xl p-5 shadow-sm flex flex-col justify-between">
             <div>
               <div class="flex items-center justify-between gap-2 mb-2">
                 <h3 class="text-sm font-semibold theme-text">Model Decision Inspector</h3>
@@ -1558,7 +1580,7 @@
           </div>
 
           <!-- Right: Live Prediction Output -->
-          <div class="lg:col-span-5 theme-card border rounded-xl p-5 shadow-sm flex flex-col justify-between">
+          <div id="predictor-output-card" class="lg:col-span-5 theme-card border rounded-xl p-5 shadow-sm flex flex-col justify-between">
             <div>
               <div class="flex items-center justify-between gap-2 mb-2">
                 <h2 class="text-base font-semibold theme-text">Risk Assessment Output</h2>
@@ -1861,6 +1883,7 @@
             overviewRendered = true;
           }
           resizeActiveCharts();
+          setTimeout(resizeActiveCharts, 470);
         });
       }
     }
@@ -1980,11 +2003,18 @@
       });
 
       tabPanels.forEach((panel) => {
-        panel.classList.toggle('active', panel.id === 'tab-' + tabName);
+        const isTarget = panel.id === 'tab-' + tabName;
+        panel.classList.toggle('active', isTarget);
+        panel.classList.remove('tab-flip');
+        if (isTarget) {
+          void panel.offsetWidth;
+          panel.classList.add('tab-flip');
+        }
       });
 
       window.scrollTo({ top: 0, behavior: 'smooth' });
       resizeActiveCharts();
+      setTimeout(resizeActiveCharts, 460);
     }
 
     function resizeActiveCharts() {
@@ -2520,6 +2550,8 @@
         badge.textContent = 'Rejected Candidate';
         reasonEl.textContent = rej ? rej.rejection_reason : 'Outperformed by the selected winner.';
       }
+
+      triggerFlipAnimation(document.getElementById('model-inspector-card'), 'panel');
     }
 
     function renderLeaderboardTable(rows) {
@@ -2785,6 +2817,9 @@
         }
 
         statusEl.textContent = 'Scored live via ' + data.model_used + ' (POST /predict • 200 OK)';
+        if (gaugeInitialized) {
+          triggerFlipAnimation(document.getElementById('predictor-output-card'), 'panel');
+        }
       } catch (err) {
         statusEl.textContent = 'Network error while calling /predict.';
       }
@@ -2985,6 +3020,81 @@
     }
     window.addEventListener('resize', () => {
       if (currentView === 'hero') resizeHeroCanvas();
+    });
+
+    // ----------------------------------------------------------------
+    // Interactive 3D Flip Animation on Option Clicks & Panels
+    // ----------------------------------------------------------------
+    function triggerFlipAnimation(el, mode = 'option') {
+      if (!el || typeof el.animate !== 'function') return;
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+      if (el._flipAnim) {
+        el._flipAnim.cancel();
+      }
+
+      let keyframes;
+      let duration = 450;
+
+      if (mode === 'panel') {
+        keyframes = [
+          { opacity: 0.72, transform: 'perspective(1200px) rotateY(-18deg) scale(0.985)' },
+          { opacity: 1, transform: 'perspective(1200px) rotateY(0deg) scale(1)' }
+        ];
+        duration = 420;
+      } else if (mode === 'card') {
+        keyframes = [
+          { transform: 'perspective(950px) rotateY(0deg) scale(1)' },
+          { transform: 'perspective(950px) rotateY(180deg) scale(1.02)', offset: 0.48 },
+          { transform: 'perspective(950px) rotateY(360deg) scale(1)' }
+        ];
+        duration = 500;
+      } else if (mode === 'row') {
+        keyframes = [
+          { transform: 'perspective(750px) rotateX(0deg)' },
+          { transform: 'perspective(750px) rotateX(180deg)', offset: 0.48 },
+          { transform: 'perspective(750px) rotateX(360deg)' }
+        ];
+        duration = 420;
+      } else {
+        keyframes = [
+          { transform: 'perspective(650px) rotateY(0deg) scale(1)' },
+          { transform: 'perspective(650px) rotateY(180deg) scale(1.06)', offset: 0.48 },
+          { transform: 'perspective(650px) rotateY(360deg) scale(1)' }
+        ];
+        duration = 450;
+      }
+
+      el._flipAnim = el.animate(keyframes, {
+        duration: duration,
+        easing: 'cubic-bezier(0.22, 1, 0.36, 1)'
+      });
+    }
+
+    document.addEventListener('click', (e) => {
+      const cardEl = e.target.closest('.clickable-card');
+      if (cardEl) {
+        triggerFlipAnimation(cardEl, 'card');
+        return;
+      }
+
+      const btnEl = e.target.closest('.nav-tab, .theme-btn, .theme-swatch, button, a[download]');
+      if (btnEl) {
+        triggerFlipAnimation(btnEl, 'option');
+        return;
+      }
+
+      const rowEl = e.target.closest('th[onclick], tbody tr.cursor-pointer');
+      if (rowEl) {
+        triggerFlipAnimation(rowEl, 'row');
+      }
+    });
+
+    document.addEventListener('change', (e) => {
+      const selEl = e.target.closest('select');
+      if (selEl) {
+        triggerFlipAnimation(selEl, 'row');
+      }
     });
 
     // Initial render
