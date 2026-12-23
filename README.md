@@ -63,53 +63,33 @@ Instead of stopping at a static notebook or binary `0/1` classifier, this projec
 
 ## 📸 Live Website Showcase
 
-> ✨ Every screenshot below was captured directly from the running Flask application across its **7 curated themes** (`Light`, `Hotel`, `Ocean`, `Sunset`, `Dark`, `Gold`, `Emerald`), **interactive 3D flip animations**, and **responsive fit-to-screen tabs**.
+> ✨ Interactive **3-Stage Flask Web Application** featuring an **animated HTML5 constellation hero**, **3D flip click feedback**, **7 switchable color themes** (`Light`, `Hotel`, `Ocean`, `Sunset`, `Dark`, `Gold`, `Emerald`), **6 interactive overview charts with explanations**, **Model Arena**, and a **Live `POST /predict` Risk Simulator**.
 
-### 1️⃣ Stage 1 — Animated Constellation Hero Screen (`Gold` Theme)
-> Features theme-reactive glowing aurora orbs, drifting dot-matrix grid, mouse-interactive HTML5 `<canvas>` particle constellation network, frosted glass KPI pills, and clickable entry into the Problem Statement & Solution.
+<table>
+  <tr>
+    <td width="50%" align="center">
+      <b>✨ Animated Constellation Hero (<code>Gold</code> Theme)</b><br/>
+      <sub>Theme-reactive aurora orbs, dot matrix &amp; clickable Problem Statement transition</sub><br/><br/>
+      <img src="screenshots/01_hero_gold.png" alt="Landing Hero Gold Theme"/>
+    </td>
+    <td width="50%" align="center">
+      <b>📊 Executive Analytics Dashboard (<code>Dark</code> Theme)</b><br/>
+      <sub>4 clickable KPIs, 6 interactive Plotly charts with explanations &amp; 5-tab navigation</sub><br/><br/>
+      <img src="screenshots/03_executive_overview.png" alt="Executive Overview Dashboard"/>
+    </td>
+  </tr>
+</table>
 
-![Landing Hero Gold Theme](screenshots/01_hero_gold.png)
+<details>
+<summary><b>🧭 Explore All 5 Interactive Dashboard Tabs Included in the App</b></summary>
 
----
+1. **📊 1. Executive Overview:** 4 clickable KPI cards + **6 interactive Plotly.js charts** (*Lead-Time Risk Curve*, *Segment × Channel*, *Monthly Seasonality*, *Special Requests Effect*, *Hotel Type × Room Assignment*, *Top 8 Source Countries*) with plain-English explanations & click-to-simulate links.
+2. **🔍 2. Risk Patterns:** Interactive **6 K-Means Guest Persona cards** (click to simulate), searchable/sortable **Top 10 Apriori Rules**, and a lightbox-zoomable visual gallery.
+3. **🏆 3. Model Evaluation:** Sortable **5-Model Leaderboard**, **Model Decision Inspector** (selection & rejection reasons), Train vs. Test Accuracy & ROC-AUC/F1 graphs, and Revenue Regression metrics.
+4. **⚡ 4. Live Predictor:** Real-time `POST /predict` inference via **Stacking Ensemble** — displays a **0–100% Cancellation Risk Gauge**, risk badge, `ADR × Total Nights` revenue exposure, operational hotel action, and scenario history log.
+5. **🧪 5. Research & Methodology:** Interactive research-gap cards and Phase 1–3 pipeline audit summary.
 
-### 2️⃣ Stage 2 — Detailed Problem Statement, Research Gaps & End-to-End Solution (`Dark` Theme)
-> Presents the hospitality business problem, the 3 core research gaps solved, and the 4-stage pipeline before launching into the analytics dashboard.
-
-![Problem Statement and Solution](screenshots/02_problem_solution_dark.png)
-
----
-
-### 3️⃣ Stage 3 (Tab 1) — Executive Overview (`6` Interactive Charts + Explanations, `Light` Theme)
-> Combines 4 clickable KPI cards with **6 non-redundant Plotly.js visualizations**—each paired with a clear **"What this graph shows"** explanation card, `45°` rotated category ticks, and **click-to-simulate** integration into the Live Predictor:
-> 1. **Lead-Time Risk Curve** (`8.42%` at 0–7 days → `39.74%` at 180+ days)
-> 2. **Market Segment × Channel Breakdown** (`Online TA • TA/TO`: `51,254` bookings, `35.51%` cancel rate)
-> 3. **Monthly Seasonality Trend** (August peak: `11,242` bookings, `$151.06` avg ADR, `32.22%` cancel rate)
-> 4. **Special Requests Commitment Effect** (`0` requests: `33.25%` → `4+` requests: `10.11%`)
-> 5. **Hotel Type × Room Assignment Impact** (Reassigned rooms drop to `5.25%` City / `4.31%` Resort)
-> 6. **Top 8 Guest Source Countries** (`Portugal PRT`: `$4.22M` at risk / `35.76%` cancel rate)
-
-![Executive Overview Dashboard](screenshots/03_executive_overview.png)
-
----
-
-### 4️⃣ Stage 3 (Tab 2) — Unsupervised Risk Patterns (`Hotel Ivory` Theme)
-> Interactive **6 K-Means Guest Persona cards** (click any persona to pre-fill the predictor), searchable & sortable **Top 10 Apriori Association Rules**, and a zoomable high-resolution visual gallery.
-
-![Risk Patterns Tab](screenshots/04_risk_patterns_hotel.png)
-
----
-
-### 5️⃣ Stage 3 (Tab 3) — Model Evaluation Arena (`Ocean` Theme)
-> Sortable **5-Model Categorization Leaderboard**, interactive **Model Decision Inspector** (selection & rejection rationale), grouped **Train vs. Test Accuracy** & **ROC-AUC / F1-Score** charts, exported notebook evaluation graphs, and **Linear vs. Polynomial Regression** metrics.
-
-![Model Evaluation Arena](screenshots/05_model_evaluation_ocean.png)
-
----
-
-### 6️⃣ Stage 3 (Tab 4) — Live Cancellation Predictor & Intervention Engine (`Emerald` Theme)
-> Powered by `POST /predict` using the serialized **`Stacking Ensemble`** pipeline—outputs an interactive **0–100% Cancellation Probability Gauge**, **Risk Tier Badge** (`Low <35%`, `Medium 35–65%`, `High >65%`), **Estimated Revenue at Risk (`ADR × Total Nights`)**, **Operational Hotel Action**, and clickable **Prediction History Log**.
-
-![Live Cancellation Predictor](screenshots/06_live_predictor_emerald.png)
+</details>
 
 ---
 
@@ -245,33 +225,13 @@ Implemented in [notebooks/03_phase3_modeling.ipynb](notebooks/03_phase3_modeling
 
 ---
 
-## 📊 Notebook Chart Gallery
+## 📊 Key Notebook Charts Gallery
 
 <table>
   <tr>
     <td width="50%" align="center">
-      <b>📈 Lead-Time Cancellation Risk Curve</b><br/>
-      <img src="artifacts/lead_time_risk_curve.png" alt="Lead Time Risk Curve"/>
-    </td>
-    <td width="50%" align="center">
-      <b>🔥 Market Segment × Channel Heatmap</b><br/>
-      <img src="artifacts/segment_channel_risk.png" alt="Segment Channel Heatmap"/>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" align="center">
-      <b>🧩 K-Means Elbow &amp; Silhouette Score</b><br/>
-      <img src="artifacts/kmeans_elbow_silhouette.png" alt="KMeans Elbow Silhouette"/>
-    </td>
-    <td width="50%" align="center">
       <b>🌐 2D PCA Projection of Guest Personas</b><br/>
       <img src="artifacts/pca_clusters_2d.png" alt="PCA Clusters 2D"/>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" align="center">
-      <b>📊 5-Model Train vs. Test Accuracy</b><br/>
-      <img src="artifacts/model_accuracy_comparison.png" alt="Model Accuracy Comparison"/>
     </td>
     <td width="50%" align="center">
       <b>🎯 Multi-Model ROC-AUC Curves</b><br/>
@@ -280,8 +240,8 @@ Implemented in [notebooks/03_phase3_modeling.ipynb](notebooks/03_phase3_modeling
   </tr>
   <tr>
     <td width="50%" align="center">
-      <b>🧮 Best Model Confusion Matrix</b><br/>
-      <img src="artifacts/best_model_confusion_matrix.png" alt="Best Model Confusion Matrix"/>
+      <b>📊 5-Model Train vs. Test Accuracy</b><br/>
+      <img src="artifacts/model_accuracy_comparison.png" alt="Model Accuracy Comparison"/>
     </td>
     <td width="50%" align="center">
       <b>🔑 Top 10 Predictive Features</b><br/>
@@ -291,15 +251,15 @@ Implemented in [notebooks/03_phase3_modeling.ipynb](notebooks/03_phase3_modeling
 </table>
 
 <details>
-<summary><b>🖼️ View Additional Phase 1 &amp; Phase 2 Diagnostic Charts (Missing Audit, Correlation Heatmap, Dendrogram, Apriori, PCA Scree)</b></summary>
+<summary><b>🖼️ View All 9 Additional Diagnostic Charts (EDA, Clustering, Confusion Matrix &amp; PCA Scree)</b></summary>
 
-| Chart | Preview |
-| :--- | :---: |
-| Missing Values Audit | ![Missing Values](artifacts/missing_values_audit.png) |
-| Feature Correlation Heatmap | ![Correlation Heatmap](artifacts/correlation_heatmap.png) |
-| Ward Hierarchical Dendrogram | ![Hierarchical Dendrogram](artifacts/hierarchical_dendrogram.png) |
-| Apriori High-Risk Rules (Support vs. Confidence) | ![Apriori Risk Rules](artifacts/apriori_risk_rules.png) |
-| PCA Scree & Cumulative Variance Plot | ![PCA Scree Plot](artifacts/pca_scree_plot.png) |
+| Chart | Chart |
+| :---: | :---: |
+| ![Missing Values](artifacts/missing_values_audit.png) | ![Lead Time Curve](artifacts/lead_time_risk_curve.png) |
+| ![Correlation Heatmap](artifacts/correlation_heatmap.png) | ![Segment Channel Heatmap](artifacts/segment_channel_risk.png) |
+| ![KMeans Elbow Silhouette](artifacts/kmeans_elbow_silhouette.png) | ![Hierarchical Dendrogram](artifacts/hierarchical_dendrogram.png) |
+| ![Apriori Risk Rules](artifacts/apriori_risk_rules.png) | ![PCA Scree Plot](artifacts/pca_scree_plot.png) |
+| ![Best Model Confusion Matrix](artifacts/best_model_confusion_matrix.png) | *All 13 plots include bold axis labels & rotated ticks* |
 
 </details>
 
@@ -331,11 +291,7 @@ Hotel-Booking-Cancellation-Prediction-System/
 │   └── index.html                             # 3-stage interactive web UI (7 themes + 3D flip animations)
 └── screenshots/
     ├── 01_hero_gold.png                       # Animated Hero Screen (Gold theme)
-    ├── 02_problem_solution_dark.png           # Problem Statement & Solution (Dark theme)
-    ├── 03_executive_overview.png              # 6 Overview Charts + Explanations (Light theme)
-    ├── 04_risk_patterns_hotel.png             # Personas & Apriori Rules (Hotel theme)
-    ├── 05_model_evaluation_ocean.png          # 5-Model Arena & Inspector (Ocean theme)
-    └── 06_live_predictor_emerald.png          # Live Risk Gauge & Action Engine (Emerald theme)
+    └── 03_executive_overview.png              # Executive Overview Dashboard (Dark theme)
 ```
 
 ---
