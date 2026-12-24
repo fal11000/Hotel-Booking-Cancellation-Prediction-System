@@ -143,24 +143,25 @@ Implemented in [notebooks/01_phase1_data_prep.ipynb](notebooks/01_phase1_data_pr
   - Extreme outlier (`adr > 5000`): **`1`** row
   - Exact duplicate rows: **`31,980`** rows
 - **🛡️ Strict Leakage Prevention:** Removed `reservation_status` and `reservation_status_date` (post-outcome variables that leak `is_canceled`).
+- **🏷️ Clean Arrival Column Names:** Renamed `arrival_date_year` → `arrival_year`, `arrival_date_month` → `arrival_month`, `arrival_date_week_number` → `arrival_week`, and `arrival_date_day_of_month` → `arrival_date` (exact values preserved).
 - **⚙️ 6 Engineered Features:**
   - `total_guests = adults + children + babies`
   - `total_nights = stays_in_weekend_nights + stays_in_week_nights`
   - `room_changed = 1 if reserved_room_type != assigned_room_type else 0`
   - `prev_cancel_ratio = previous_cancellations / (previous_cancellations + previous_bookings_not_canceled + 1e-5)`
   - `expected_revenue = adr × total_nights`
-  - `lead_time_group` binned into `0-7 days`, `8-30 days`, `31-90 days`, `91-180 days`, `180+ days`
+  - `lead_time_group` binned into non-overlapping intervals (`right=False`): `0-6 days`, `7-29 days`, `30-89 days`, `90-179 days`, `180+ days`
 
 <details>
 <summary><b>📅 Expand Lead-Time Window Risk Summary</b></summary>
 
 | Lead-Time Window | Bookings | Cancellations | Cancellation Rate | Revenue at Risk |
 | :--- | :---: | :---: | :---: | :---: |
-| `0-7 days` | 18,203 | 1,532 | **8.42%** | `$385,212.81` |
-| `8-30 days` | 16,326 | 4,145 | **25.39%** | `$1,767,350.55` |
-| `31-90 days` | 22,719 | 7,279 | **32.04%** | `$3,305,095.17` |
-| `91-180 days` | 18,224 | 6,380 | **35.01%** | `$3,462,951.05` |
-| `180+ days` | 11,756 | 4,672 | **39.74%** | `$2,558,033.40` |
+| `0-6 days` | 17,014 | 1,380 | **8.11%** | `$331,040.04` |
+| `7-29 days` | 16,981 | 4,130 | **24.32%** | `$1,758,080.10` |
+| `30-89 days` | 22,986 | 7,377 | **32.09%** | `$3,324,963.06` |
+| `90-179 days` | 18,315 | 6,388 | **34.88%** | `$3,473,716.27` |
+| `180+ days` | 11,932 | 4,733 | **39.67%** | `$2,590,843.51` |
 
 </details>
 
@@ -180,7 +181,7 @@ Implemented in [notebooks/02_phase2_pattern_discovery.ipynb](notebooks/02_phase2
 | 6 | **Engaged High-Request Planners** | 11,871 | **19.04%** | 71.71d | `$113.07` | `$943,497.46` |
 
 - **Hierarchical Clustering (`n = 500` stratified sample):** Compared `ward` (`cophenetic = 0.4663`), `complete` (`0.5437`), and `average` (`0.7541`, `silhouette = 0.3139`).
-- **Apriori Association Rule Mining (`min_support = 0.02`):** Top cancellation rule `{Channel_TA/TO, LeadTime_180+ days, Room_Same, Segment_Online TA} → Canceled` achieves **`54.40%` confidence** and **`1.9766x` lift**.
+- **Apriori Association Rule Mining (`min_support = 0.02`):** Top cancellation rule `{Channel_TA/TO, LeadTime_180+ days, Room_Same, Segment_Online TA} → Canceled` achieves **`54.40%` confidence** and **`1.9765x` lift**.
 - **PCA Dimensionality Reduction:** `PC1` (`18.45%`) + `PC2` (`12.51%`) visualize cluster separation cleanly; **`10` components** retain **`91.80%`** total variance.
 
 ---
@@ -192,13 +193,13 @@ Implemented in [notebooks/03_phase3_modeling.ipynb](notebooks/03_phase3_modeling
 
 | Rank | Model | Train Acc | Test Acc | Precision | Recall | F1-Score | ROC-AUC | Log Loss | Status |
 | :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| 🥇 **#1** | **Stacking Ensemble** *(RF + HistGB → LR)* | **81.49%** | **80.91%** | 0.7230 | **0.4969** | **0.5890** | **0.8409** | 0.4262 | ✅ **Selected Winner** |
-| 🥈 #2 | **HistGradientBoosting** | 81.16% | 80.64% | 0.7218 | 0.4825 | 0.5784 | 0.8405 | **0.4221** | Rejected candidate |
-| 🥉 #3 | **Random Forest** | 81.49% | 80.82% | **0.7373** | 0.4711 | 0.5748 | 0.8380 | 0.4277 | Rejected candidate |
-| #4 | **Decision Tree** (`max_depth=12`) | 81.42% | 80.08% | 0.7045 | 0.4756 | 0.5679 | 0.8160 | 0.6804 | Rejected candidate |
-| #5 | **Logistic Regression** | 78.71% | 78.80% | 0.7079 | 0.3911 | 0.5038 | 0.7991 | 0.4640 | Rejected candidate |
+| 🥇 **#1** | **Stacking Ensemble** *(RF + HistGB → LR)* | **81.49%** | **80.91%** | 0.7230 | **0.4969** | **0.5890** | **0.8409** | 0.4262 | ✅ **Selected Model** |
+| 🥈 #2 | **HistGradientBoosting** | 81.16% | 80.64% | 0.7218 | 0.4825 | 0.5784 | 0.8405 | **0.4221** | Other tested model |
+| 🥉 #3 | **Random Forest** | 81.49% | 80.82% | **0.7373** | 0.4711 | 0.5748 | 0.8380 | 0.4277 | Other tested model |
+| #4 | **Decision Tree** (`max_depth=12`) | 81.42% | 80.08% | 0.7045 | 0.4756 | 0.5679 | 0.8160 | 0.6804 | Other tested model |
+| #5 | **Logistic Regression** | 78.71% | 78.80% | 0.7079 | 0.3911 | 0.5038 | 0.7991 | 0.4640 | Other tested model |
 
-> **Why `Stacking Ensemble` Won:** Achieved the highest **Test Accuracy (`80.91%`)**, highest **ROC-AUC (`0.8409`)**, and highest **F1-Score (`0.5890`)** with only a **`0.58%`** train–test generalization gap.
+> **Why `Stacking Ensemble` Selected:** Achieved the highest **Test Accuracy (`80.91%`)**, highest **ROC-AUC (`0.8409`)**, and highest **F1-Score (`0.5890`)** with only a **`0.58%`** train–test generalization gap.
 
 #### 💵 Revenue Regression Comparison (`expected_revenue`)
 
@@ -240,8 +241,8 @@ Implemented in [notebooks/03_phase3_modeling.ipynb](notebooks/03_phase3_modeling
   </tr>
   <tr>
     <td width="50%" align="center">
-      <b>📊 5-Model Train vs. Test Accuracy</b><br/>
-      <img src="artifacts/model_accuracy_comparison.png" alt="Model Accuracy Comparison"/>
+      <b>💳 Deposit Type vs. Cancellation Rate (%)</b><br/>
+      <img src="artifacts/deposit_type_risk.png" alt="Deposit Type Risk"/>
     </td>
     <td width="50%" align="center">
       <b>🔑 Top 10 Predictive Features</b><br/>
@@ -251,7 +252,7 @@ Implemented in [notebooks/03_phase3_modeling.ipynb](notebooks/03_phase3_modeling
 </table>
 
 <details>
-<summary><b>🖼️ View All 9 Additional Diagnostic Charts (EDA, Clustering, Confusion Matrix &amp; PCA Scree)</b></summary>
+<summary><b>🖼️ View All 10 Additional Diagnostic Charts (EDA, Clustering, Confusion Matrix &amp; Room Change)</b></summary>
 
 | Chart | Chart |
 | :---: | :---: |
@@ -259,7 +260,7 @@ Implemented in [notebooks/03_phase3_modeling.ipynb](notebooks/03_phase3_modeling
 | ![Correlation Heatmap](artifacts/correlation_heatmap.png) | ![Segment Channel Heatmap](artifacts/segment_channel_risk.png) |
 | ![KMeans Elbow Silhouette](artifacts/kmeans_elbow_silhouette.png) | ![Hierarchical Dendrogram](artifacts/hierarchical_dendrogram.png) |
 | ![Apriori Risk Rules](artifacts/apriori_risk_rules.png) | ![PCA Scree Plot](artifacts/pca_scree_plot.png) |
-| ![Best Model Confusion Matrix](artifacts/best_model_confusion_matrix.png) | *All 13 plots include bold axis labels & rotated ticks* |
+| ![Best Model Confusion Matrix](artifacts/best_model_confusion_matrix.png) | ![Room Changed Risk](artifacts/room_changed_risk.png) |
 
 </details>
 
