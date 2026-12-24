@@ -151,9 +151,9 @@
         "Segment_Online TA"
       ],
       "consequent": "Canceled",
-      "support": 0.0371,
+      "support": 0.0377,
       "confidence": 0.544,
-      "lift": 1.9766
+      "lift": 1.9765
     },
     {
       "rank": 2,
@@ -165,9 +165,9 @@
         "Segment_Online TA"
       ],
       "consequent": "Canceled",
-      "support": 0.037,
-      "confidence": 0.5437,
-      "lift": 1.9753
+      "support": 0.0376,
+      "confidence": 0.5436,
+      "lift": 1.9752
     },
     {
       "rank": 3,
@@ -177,9 +177,9 @@
         "Segment_Online TA"
       ],
       "consequent": "Canceled",
-      "support": 0.0371,
-      "confidence": 0.5435,
-      "lift": 1.9745
+      "support": 0.0377,
+      "confidence": 0.5434,
+      "lift": 1.9744
     },
     {
       "rank": 4,
@@ -190,9 +190,9 @@
         "Segment_Online TA"
       ],
       "consequent": "Canceled",
-      "support": 0.0371,
+      "support": 0.0377,
       "confidence": 0.5431,
-      "lift": 1.9732
+      "lift": 1.9731
     },
     {
       "rank": 5,
@@ -202,9 +202,9 @@
         "Segment_Online TA"
       ],
       "consequent": "Canceled",
-      "support": 0.0375,
-      "confidence": 0.5187,
-      "lift": 1.8846
+      "support": 0.0381,
+      "confidence": 0.5185,
+      "lift": 1.8838
     },
     {
       "rank": 6,
@@ -215,9 +215,9 @@
         "Segment_Online TA"
       ],
       "consequent": "Canceled",
-      "support": 0.0374,
-      "confidence": 0.5182,
-      "lift": 1.8829
+      "support": 0.038,
+      "confidence": 0.518,
+      "lift": 1.8822
     },
     {
       "rank": 7,
@@ -226,9 +226,9 @@
         "Segment_Online TA"
       ],
       "consequent": "Canceled",
-      "support": 0.0375,
-      "confidence": 0.5182,
-      "lift": 1.8828
+      "support": 0.0381,
+      "confidence": 0.518,
+      "lift": 1.882
     },
     {
       "rank": 8,
@@ -238,36 +238,36 @@
         "Segment_Online TA"
       ],
       "consequent": "Canceled",
-      "support": 0.0375,
-      "confidence": 0.5177,
-      "lift": 1.8811
+      "support": 0.0381,
+      "confidence": 0.5175,
+      "lift": 1.8804
     },
     {
       "rank": 9,
       "antecedents": [
         "Channel_TA/TO",
-        "LeadTime_91-180 days",
+        "LeadTime_90-179 days",
         "Room_Same",
         "Segment_Online TA"
       ],
       "consequent": "Canceled",
       "support": 0.0582,
-      "confidence": 0.4637,
-      "lift": 1.6846
+      "confidence": 0.4608,
+      "lift": 1.6742
     },
     {
       "rank": 10,
       "antecedents": [
         "Channel_TA/TO",
         "Deposit_No Deposit",
-        "LeadTime_91-180 days",
+        "LeadTime_90-179 days",
         "Room_Same",
         "Segment_Online TA"
       ],
       "consequent": "Canceled",
       "support": 0.0581,
-      "confidence": 0.4634,
-      "lift": 1.6835
+      "confidence": 0.4605,
+      "lift": 1.6731
     }
   ],
   "pca_summary": {
