@@ -88,7 +88,7 @@
     "roc_auc": 0.8409,
     "log_loss": 0.4262,
     "model_path": "models/best_cancellation_model.joblib",
-    "selection_reason": "Stacking Ensemble achieved the highest Test Accuracy (80.91%), highest ROC-AUC (0.8409), and highest F1-Score (0.589) with a minimal 0.58% train-test generalization gap."
+    "selection_reason": "Stacking Ensemble got the highest Test Accuracy (80.91%), highest ROC-AUC (0.8409), and best F1-Score (0.589) with only a 0.58% difference between train and test scores (almost no overfitting)."
   },
   "rejected_models": [
     {
@@ -96,28 +96,28 @@
       "test_accuracy": 0.8064,
       "roc_auc": 0.8405,
       "f1_score": 0.5784,
-      "rejection_reason": "Strong single gradient-boosted model with low Log Loss, but edged out by the Stacking Ensemble on Test Accuracy, F1-Score, and ROC-AUC."
+      "rejection_reason": "Very strong single boosting model, but got slightly lower Test Accuracy, F1-Score, and ROC-AUC than the Stacking Ensemble."
     },
     {
       "model": "Random Forest",
       "test_accuracy": 0.8082,
       "roc_auc": 0.838,
       "f1_score": 0.5748,
-      "rejection_reason": "Strong bagged ensemble with 80.82% Test Accuracy, yet achieved slightly lower ROC-AUC and F1-Score than the Stacking Ensemble."
+      "rejection_reason": "Strong tree-voting model with 80.82% accuracy, but slightly behind the Stacking Ensemble on ROC-AUC and F1-Score."
     },
     {
       "model": "Decision Tree",
       "test_accuracy": 0.8008,
       "roc_auc": 0.816,
       "f1_score": 0.5679,
-      "rejection_reason": "Single decision tree yielded lower Test Accuracy (80.08%), lower ROC-AUC, and higher Log Loss than tree ensembles."
+      "rejection_reason": "A single yes/no tree is simpler and gave lower accuracy (80.08%) and weaker probability scores than combined tree models."
     },
     {
       "model": "Logistic Regression",
       "test_accuracy": 0.788,
       "roc_auc": 0.7991,
       "f1_score": 0.5038,
-      "rejection_reason": "Linear decision boundary cannot capture non-linear booking feature interactions, giving the lowest Test Accuracy (78.80%) and F1-Score."
+      "rejection_reason": "Uses a simple straight-line formula, so it missed complex booking patterns and got the lowest accuracy (78.80%)."
     }
   ],
   "regression_results": {
@@ -234,6 +234,7 @@
   "artifacts_generated": [
     "models/best_cancellation_model.joblib",
     "artifacts/model_accuracy_comparison.png",
+    "artifacts/deposit_type_risk.png",
     "artifacts/roc_auc_comparison.png",
     "artifacts/best_model_confusion_matrix.png",
     "artifacts/feature_importance.png",
