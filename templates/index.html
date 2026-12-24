@@ -474,7 +474,7 @@
         </span>
         <span class="theme-glass backdrop-blur-md border rounded-full px-3.5 py-1.5 theme-subtext shadow-sm">
           <strong style="color: var(--accent);">{{ "%.2f"|format(phase1.overall_cancellation_rate_pct) }}%</strong>
-          Cancellation Rate
+          Cancellation Risk
         </span>
         <span class="theme-glass backdrop-blur-md border rounded-full px-3.5 py-1.5 theme-subtext shadow-sm">
           <strong class="text-rose-500">${{ "%.2f"|format(phase1.total_expected_revenue_at_risk / 1000000) }}M</strong>
@@ -508,7 +508,7 @@
           </button>
           <div>
             <h2 class="text-sm sm:text-base font-semibold theme-text">Hotel Booking Cancellation Prediction</h2>
-            <p class="text-[11px] theme-muted">Problem Statement, Research Gaps &amp; End-to-End Solution</p>
+            <p class="text-[11px] theme-muted">Problem Statement, Gaps Solved &amp; Simple Step-by-Step Solution</p>
           </div>
         </div>
 
@@ -563,70 +563,70 @@
           </div>
           <span
             class="px-3 py-1 rounded-full text-xs font-semibold bg-rose-500/10 text-rose-500 border border-rose-500/20 self-start sm:self-auto">
-            {{ "%.2f"|format(phase1.overall_cancellation_rate_pct) }}% Cancellation Rate &bull; ${{
+            {{ "%.2f"|format(phase1.overall_cancellation_rate_pct) }}% Cancellation Risk &bull; ${{
             "%.2f"|format(phase1.total_expected_revenue_at_risk / 1000000) }}M at Risk
           </span>
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
           <div class="theme-subtle border rounded-xl p-5 space-y-3">
-            <h3 class="text-sm font-semibold theme-text">Core Hospitality Revenue &amp; Inventory Challenge</h3>
+            <h3 class="text-sm font-semibold theme-text">Why Hotel Cancellations Hurt Revenue</h3>
             <p class="text-sm theme-subtext leading-relaxed">
-              Unexpected and last-minute hotel booking cancellations leave rooms unsold, waste perishable room
-              inventory, distort staffing and overbooking forecasts, and cause direct revenue loss. Across our cleaned
-              dataset of <strong>{{ "{:,}".format(phase1.cleaned_row_count) }} bookings</strong>, <strong>{{
+              When guests cancel hotel rooms late or do not show up, those rooms stay empty for the night and cannot be
+              sold again. It also messes up staff schedules and pricing plans. Out of our clean dataset of <strong>{{
+                "{:,}".format(phase1.cleaned_row_count) }} bookings</strong>, <strong>{{
                 "%.2f"|format(phase1.overall_cancellation_rate_pct) }}%</strong> ({{
-              "{:,}".format(phase1.canceled_booking_count) }} reservations) were canceled—putting <strong>${{
+              "{:,}".format(phase1.canceled_booking_count) }} bookings) were canceled — putting <strong>${{
                 "{:,.2f}".format(phase1.total_expected_revenue_at_risk) }} (${{
-                "%.2f"|format(phase1.total_expected_revenue_at_risk / 1000000) }}M)</strong> in expected room revenue
-              directly at risk.
+                "%.2f"|format(phase1.total_expected_revenue_at_risk / 1000000) }}M)</strong> of expected hotel money at
+              risk.
             </p>
           </div>
 
           <div class="theme-subtle border rounded-xl p-5 space-y-3">
-            <h3 class="text-sm font-semibold theme-text">Why Simple Heuristic Rules Fail</h3>
+            <h3 class="text-sm font-semibold theme-text">Why Simple Guesswork Rules Fail</h3>
             <p class="text-sm theme-subtext leading-relaxed">
-              Cancellations cannot be predicted using a single threshold like lead time or deposit policy alone.
-              Cancellation probability emerges from complex, non-linear interactions across <strong>lead time</strong>,
-              <strong>deposit type</strong>, <strong>market segment</strong>, <strong>distribution channel</strong>,
-              <strong>previous cancellation history</strong>, <strong>room assignment changes</strong>, <strong>special
-                requests</strong>, and <strong>party size</strong>.
+              One simple rule like "early bookings always cancel" is not accurate enough. Cancellation risk depends on
+              many clues working together: <strong>how early the room was booked</strong>, <strong>deposit
+                policy</strong>, <strong>booking website/channel</strong>, <strong>past cancellations</strong>,
+              <strong>whether the hotel changed the room</strong>, <strong>special requests</strong>, and
+              <strong>group size</strong>.
             </p>
           </div>
         </div>
 
         <div>
-          <h3 class="text-sm font-semibold theme-text mb-3">3 Research Gaps in Conventional Approaches</h3>
+          <h3 class="text-sm font-semibold theme-text mb-3">3 Gaps in Normal Cancellation Studies</h3>
           <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div class="border theme-border rounded-xl p-4 theme-card">
               <span
                 class="inline-flex px-2.5 py-0.5 rounded-full text-[11px] font-semibold border theme-accent-soft">Research
                 Gap 1</span>
-              <h4 class="mt-2.5 text-sm font-semibold theme-text">Binary Prediction Without Revenue Impact</h4>
+              <h4 class="mt-2.5 text-sm font-semibold theme-text">No Money Value Shown</h4>
               <p class="mt-1.5 text-xs theme-subtext leading-relaxed">
-                Most models classify <code class="theme-subtle px-1 rounded">0/1</code> cancellations without
-                quantifying financial exposure (<code class="theme-subtle px-1 rounded">adr &times; total_nights</code>)
-                to prioritize high-value reservations.
+                Most models only output Yes (<code class="theme-subtle px-1 rounded">1</code>) or No (<code
+                  class="theme-subtle px-1 rounded">0</code>) without showing how many dollars (<code
+                  class="theme-subtle px-1 rounded">adr &times; total_nights</code>) the hotel could lose.
               </p>
             </div>
             <div class="border theme-border rounded-xl p-4 theme-card">
               <span
                 class="inline-flex px-2.5 py-0.5 rounded-full text-[11px] font-semibold border theme-accent-soft">Research
                 Gap 2</span>
-              <h4 class="mt-2.5 text-sm font-semibold theme-text">Static EDA Without Personas or Rules</h4>
+              <h4 class="mt-2.5 text-sm font-semibold theme-text">Basic Charts Miss Hidden Guest Types</h4>
               <p class="mt-1.5 text-xs theme-subtext leading-relaxed">
-                Basic charts miss latent behavioral guest segments and multi-attribute risk combinations uncovered by
-                clustering, PCA, and association rule mining.
+                Simple bar charts miss deeper guest groups and risky combinations that Clustering, PCA, and Apriori rules
+                can automatically find.
               </p>
             </div>
             <div class="border theme-border rounded-xl p-4 theme-card">
               <span
                 class="inline-flex px-2.5 py-0.5 rounded-full text-[11px] font-semibold border theme-accent-soft">Research
                 Gap 3</span>
-              <h4 class="mt-2.5 text-sm font-semibold theme-text">Non-Actionable Offline Notebooks</h4>
+              <h4 class="mt-2.5 text-sm font-semibold theme-text">Not Ready for Daily Hotel Use</h4>
               <p class="mt-1.5 text-xs theme-subtext leading-relaxed">
-                Offline notebooks often leak post-booking status fields and lack real-time scoring interfaces with
-                concrete hotel mitigation steps.
+                Code notebooks often leave in future-leak columns by mistake and do not give front-desk teams a simple
+                live risk checker with clear actions.
               </p>
             </div>
           </div>
@@ -637,7 +637,8 @@
       <div class="theme-card border rounded-2xl p-6 sm:p-8 shadow-sm space-y-6">
         <div class="border-b theme-border pb-4">
           <span class="text-[11px] font-semibold uppercase tracking-wider text-emerald-500">Section 2</span>
-          <h2 class="text-xl sm:text-2xl font-bold theme-text mt-0.5">Our End-to-End Solution (Step-by-Step)</h2>
+          <h2 class="text-xl sm:text-2xl font-bold theme-text mt-0.5">Our Complete Solution (Step-by-Step in Simple
+            Words)</h2>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
@@ -645,21 +646,18 @@
             <div class="flex items-center gap-2.5">
               <span
                 class="h-7 w-7 rounded-lg theme-accent-bg text-white flex items-center justify-center text-xs font-bold">1</span>
-              <h3 class="text-sm sm:text-base font-semibold theme-text">Leakage-Free Data Engineering</h3>
+              <h3 class="text-sm sm:text-base font-semibold theme-text">Clean Data &amp; Zero Data Leakage</h3>
             </div>
             <p class="text-xs sm:text-sm theme-subtext leading-relaxed">
-              Audited and cleaned <strong>{{ "{:,}".format(phase1.raw_row_count) }}</strong> raw records down to
-              <strong>{{ "{:,}".format(phase1.cleaned_row_count) }}</strong> valid bookings (handling nulls, zero-guest
-              records, ADR outliers, and exact duplicates). Explicitly dropped target-leakage columns (<code
+              Cleaned <strong>{{ "{:,}".format(phase1.raw_row_count) }}</strong> raw rows down to <strong>{{
+                "{:,}".format(phase1.cleaned_row_count) }}</strong> valid bookings by filling missing values, removing
+              0-guest rows, fixing bad room rates, and dropping duplicates. Removed cheat columns (<code
                 class="theme-card px-1 rounded border theme-border">reservation_status</code>, <code
-                class="theme-card px-1 rounded border theme-border">reservation_status_date</code>) and engineered
-              <strong>6 domain features</strong> (<code
-                class="theme-card px-1 rounded border theme-border">expected_revenue</code>, <code
-                class="theme-card px-1 rounded border theme-border">prev_cancel_ratio</code>, <code
-                class="theme-card px-1 rounded border theme-border">room_changed</code>, <code
-                class="theme-card px-1 rounded border theme-border">total_guests</code>, <code
-                class="theme-card px-1 rounded border theme-border">total_nights</code>, <code
-                class="theme-card px-1 rounded border theme-border">lead_time_group</code>).
+                class="theme-card px-1 rounded border theme-border">reservation_status_date</code>) and created 6 useful
+              columns like <code class="theme-card px-1 rounded border theme-border">expected_revenue</code> and
+              non-overlapping lead-time groups (<code
+                class="theme-card px-1 rounded border theme-border">0-6</code> to <code
+                class="theme-card px-1 rounded border theme-border">180+ days</code>).
             </p>
           </div>
 
@@ -667,16 +665,17 @@
             <div class="flex items-center gap-2.5">
               <span
                 class="h-7 w-7 rounded-lg theme-accent-bg text-white flex items-center justify-center text-xs font-bold">2</span>
-              <h3 class="text-sm sm:text-base font-semibold theme-text">Unsupervised Pattern Discovery</h3>
+              <h3 class="text-sm sm:text-base font-semibold theme-text">Finding Guest Groups &amp; Risk Patterns</h3>
             </div>
             <p class="text-xs sm:text-sm theme-subtext leading-relaxed">
-              Applied K-Means (<code class="theme-card px-1 rounded border theme-border">k-means++</code>, optimal
-              <strong>K={{ phase2.optimal_k }}</strong>) to uncover <strong>6 behavioral guest personas</strong> (such
-              as <em>Far-Advance Speculative Bookers</em> at <strong>39.81%</strong> cancel rate and <em>High-ADR Group
-                &amp; Family Travelers</em> at <strong>38.12%</strong>). Combined with Hierarchical Clustering (linkage
-              evaluation), PCA (<strong>{{ phase2.pca_summary.components_for_90pct_variance }}</strong> PCs retaining
-              <strong>{{ "%.2f"|format(phase2.pca_summary.cumulative_variance_at_90pct_cutoff * 100) }}%</strong>
-              variance), and Apriori Association Rules (up to <strong>1.98x lift</strong>).
+              Used K-Means clustering (<strong>K={{ phase2.optimal_k }}</strong>) to group guests into <strong>6 clear
+                personas</strong> (for example, <em>Far-Advance Speculative Bookers</em> cancel <strong>{{
+                "%.2f"|format(phase2.cluster_personas[0].cancellation_rate_pct) }}%</strong> of the time). Also tested
+              Hierarchical clustering, compressed 13 number columns into <strong>{{
+                phase2.pca_summary.components_for_90pct_variance }} PCA components</strong> ({{
+              "%.2f"|format(phase2.pca_summary.cumulative_variance_at_90pct_cutoff * 100) }}% info kept), and found
+              Apriori risk rules (up to <strong>{{ "%.2f"|format(phase2.top_apriori_rules[0].lift) }}x higher
+                risk</strong>).
             </p>
           </div>
 
@@ -684,19 +683,17 @@
             <div class="flex items-center gap-2.5">
               <span
                 class="h-7 w-7 rounded-lg theme-accent-bg text-white flex items-center justify-center text-xs font-bold">3</span>
-              <h3 class="text-sm sm:text-base font-semibold theme-text">Categorization Evaluation &amp; Revenue
-                Regression</h3>
+              <h3 class="text-sm sm:text-base font-semibold theme-text">Testing 5 ML Models &amp; Picking the Best</h3>
             </div>
             <p class="text-xs sm:text-sm theme-subtext leading-relaxed">
-              Trained and compared <strong>{{ phase3.leaderboard | length }} categorization models</strong> ({% for m in
-              phase3.leaderboard %}{{ m.model }}{% if not loop.last %}, {% endif %}{% endfor %}) on an identical 80/20
-              stratified split. Selected the winning <strong>{{ phase3.best_model.name }} ({{
+              Tested <strong>{{ phase3.leaderboard | length }} categorization models</strong> ({% for m in
+              phase3.leaderboard %}{{ m.model }}{% if not loop.last %}, {% endif %}{% endfor %}) on the same 80% train /
+              20% test split. Chose <strong>{{ phase3.best_model.name }} ({{
                 "%.2f"|format(phase3.best_model.test_accuracy * 100) }}% Accuracy, {{
-                "%.4f"|format(phase3.best_model.roc_auc) }} ROC-AUC)</strong> with documented rejection reasons for
-              weaker models, alongside Multiple Linear (R&sup2; = {{
-              "%.4f"|format(phase3.regression_results.linear_regression.r2_score) }}) vs. Polynomial Regression
-              (degree=2, R&sup2; = {{ "%.4f"|format(phase3.regression_results.polynomial_regression_deg2.r2_score) }})
-              for revenue estimation.
+                "%.4f"|format(phase3.best_model.roc_auc) }} ROC-AUC)</strong> as the best model, and compared Linear
+              (R&sup2; = {{ "%.4f"|format(phase3.regression_results.linear_regression.r2_score) }}) vs. Polynomial
+              Regression (R&sup2; = {{ "%.4f"|format(phase3.regression_results.polynomial_regression_deg2.r2_score) }})
+              to estimate room revenue.
             </p>
           </div>
 
@@ -704,15 +701,15 @@
             <div class="flex items-center gap-2.5">
               <span
                 class="h-7 w-7 rounded-lg theme-accent-bg text-white flex items-center justify-center text-xs font-bold">4</span>
-              <h3 class="text-sm sm:text-base font-semibold theme-text">Actionable Cancellation Management Dashboard
+              <h3 class="text-sm sm:text-base font-semibold theme-text">Live Hotel Action Dashboard
               </h3>
             </div>
             <p class="text-xs sm:text-sm theme-subtext leading-relaxed">
-              Deployed the serialized preprocessing + Stacking Ensemble pipeline into a live Flask + Tailwind +
-              Plotly.js web application (<code class="theme-card px-1 rounded border theme-border">/predict</code>) that
-              converts model probabilities into instant risk tiers (<strong>Low &lt; 35%</strong>, <strong>Medium
-                35–65%</strong>, <strong>High &gt; 65%</strong>), dollar revenue at risk, and concrete hotel actions
-              (25% advance deposit &amp; 72h SMS confirmation, reminder + free room upgrade, or standard confirmation).
+              Connected our saved preprocessing + ML model into this live Flask website (<code
+                class="theme-card px-1 rounded border theme-border">/predict</code>). Enter any booking and instantly see
+              its cancel risk (<strong>Low &lt; 35%</strong>, <strong>Medium 35–65%</strong>, <strong>High &gt;
+                65%</strong>), dollars at risk, and what hotel staff should do (ask for a 25% deposit, send a reminder,
+              or confirm normally).
             </p>
           </div>
         </div>
@@ -817,49 +814,49 @@
     <main class="w-full flex-1 flex flex-col px-4 sm:px-6 py-4">
 
       <!-- ================================================================ -->
-      <!-- TAB 1: EXECUTIVE OVERVIEW (CLICKABLE KPIs + INTERACTIVE CHARTS)  -->
+      <!-- TAB 1: EXECUTIVE OVERVIEW (CLICKABLE KPIs + 6 INTERACTIVE CHARTS) -->
       <!-- ================================================================ -->
       <section id="tab-overview" class="tab-panel active flex-1 gap-4">
-        <!-- 4 Clickable KPI Cards -->
+        <!-- 4 Clickable Summary KPI Cards -->
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 shrink-0">
           <div onclick="activateTab('methodology')" class="clickable-card theme-card border rounded-xl p-4 shadow-sm"
-            title="Click to inspect Data Engineering & Cleaning Pipeline">
+            title="Click to see how we cleaned the dataset">
             <div class="flex items-center justify-between">
-              <p class="text-[11px] font-semibold uppercase tracking-wider theme-muted">Total Cleaned Bookings</p>
-              <span class="text-[11px] font-medium" style="color: var(--accent);">Pipeline &rarr;</span>
+              <p class="text-[11px] font-semibold uppercase tracking-wider theme-muted">Cleaned Bookings</p>
+              <span class="text-[11px] font-medium" style="color: var(--accent);">How We Cleaned &rarr;</span>
             </div>
             <p class="mt-1.5 text-3xl font-bold theme-text">{{ "{:,}".format(phase1.cleaned_row_count) }}</p>
             <p class="mt-1 text-xs theme-muted">
               Cleaned from {{ "{:,}".format(phase1.raw_row_count) }} raw rows ({{ "{:,}".format(phase1.rows_dropped) }}
-              dropped)
+              removed)
             </p>
           </div>
 
           <div onclick="activateTab('patterns')" class="clickable-card theme-card border rounded-xl p-4 shadow-sm"
-            title="Click to explore Cancellation Personas & Apriori Rules">
+            title="Click to explore guest groups and risk rules">
             <div class="flex items-center justify-between">
-              <p class="text-[11px] font-semibold uppercase tracking-wider theme-muted">Overall Cancellation Rate</p>
+              <p class="text-[11px] font-semibold uppercase tracking-wider theme-muted">Cancellation Risk</p>
               <span class="text-[11px] font-medium" style="color: var(--accent);">Patterns &rarr;</span>
             </div>
             <p class="mt-1.5 text-3xl font-bold" style="color: var(--accent);">{{
               "%.2f"|format(phase1.overall_cancellation_rate_pct) }}%</p>
             <p class="mt-1 text-xs theme-muted">
               {{ "{:,}".format(phase1.canceled_booking_count) }} canceled vs. {{
-              "{:,}".format(phase1.not_canceled_booking_count) }} honored
+              "{:,}".format(phase1.not_canceled_booking_count) }} stayed
             </p>
           </div>
 
           <div onclick="activateTab('predictor')" class="clickable-card theme-card border rounded-xl p-4 shadow-sm"
-            title="Click to simulate Booking Revenue Risk">
+            title="Click to test live booking revenue risk">
             <div class="flex items-center justify-between">
-              <p class="text-[11px] font-semibold uppercase tracking-wider theme-muted">Total Expected Revenue at Risk
+              <p class="text-[11px] font-semibold uppercase tracking-wider theme-muted">Revenue at Risk
               </p>
               <span class="text-[11px] font-medium text-rose-500">Simulate &rarr;</span>
             </div>
             <p class="mt-1.5 text-3xl font-bold text-rose-500">${{ "%.2f"|format(phase1.total_expected_revenue_at_risk /
               1000000) }}M</p>
             <p class="mt-1 text-xs theme-muted">
-              Exact exposure: ${{ "{:,.2f}".format(phase1.total_expected_revenue_at_risk) }}
+              Total value at risk: ${{ "{:,.2f}".format(phase1.total_expected_revenue_at_risk) }}
             </p>
           </div>
 
@@ -874,32 +871,33 @@
               100) }}% <span class="text-lg font-semibold theme-muted">({{ "%.4f"|format(phase3.best_model.roc_auc) }}
                 AUC)</span></p>
             <p class="mt-1 text-xs theme-muted">
-              Winner: {{ phase3.best_model.name }} (5-model comparison)
+              {{ phase3.best_model.name }} (5-model comparison)
             </p>
           </div>
         </div>
 
-        <!-- Row 1: Core Lead-Time & Channel Interactive Charts -->
+        <!-- Row 1: Lead-Time & Segment/Channel Interactive Charts -->
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
           <div class="theme-card border rounded-xl p-4 shadow-sm flex flex-col">
             <div class="flex items-center justify-between mb-2 shrink-0">
               <div>
                 <h2 class="text-base font-semibold theme-text">1. Lead-Time Risk Curve</h2>
-                <p class="text-xs theme-muted">Click any bar to simulate that booking lead-time window in Live Predictor
+                <p class="text-xs theme-muted">Click any bar to test that booking window in Live Predictor
                 </p>
               </div>
               <button type="button"
-                onclick="openLightbox('/artifacts/lead_time_risk_curve.png', 'Lead-Time Risk Curve (Static High-Res)')"
+                onclick="openLightbox('/artifacts/lead_time_risk_curve.png', 'Lead-Time Risk Curve (Exact Match High-Res PNG)')"
                 class="px-2.5 py-1 rounded-md text-xs font-medium theme-subtle border theme-subtext hover:opacity-80 cursor-pointer shrink-0">
                 View PNG
               </button>
             </div>
             <div id="chart-lead-time" class="w-full h-[330px]"></div>
             <div class="mt-2 px-3 py-2 rounded-lg theme-subtle border text-xs theme-subtext leading-relaxed">
-              <span class="font-semibold theme-text">What this graph shows:</span> Tracks how cancellation probability
-              rises sharply with advance booking time — jumping from <strong class="theme-text">8.42%</strong> (0–7
-              days) to <strong class="theme-text">39.74%</strong> (180+ days), with peak financial exposure in 91–180
-              day bookings (<strong class="theme-text">$3.46M</strong> at risk).
+              <span class="font-semibold theme-text">What this graph shows:</span> Early bookings cancel much more
+              often. Cancel risk goes from <strong class="theme-text">8.11%</strong> (0–6 days ahead) up to <strong
+                class="theme-text">39.67%</strong> (180+ days ahead), with the most money lost in 90–179 day bookings
+              (<strong class="theme-text">$3.47M</strong>). <em>Note: 39.67% is only the average for the 180+ days
+                group, NOT the overall max — Non-Refundable bookings hit 94.70% (see Tab 3).</em>
             </div>
           </div>
 
@@ -907,7 +905,7 @@
             <div class="flex items-center justify-between mb-2 shrink-0">
               <div>
                 <h2 class="text-base font-semibold theme-text">2. Market Segment &times; Channel Risk Breakdown</h2>
-                <p class="text-xs theme-muted">Click any bar to pre-fill that segment &amp; channel in Live Predictor
+                <p class="text-xs theme-muted">Click any bar to fill that booking source in Live Predictor
                 </p>
               </div>
               <button type="button"
@@ -918,10 +916,12 @@
             </div>
             <div id="chart-segment-channel" class="w-full h-[330px]"></div>
             <div class="mt-2 px-3 py-2 rounded-lg theme-subtle border text-xs theme-subtext leading-relaxed">
-              <span class="font-semibold theme-text">What this graph shows:</span> Ranks the top booking segment–channel
-              combinations by volume and color-codes their cancellation percentage. <strong class="theme-text">Online TA
-                &bull; TA/TO</strong> dominates booking volume (51,372 bookings) with an elevated <strong
-                class="theme-text">35.5%</strong> cancel rate compared to Corporate/Direct channels (~12–15%).
+              <span class="font-semibold theme-text">What this graph shows:</span> Ranks booking sources by total
+              bookings and cancel rate. Labels like <strong class="theme-text">10k, 20k, 50k</strong> mean <strong
+                class="theme-text">10,000 to 50,000 bookings</strong> (<em>k = thousand</em>). <strong
+                class="theme-text">Online TA &bull; TA/TO</strong> has the most bookings (<strong
+                class="theme-text">51,254</strong>, passing 50k) and a high <strong class="theme-text">35.51%</strong>
+              cancel rate, while Direct and Corporate stay near 12–15%.
             </div>
           </div>
         </div>
@@ -930,69 +930,67 @@
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
           <div class="theme-card border rounded-xl p-4 shadow-sm flex flex-col">
             <div class="mb-2 shrink-0">
-              <h2 class="text-base font-semibold theme-text">3. Monthly Seasonality: Volume &amp; Cancellation Trend
+              <h2 class="text-base font-semibold theme-text">3. Monthly Bookings &amp; Cancellation Trend
               </h2>
-              <p class="text-xs theme-muted">Click any month to simulate that month's average ADR &amp; lead time in
-                Live Predictor</p>
+              <p class="text-xs theme-muted">Click any month to load its typical price and lead time into Live
+                Predictor</p>
             </div>
             <div id="chart-monthly-seasonality" class="w-full h-[330px]"></div>
             <div class="mt-2 px-3 py-2 rounded-lg theme-subtle border text-xs theme-subtext leading-relaxed">
-              <span class="font-semibold theme-text">What this graph shows:</span> Maps booking volume and cancellation
-              rate across all 12 arrival months. Demand peaks in summer (<strong
-                class="theme-text">July–August</strong>: 11,242 bookings &amp; <strong class="theme-text">$151.06 avg
-                ADR</strong> in Aug), coinciding with peak churn (<strong class="theme-text">32.22%</strong>) and
-              <strong class="theme-text">$2.63M</strong> revenue lost in August alone.
+              <span class="font-semibold theme-text">What this graph shows:</span> Shows monthly booking count (<strong
+                class="theme-text">10k = 10,000 bookings</strong>) and cancel rate across all 12 arrival months.
+              Summer (<strong class="theme-text">July–August</strong>) brings peak demand (11,242 bookings &amp;
+              $151.06 avg nightly rate in August), highest cancel rate (<strong class="theme-text">32.22%</strong>), and
+              <strong class="theme-text">$2.63M</strong> revenue at risk.
             </div>
           </div>
 
           <div class="theme-card border rounded-xl p-4 shadow-sm flex flex-col">
             <div class="mb-2 shrink-0">
-              <h2 class="text-base font-semibold theme-text">4. Special Requests Commitment Effect</h2>
-              <p class="text-xs theme-muted">Click any bar to test how guest engagement reduces cancellation probability
+              <h2 class="text-base font-semibold theme-text">4. Special Requests vs. Cancellation Risk</h2>
+              <p class="text-xs theme-muted">Click any bar to test how special requests lower cancellation chance
               </p>
             </div>
             <div id="chart-special-requests" class="w-full h-[330px]"></div>
             <div class="mt-2 px-3 py-2 rounded-lg theme-subtle border text-xs theme-subtext leading-relaxed">
-              <span class="font-semibold theme-text">What this graph shows:</span> Shows why special requests rank #2 in
-              model importance. Bookings with <strong class="theme-text">0 requests</strong> cancel at <strong
-                class="theme-text">33.25%</strong> ($6.75M at risk), whereas engaged guests making <strong
-                class="theme-text">4+ requests</strong> cancel only <strong class="theme-text">10.11%</strong> — a
-              <strong class="theme-text">3.3&times;</strong> drop in risk.
+              <span class="font-semibold theme-text">What this graph shows:</span> Guests who ask for extra room details
+              cancel much less often. Bookings with <strong class="theme-text">0 requests</strong> cancel <strong
+                class="theme-text">33.25%</strong> of the time ($6.75M at risk), while guests making <strong
+                class="theme-text">4+ requests</strong> cancel only <strong class="theme-text">10.11%</strong> — over 3
+              times safer.
             </div>
           </div>
         </div>
 
-        <!-- Row 3: Hotel Property x Room Change & Top Geographic Markets -->
+        <!-- Row 3: Customer Type Risk & Top Guest Countries (Zero Overlap with Tab 5) -->
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
           <div class="theme-card border rounded-xl p-4 shadow-sm flex flex-col">
             <div class="mb-2 shrink-0">
-              <h2 class="text-base font-semibold theme-text">5. Hotel Type &times; Room Assignment Impact</h2>
-              <p class="text-xs theme-muted">Click any bar to set Hotel Type &amp; Room Changed status in Live Predictor
+              <h2 class="text-base font-semibold theme-text">5. Customer Type Risk &amp; Revenue Exposure</h2>
+              <p class="text-xs theme-muted">Click any bar to fill that customer type in Live Predictor
               </p>
             </div>
-            <div id="chart-hotel-room" class="w-full h-[330px]"></div>
+            <div id="chart-customer-type" class="w-full h-[330px]"></div>
             <div class="mt-2 px-3 py-2 rounded-lg theme-subtle border text-xs theme-subtext leading-relaxed">
-              <span class="font-semibold theme-text">What this graph shows:</span> Compares cancellation churn across
-              City vs. Resort hotels split by room reassignment. When guests receive a room upgrade/change (<code
-                class="theme-card px-1 rounded">room_changed = 1</code>), cancellations fall sharply to <strong
-                class="theme-text">5.25%</strong> (City) and <strong class="theme-text">4.31%</strong> (Resort) vs.
-              33.24% / 28.47% when unchanged.
+              <span class="font-semibold theme-text">What this graph shows:</span> Compares cancellation risk by guest
+              booking type. Solo / individual guests (<strong class="theme-text">Transient</strong>, 71,861 bookings)
+              have the highest risk at <strong class="theme-text">30.14%</strong> (<strong
+                class="theme-text">$10.72M</strong> at risk), while <strong class="theme-text">Group</strong> bookings
+              cancel only <strong class="theme-text">9.80%</strong>.
             </div>
           </div>
 
           <div class="theme-card border rounded-xl p-4 shadow-sm flex flex-col">
             <div class="mb-2 shrink-0">
-              <h2 class="text-base font-semibold theme-text">6. Top 8 Source Countries: Revenue Risk &amp; Cancel %</h2>
-              <p class="text-xs theme-muted">Click any country bar to load its typical booking profile into Live
-                Predictor</p>
+              <h2 class="text-base font-semibold theme-text">6. Top 8 Guest Countries: Money at Risk &amp; Cancel %</h2>
+              <p class="text-xs theme-muted">Click any country bar to test its average booking in Live Predictor</p>
             </div>
             <div id="chart-country-risk" class="w-full h-[330px]"></div>
             <div class="mt-2 px-3 py-2 rounded-lg theme-subtle border text-xs theme-subtext leading-relaxed">
-              <span class="font-semibold theme-text">What this graph shows:</span> Ranks the top 8 guest origin
-              countries by financial revenue at risk and cancellation rate. <strong class="theme-text">Portugal
-                (PRT)</strong> leads exposure with <strong class="theme-text">$4.22M</strong> at risk (35.76% cancel
-              rate) alongside <strong class="theme-text">Italy (35.12%)</strong>, while UK, France, and Germany stay
-              near ~19%.
+              <span class="font-semibold theme-text">What this graph shows:</span> Shows the top 8 guest countries by
+              money at risk and cancel percentage. <strong class="theme-text">Portugal (PRT)</strong> has the highest
+              risk (<strong class="theme-text">$4.22M</strong> at risk, 35.76% cancel rate) followed by <strong
+                class="theme-text">Italy (35.12%)</strong>, while UK, France, and Germany stay around 19–20%.
             </div>
           </div>
         </div>
@@ -1067,7 +1065,7 @@
               <h2 class="text-base font-semibold theme-text">Top 10 High-Risk Association Rules (Apriori)</h2>
               <p class="text-xs theme-muted">Filter rules or click any rule row to simulate that exact risk pattern</p>
             </div>
-            <input id="rule-search" type="text" placeholder="Filter rules (e.g. 180+ days, Online TA)..."
+            <input id="rule-search" type="text" placeholder="Filter rules (e.g. 180+ days, 90-179 days, Online TA)..."
               class="theme-input border rounded-lg px-3 py-1.5 text-xs w-full sm:w-64 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
           </div>
           <div class="overflow-x-auto">
@@ -1141,16 +1139,16 @@
       <!-- TAB 3: MODEL EVALUATION (ALL ACCURACIES, ALL GRAPHS, CLICKABLE)  -->
       <!-- ================================================================ -->
       <section id="tab-evaluation" class="tab-panel gap-5">
-        <!-- Winner Highlight Banner -->
+        <!-- Best Model Highlight Banner -->
         <div
           class="theme-card border rounded-xl p-5 shadow-sm flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
           <div class="space-y-1">
             <div class="flex items-center gap-2">
               <span
                 class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-500/15 text-emerald-500 border border-emerald-500/30">
-                Best Selected Categorization Model
+                Best Categorization Model
               </span>
-              <span class="text-xs theme-muted">5 Categorization Models Evaluated</span>
+              <span class="text-xs theme-muted">5 ML Models Tested</span>
             </div>
             <h2 class="text-xl font-bold theme-text">{{ phase3.best_model.name }}</h2>
             <p class="text-xs sm:text-sm theme-subtext">{{ phase3.best_model.selection_reason }}</p>
@@ -1226,7 +1224,7 @@
                 <h3 class="text-sm font-semibold theme-text">Model Decision Inspector</h3>
                 <span id="inspected-badge"
                   class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-500/15 text-emerald-500">Selected
-                  Winner</span>
+                  Model</span>
               </div>
               <p id="inspected-model-name" class="text-lg font-bold theme-text">{{ phase3.best_model.name }}</p>
               <p id="inspected-model-reason" class="mt-2 text-xs sm:text-sm theme-subtext leading-relaxed">{{
@@ -1267,7 +1265,7 @@
           <div class="theme-card border rounded-xl p-5 shadow-sm">
             <div class="mb-2">
               <h3 class="text-base font-semibold theme-text">Interactive Model Accuracy Comparison (%)</h3>
-              <p class="text-xs theme-muted">Train vs. Test Accuracy across all 5 categorization models</p>
+              <p class="text-xs theme-muted">How accurately each model scores on training vs. unseen test bookings</p>
             </div>
             <div id="chart-model-accuracies" class="w-full h-80"></div>
           </div>
@@ -1275,44 +1273,53 @@
           <div class="theme-card border rounded-xl p-5 shadow-sm">
             <div class="mb-2">
               <h3 class="text-base font-semibold theme-text">ROC-AUC &amp; F1-Score Comparison</h3>
-              <p class="text-xs theme-muted">Ranking discrimination (ROC-AUC) and minority-class balance (F1-Score)</p>
+              <p class="text-xs theme-muted">How well each model tells canceled vs. stayed bookings apart (higher =
+                better)</p>
             </div>
             <div id="chart-roc-f1" class="w-full h-80"></div>
           </div>
         </div>
 
-        <!-- All Model Evaluation Static PNG Graphs (2x2 Grid, Clickable to Zoom) -->
+        <!-- Unique Model Evaluation Static PNG Graphs (2x2 Grid, Zero Repetition, Clickable to Zoom) -->
         <div class="theme-card border rounded-xl p-5 shadow-sm">
           <div class="mb-4">
-            <h3 class="text-base font-semibold theme-text">All Model Evaluation Graphs (Notebook Exports)</h3>
-            <p class="text-xs theme-muted">Click any graph to open high-resolution full-screen zoom</p>
+            <h3 class="text-base font-semibold theme-text">Unique Model &amp; Risk Evaluation Graphs</h3>
+            <p class="text-xs theme-muted">Every chart here shows different insights (no duplicate accuracy graph).
+              Click any image to zoom.</p>
           </div>
           <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
             <div class="theme-subtle border rounded-lg p-3.5">
-              <h4 class="text-xs font-semibold theme-text mb-2">1. Categorization Model Accuracy Graph (Train vs. Test
-                %)</h4>
-              <img src="/artifacts/model_accuracy_comparison.png" alt="Model Accuracy Comparison"
-                onclick="openLightbox(this.src, '5-Model Categorization Accuracy Comparison (Train vs. Test)')"
+              <h4 class="text-xs font-semibold theme-text mb-2">1. Deposit Type vs. Cancellation Rate (%)</h4>
+              <img src="/artifacts/deposit_type_risk.png" alt="Deposit Type vs Cancellation Rate"
+                onclick="openLightbox(this.src, 'Deposit Type vs. Cancellation Rate (Non Refund = 94.70%)')"
                 class="zoomable-img chart-img w-full rounded border theme-border" />
+              <p class="mt-2 text-[11px] theme-subtext">Shows why deposit policy matters: <strong
+                  class="theme-text">Non Refund</strong> bookings cancel <strong class="theme-text">94.70%</strong> of
+                the time (proving real risk goes far above the 39.67% long-lead-time average).</p>
             </div>
             <div class="theme-subtle border rounded-lg p-3.5">
-              <h4 class="text-xs font-semibold theme-text mb-2">2. Multi-Model ROC-AUC Curves</h4>
+              <h4 class="text-xs font-semibold theme-text mb-2">2. ROC-AUC Curves Across 5 Models</h4>
               <img src="/artifacts/roc_auc_comparison.png" alt="ROC AUC Comparison"
                 onclick="openLightbox(this.src, 'ROC-AUC Curve Comparison Across 5 Categorization Models')"
                 class="zoomable-img chart-img w-full rounded border theme-border" />
+              <p class="mt-2 text-[11px] theme-subtext">Curves closer to the top-left corner mean stronger separation
+                between risky and safe bookings.</p>
             </div>
             <div class="theme-subtle border rounded-lg p-3.5">
-              <h4 class="text-xs font-semibold theme-text mb-2">3. Best Model Confusion Matrix ({{
-                phase3.best_model.name }})</h4>
+              <h4 class="text-xs font-semibold theme-text mb-2">3. Confusion Matrix ({{ phase3.best_model.name }})</h4>
               <img src="/artifacts/best_model_confusion_matrix.png" alt="Confusion Matrix"
                 onclick="openLightbox(this.src, 'Confusion Matrix: ' + phase3Data.best_model.name)"
                 class="zoomable-img chart-img w-full rounded border theme-border" />
+              <p class="mt-2 text-[11px] theme-subtext">Compares exact test-set counts of correct predictions vs. missed
+                cancellations and false alarms.</p>
             </div>
             <div class="theme-subtle border rounded-lg p-3.5">
-              <h4 class="text-xs font-semibold theme-text mb-2">4. Top 10 Predictive Features</h4>
+              <h4 class="text-xs font-semibold theme-text mb-2">4. Top 10 Booking Clues Used by Model</h4>
               <img src="/artifacts/feature_importance.png" alt="Feature Importance"
                 onclick="openLightbox(this.src, 'Top 10 Most Important Predictive Features')"
                 class="zoomable-img chart-img w-full rounded border theme-border" />
+              <p class="mt-2 text-[11px] theme-subtext">Shows which booking clues (lead time, special requests, room
+                changes, price) guide the predictions most.</p>
             </div>
           </div>
         </div>
@@ -1385,8 +1392,8 @@
               </div>
             </div>
             <p class="mt-4 text-xs theme-muted leading-relaxed">
-              Degree-2 polynomial terms capture the exact <code
-                class="theme-subtle px-1 rounded">adr &times; total_nights</code> interaction, lifting R&sup2; from
+              Degree-2 terms capture room rate &times; nights (<code
+                class="theme-subtle px-1 rounded">adr &times; total_nights</code>), raising accuracy (R&sup2;) from
               0.8357 to 1.0000.
             </p>
           </div>
@@ -1648,10 +1655,11 @@
       <!-- TAB 5: RESEARCH GAP & METHODOLOGY (CLICKABLE NAVIGATION + AUDIT) -->
       <!-- ================================================================ -->
       <section id="tab-methodology" class="tab-panel gap-5">
+        <!-- Simple-English Research Gaps Solved -->
         <div class="theme-card border rounded-xl p-5 shadow-sm">
           <div class="mb-4">
-            <h2 class="text-base font-semibold theme-text">3 Core Research Gaps Solved</h2>
-            <p class="text-xs theme-muted">Click any gap card to jump directly to its live interactive view</p>
+            <h2 class="text-base font-semibold theme-text">3 Gaps Solved in Simple Words</h2>
+            <p class="text-xs theme-muted">Click any card to open that feature in the dashboard</p>
           </div>
 
           <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -1663,13 +1671,12 @@
                   1 Solved</span>
                 <span class="text-xs font-medium" style="color: var(--accent);">Open Simulator &rarr;</span>
               </div>
-              <h3 class="mt-3 text-sm font-semibold theme-text">Binary Prediction &rarr; Revenue-at-Risk Quantification
-              </h3>
+              <h3 class="mt-3 text-sm font-semibold theme-text">Show Dollars at Risk, Not Just Yes/No</h3>
               <p class="mt-2 text-xs theme-subtext leading-relaxed">
-                Standard studies optimize accuracy alone without measuring financial exposure. We engineer <code
-                  class="theme-card px-1 rounded border theme-border">expected_revenue</code> (quantifying
-                <strong>$11.48M</strong> at risk), compare Linear vs. Polynomial (degree=2, R&sup2; = 1.0000) revenue
-                models, and surface dollar exposure on every live prediction.
+                Many studies only guess 1 (cancel) or 0 (keep). We calculate <code
+                  class="theme-card px-1 rounded border theme-border">expected_revenue</code> (<strong
+                  class="theme-text">$11.48M</strong> total risk), test Linear vs. Polynomial revenue math (R&sup2; =
+                1.0000), and show the money value for every prediction.
               </p>
             </button>
 
@@ -1681,13 +1688,11 @@
                   2 Solved</span>
                 <span class="text-xs font-medium" style="color: var(--accent);">Open Patterns &rarr;</span>
               </div>
-              <h3 class="mt-3 text-sm font-semibold theme-text">Static EDA &rarr; Unsupervised Personas &amp; Apriori
-                Rules</h3>
+              <h3 class="mt-3 text-sm font-semibold theme-text">Find Guest Groups &amp; Risk Rules</h3>
               <p class="mt-2 text-xs theme-subtext leading-relaxed">
-                Instead of single-variable histograms, Phase 2 integrates <code
-                  class="theme-card px-1 rounded border theme-border">k-means++</code> (6 behavioral personas up to
-                39.8% risk), Hierarchical linkage comparison, PCA dimensionality reduction (10 PCs = 91.80% variance),
-                and Apriori association rules (up to 1.98x lift).
+                Simple charts only look at one column at a time. We use K-Means to find <strong>6 guest groups</strong>
+                (up to 39.81% cancel risk), Hierarchical tree grouping, PCA (10 components keep 91.80% info), and
+                Apriori rules (up to 1.98x higher cancel risk).
               </p>
             </button>
 
@@ -1699,24 +1704,110 @@
                   3 Solved</span>
                 <span class="text-xs font-medium" style="color: var(--accent);">Open Evaluation &rarr;</span>
               </div>
-              <h3 class="mt-3 text-sm font-semibold theme-text">Black-Box Notebook &rarr; Actionable Management System
-              </h3>
+              <h3 class="mt-3 text-sm font-semibold theme-text">No Data Leakage &amp; Live Hotel Tool</h3>
               <p class="mt-2 text-xs theme-subtext leading-relaxed">
-                We eliminate target leakage (<code
+                We drop future-leak columns (<code
                   class="theme-card px-1 rounded border theme-border">reservation_status</code>, <code
-                  class="theme-card px-1 rounded border theme-border">reservation_status_date</code>), benchmark 5
-                categorization algorithms, and deploy the winning <strong>Stacking Ensemble</strong> into a live Flask
-                decision dashboard with risk-tiered interventions.
+                  class="theme-card px-1 rounded border theme-border">reservation_status_date</code>), test 5 ML models,
+                and turn the best model (<strong>Stacking Ensemble</strong>) into a live tool with simple staff actions.
               </p>
             </button>
           </div>
         </div>
 
+        <!-- Step-by-Step Guide: How Cleaning, Preprocessing & ML Work (Simple English) -->
+        <div class="theme-card border rounded-xl p-5 shadow-sm space-y-4">
+          <div>
+            <h2 class="text-base font-semibold theme-text">How We Clean Data, Preprocess Features &amp; Train ML (Simple
+              English)</h2>
+            <p class="text-xs theme-muted">Easy-to-explain breakdown for presentations and viva questions</p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="theme-subtle border rounded-xl p-4 space-y-2">
+              <h3 class="text-sm font-semibold theme-text">1. Handling Missing Values &amp; Bad Rows</h3>
+              <ul class="text-xs theme-subtext space-y-1.5 list-disc pl-4 leading-relaxed">
+                <li><strong class="theme-text">Fill Missing Values Logically:</strong> Missing <code
+                    class="theme-card px-1 rounded">children</code>, <code class="theme-card px-1 rounded">agent</code>,
+                  and <code class="theme-card px-1 rounded">company</code> are filled with <code
+                    class="theme-card px-1 rounded">0</code>; missing <code
+                    class="theme-card px-1 rounded">country</code> is filled with <code
+                    class="theme-card px-1 rounded">'Unknown'</code>.</li>
+                <li><strong class="theme-text">Remove Impossible Bookings:</strong> Dropped <strong>180</strong> rows
+                  with 0 total guests, <strong>2</strong> corrupted room rates (<code
+                    class="theme-card px-1 rounded">adr &lt; 0</code> or <code
+                    class="theme-card px-1 rounded">&gt; $5,000</code>), and <strong>31,980</strong> exact duplicate rows
+                  (119,390 &rarr; 87,228 clean rows).</li>
+                <li><strong class="theme-text">Clean Column Names:</strong> Renamed arrival columns to <code
+                    class="theme-card px-1 rounded">arrival_year</code>, <code
+                    class="theme-card px-1 rounded">arrival_month</code>, <code
+                    class="theme-card px-1 rounded">arrival_week</code>, and <code
+                    class="theme-card px-1 rounded">arrival_date</code> without changing their values.</li>
+              </ul>
+            </div>
+
+            <div class="theme-subtle border rounded-xl p-4 space-y-2">
+              <h3 class="text-sm font-semibold theme-text">2. Feature Engineering &amp; Leakage Defense</h3>
+              <ul class="text-xs theme-subtext space-y-1.5 list-disc pl-4 leading-relaxed">
+                <li><strong class="theme-text">Drop Cheat Columns:</strong> Removed <code
+                    class="theme-card px-1 rounded">reservation_status</code> &amp; <code
+                    class="theme-card px-1 rounded">reservation_status_date</code> because they already tell whether the
+                  guest canceled later.</li>
+                <li><strong class="theme-text">Create 6 Helpful Features:</strong> <code
+                    class="theme-card px-1 rounded">total_guests</code>, <code
+                    class="theme-card px-1 rounded">total_nights</code>, <code
+                    class="theme-card px-1 rounded">room_changed</code> (0/1), <code
+                    class="theme-card px-1 rounded">prev_cancel_ratio</code>, <code
+                    class="theme-card px-1 rounded">expected_revenue</code> (<code
+                    class="theme-card px-1 rounded">adr &times; total_nights</code>), and <code
+                    class="theme-card px-1 rounded">lead_time_group</code>.</li>
+                <li><strong class="theme-text">Exact Non-Overlapping Day Groups:</strong> Fixed <code
+                    class="theme-card px-1 rounded">pd.cut(..., right=False)</code> into <code
+                    class="theme-card px-1 rounded">0-6</code>, <code class="theme-card px-1 rounded">7-29</code>,
+                  <code class="theme-card px-1 rounded">30-89</code>, <code
+                    class="theme-card px-1 rounded">90-179</code>, and <code
+                    class="theme-card px-1 rounded">180+ days</code> so day 180 is never counted twice.</li>
+              </ul>
+            </div>
+
+            <div class="theme-subtle border rounded-xl p-4 space-y-2">
+              <h3 class="text-sm font-semibold theme-text">3. Preprocessing Pipeline (<code
+                  class="text-xs">ColumnTransformer</code>)</h3>
+              <ul class="text-xs theme-subtext space-y-1.5 list-disc pl-4 leading-relaxed">
+                <li><strong class="theme-text">80/20 Fair Split:</strong> Kept <strong>69,782</strong> bookings for
+                  training and <strong>17,446</strong> unseen bookings for testing with the same 27.52% cancel ratio.
+                </li>
+                <li><strong class="theme-text">Scaling Numbers:</strong> <code
+                    class="theme-card px-1 rounded">StandardScaler</code> puts numbers like lead time (0–700) and past
+                  cancellations (0–20) on the same scale.</li>
+                <li><strong class="theme-text">Encoding Text Categories:</strong> <code
+                    class="theme-card px-1 rounded">OneHotEncoder</code> converts text like Deposit Type and Market
+                  Segment into 0/1 switches—fitted only on training rows so test rows stay unseen.</li>
+              </ul>
+            </div>
+
+            <div class="theme-subtle border rounded-xl p-4 space-y-2">
+              <h3 class="text-sm font-semibold theme-text">4. How Our 5 Categorization ML Models Work</h3>
+              <ul class="text-xs theme-subtext space-y-1.5 list-disc pl-4 leading-relaxed">
+                <li><strong class="theme-text">Logistic Regression (78.80%):</strong> Adds weighted scores for each clue
+                  to give a baseline chance.</li>
+                <li><strong class="theme-text">Decision Tree (80.08%):</strong> Splits bookings step-by-step using
+                  simple yes/no rules.</li>
+                <li><strong class="theme-text">Random Forest (80.82%):</strong> Trains 100 different trees and takes the
+                  majority vote.</li>
+                <li><strong class="theme-text">HistGradientBoosting (80.64%):</strong> Builds trees one after another so
+                  each new tree fixes earlier errors.</li>
+                <li><strong class="theme-text">Stacking Ensemble (80.91% Best):</strong> Combines Random Forest +
+                  HistGradientBoosting using Logistic Regression as a final judge.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
         <div class="theme-card border rounded-xl p-5 shadow-sm">
           <div class="mb-4">
-            <h2 class="text-base font-semibold theme-text">End-to-End Data Science &amp; Machine Learning Architecture
-            </h2>
-            <p class="text-xs theme-muted">Click any pipeline row to navigate to that section of the dashboard</p>
+            <h2 class="text-base font-semibold theme-text">End-to-End Pipeline Summary</h2>
+            <p class="text-xs theme-muted">Click any stage row to open that tab</p>
           </div>
 
           <div class="overflow-x-auto">
@@ -1724,53 +1815,54 @@
               <thead class="theme-subtle text-xs uppercase theme-muted">
                 <tr>
                   <th class="px-4 py-3 text-left font-semibold">Pipeline Stage</th>
-                  <th class="px-4 py-3 text-left font-semibold">Data Science &amp; ML Techniques Applied</th>
-                  <th class="px-4 py-3 text-left font-semibold">Engineering Best Practice</th>
-                  <th class="px-4 py-3 text-left font-semibold">Verified Outcome</th>
+                  <th class="px-4 py-3 text-left font-semibold">What We Used</th>
+                  <th class="px-4 py-3 text-left font-semibold">Why It Matters</th>
+                  <th class="px-4 py-3 text-left font-semibold">Verified Result</th>
                 </tr>
               </thead>
               <tbody class="divide-y theme-border text-xs sm:text-sm">
                 <tr onclick="activateTab('overview')" class="cursor-pointer hover:opacity-80">
-                  <td class="px-4 py-3 font-semibold theme-text">Data Engineering &amp; Leakage Defense</td>
-                  <td class="px-4 py-3 theme-subtext">Domain imputation, outlier filtering (<code
-                      class="theme-subtle px-1 rounded">adr &lt; 0</code> or <code
-                      class="theme-subtle px-1 rounded">&gt; 5000</code>), deduplication, feature engineering</td>
-                  <td class="px-4 py-3 theme-subtext">Dropped post-outcome leakage fields (<code
+                  <td class="px-4 py-3 font-semibold theme-text">Data Cleaning &amp; Feature Engineering</td>
+                  <td class="px-4 py-3 theme-subtext">Fill missing values, drop bad ADR (<code
+                      class="theme-subtle px-1 rounded">&lt; 0</code> or <code
+                      class="theme-subtle px-1 rounded">&gt; 5000</code>), drop duplicates, build 6 clues</td>
+                  <td class="px-4 py-3 theme-subtext">Dropped leak columns (<code
                       class="theme-subtle px-1 rounded">reservation_status</code>, <code
-                      class="theme-subtle px-1 rounded">reservation_status_date</code>)</td>
+                      class="theme-subtle px-1 rounded">reservation_status_date</code>) &amp; fixed non-overlapping bins
+                  </td>
                   <td class="px-4 py-3 theme-text">119,390 &rarr; 87,228 clean rows; 6 engineered features</td>
                 </tr>
                 <tr onclick="activateTab('patterns')" class="cursor-pointer hover:opacity-80">
-                  <td class="px-4 py-3 font-semibold theme-text">Unsupervised Segmentation &amp; PCA</td>
+                  <td class="px-4 py-3 font-semibold theme-text">Guest Clustering &amp; PCA</td>
                   <td class="px-4 py-3 theme-subtext"><code class="theme-subtle px-1 rounded">k-means++</code>
-                    clustering, Hierarchical linkage comparison (Ward, Complete, Average), PCA</td>
-                  <td class="px-4 py-3 theme-subtext">Standardized behavioral features validated via Elbow, Silhouette,
-                    and Cophenetic correlation</td>
-                  <td class="px-4 py-3 theme-text">6 guest personas (K=6, Silhouette 0.2546); 10 PCs = 91.80% var</td>
+                    clustering, Hierarchical tree check (Ward, Complete, Average), PCA</td>
+                  <td class="px-4 py-3 theme-subtext">Scaled guest numbers first and checked cluster quality with Elbow
+                    &amp; Silhouette scores</td>
+                  <td class="px-4 py-3 theme-text">6 guest groups (K=6, Silhouette 0.2546); 10 PCs keep 91.80% info
+                  </td>
                 </tr>
                 <tr onclick="activateTab('patterns')" class="cursor-pointer hover:opacity-80">
-                  <td class="px-4 py-3 font-semibold theme-text">Association Rule Mining</td>
-                  <td class="px-4 py-3 theme-subtext">One-hot transaction encoding, Apriori itemsets (<code
+                  <td class="px-4 py-3 font-semibold theme-text">Apriori Risk Rules</td>
+                  <td class="px-4 py-3 theme-subtext">One-hot item tables, Apriori rules (<code
                       class="theme-subtle px-1 rounded">min_support=0.02</code>), Lift ranking</td>
-                  <td class="px-4 py-3 theme-subtext">Isolated high-lift multi-factor cancellation rules beyond
-                    single-variable correlations</td>
-                  <td class="px-4 py-3 theme-text">89 actionable rules; top rule 54.40% confidence &amp; 1.98x lift</td>
+                  <td class="px-4 py-3 theme-subtext">Finds risky combinations (like Online TA + 180+ days + No Room
+                    Change)</td>
+                  <td class="px-4 py-3 theme-text">Top rules show up to 54.40% cancel rate &amp; 1.98x lift</td>
                 </tr>
                 <tr onclick="activateTab('evaluation')" class="cursor-pointer hover:opacity-80">
-                  <td class="px-4 py-3 font-semibold theme-text">5-Model Categorization &amp; Stacking</td>
+                  <td class="px-4 py-3 font-semibold theme-text">5-Model Classification &amp; Stacking</td>
                   <td class="px-4 py-3 theme-subtext">Logistic Regression, Decision Tree, Random Forest,
                     HistGradientBoosting, Stacking Ensemble</td>
-                  <td class="px-4 py-3 theme-subtext">80/20 stratified split + unified <code
-                      class="theme-subtle px-1 rounded">ColumnTransformer</code> fitted strictly on train folds</td>
+                  <td class="px-4 py-3 theme-subtext">Same 80/20 split &amp; unified <code
+                      class="theme-subtle px-1 rounded">ColumnTransformer</code> fitted only on training rows</td>
                   <td class="px-4 py-3 theme-text">Stacking Ensemble wins with 80.91% Accuracy &amp; 0.8409 ROC-AUC</td>
                 </tr>
                 <tr onclick="activateTab('predictor')" class="cursor-pointer hover:opacity-80">
-                  <td class="px-4 py-3 font-semibold theme-text">Revenue Modeling &amp; Live Deployment</td>
-                  <td class="px-4 py-3 theme-subtext">Linear vs. Polynomial (degree=2) regression on <code
-                      class="theme-subtle px-1 rounded">expected_revenue</code> + Flask REST API</td>
-                  <td class="px-4 py-3 theme-subtext">Serialized preprocessing + model pipeline via <code
-                      class="theme-subtle px-1 rounded">joblib</code> for real-time inference</td>
-                  <td class="px-4 py-3 theme-text">Polynomial R&sup2; = 1.0000; live risk-tiered scoring at <code
+                  <td class="px-4 py-3 font-semibold theme-text">Revenue Prediction &amp; Live App</td>
+                  <td class="px-4 py-3 theme-subtext">Linear vs. Polynomial (degree=2) regression + saved Flask API</td>
+                  <td class="px-4 py-3 theme-subtext">Saved the full preprocessing + model file with <code
+                      class="theme-subtle px-1 rounded">joblib</code> for instant prediction</td>
+                  <td class="px-4 py-3 theme-text">Polynomial R&sup2; = 1.0000; live scoring at <code
                       class="theme-subtle px-1 rounded">/predict</code></td>
                 </tr>
               </tbody>
@@ -1779,16 +1871,22 @@
 
           <div class="mt-5 grid grid-cols-1 md:grid-cols-2 gap-4">
             <div class="theme-subtle border rounded-lg p-3.5">
-              <h4 class="text-xs font-semibold theme-text mb-2">Phase 1 Audit: Missing Values Removed</h4>
+              <h4 class="text-xs font-semibold theme-text mb-2">1. Raw Missing Values Found &amp; Fixed</h4>
               <img src="/artifacts/missing_values_audit.png" alt="Missing Values Audit"
                 onclick="openLightbox(this.src, 'Raw Dataset Missing Values Audit')"
                 class="zoomable-img chart-img w-full rounded border theme-border" />
+              <p class="mt-2 text-[11px] theme-subtext">Shows missing counts before cleaning: company (112,593), agent
+                (16,340), country (488), and children (4).</p>
             </div>
             <div class="theme-subtle border rounded-lg p-3.5">
-              <h4 class="text-xs font-semibold theme-text mb-2">Phase 1 Audit: Lead-Time Risk Curve</h4>
-              <img src="/artifacts/lead_time_risk_curve.png" alt="Lead Time Risk Curve"
-                onclick="openLightbox(this.src, 'Cancellation Rate (%) Across Booking Lead Time Groups')"
+              <h4 class="text-xs font-semibold theme-text mb-2">2. Room Assignment Change vs. Cancellation Rate (%)</h4>
+              <img src="/artifacts/room_changed_risk.png" alt="Room Changed Cancellation Rate"
+                onclick="openLightbox(this.src, 'Room Assignment Change vs. Cancellation Rate (%)')"
                 class="zoomable-img chart-img w-full rounded border theme-border" />
+              <p class="mt-2 text-[11px] theme-subtext">Unique chart replacing the repeated lead-time graph: when a
+                guest gets a different/upgraded room (<code class="theme-card px-1 rounded">room_changed = 1</code>),
+                cancellations drop from <strong class="theme-text">31.51%</strong> to <strong
+                  class="theme-text">4.74%</strong>.</p>
             </div>
           </div>
         </div>
@@ -2018,7 +2116,7 @@
           overviewRendered = true;
         } else {
           ['chart-lead-time', 'chart-segment-channel', 'chart-monthly-seasonality',
-            'chart-special-requests', 'chart-hotel-room', 'chart-country-risk'].forEach((id) => {
+            'chart-special-requests', 'chart-customer-type', 'chart-country-risk'].forEach((id) => {
               const el = document.getElementById(id);
               if (el) Plotly.Plots.resize(el);
             });
@@ -2055,14 +2153,16 @@
     // ----------------------------------------------------------------
     function renderOverviewCharts() {
       const t = getThemeStyle();
-      const leadLabels = ['0-7 days', '8-30 days', '31-90 days', '91-180 days', '180+ days'];
-      const leadMidpoints = { '0-7 days': 4, '8-30 days': 18, '31-90 days': 60, '91-180 days': 135, '180+ days': 240 };
+      // Exact non-overlapping lead-time buckets created with pd.cut(..., right=False)
+      const leadLabels = ['0-6 days', '7-29 days', '30-89 days', '90-179 days', '180+ days'];
+      const leadMidpoints = { '0-6 days': 3, '7-29 days': 18, '30-89 days': 60, '90-179 days': 135, '180+ days': 240 };
       const leadSummary = phase1Data.lead_time_group_summary;
 
       const cancelRates = leadLabels.map((lbl) => leadSummary[lbl].cancellation_rate_pct);
       const revRiskM = leadLabels.map((lbl) => +(leadSummary[lbl].expected_revenue_at_risk / 1000000).toFixed(2));
       const bookingsText = leadLabels.map((lbl) => leadSummary[lbl].bookings.toLocaleString() + ' bookings');
 
+      // Chart 1: Lead-Time Risk Curve (Revenue at Risk bars + Cancellation Rate line)
       Plotly.newPlot('chart-lead-time', [
         {
           x: leadLabels,
@@ -2075,7 +2175,7 @@
           textfont: { color: t.textPrimary },
           yaxis: 'y2',
           customdata: bookingsText,
-          hovertemplate: '<b>%{x}</b><br>Revenue at Risk: $%{y:.2f}M<br>%{customdata}<br><i>Click to simulate</i><extra></extra>'
+          hovertemplate: '<b>%{x}</b><br>Revenue at Risk: $%{y:.2f}M<br>%{customdata}<br><i>Click to test in Predictor</i><extra></extra>'
         },
         {
           x: leadLabels,
@@ -2085,14 +2185,14 @@
           name: 'Cancellation Rate (%)',
           line: { color: t.accent, width: 3 },
           marker: { size: 9, color: t.accent },
-          hovertemplate: '<b>%{x}</b><br>Cancellation Rate: %{y:.2f}%<br><i>Click to simulate</i><extra></extra>'
+          hovertemplate: '<b>%{x}</b><br>Cancellation Rate: %{y:.2f}%<br><i>Click to test in Predictor</i><extra></extra>'
         }
       ], {
         margin: { t: 36, r: 72, b: 96, l: 72 },
         paper_bgcolor: t.bgCard,
         plot_bgcolor: t.bgCard,
         xaxis: {
-          title: { text: 'Lead Time Group', standoff: 14 },
+          title: { text: 'Lead Time Group (Non-Overlapping Days)', standoff: 14 },
           tickangle: -45,
           ticks: 'outside',
           ticklen: 6,
@@ -2308,44 +2408,38 @@
         }
       });
 
-      // Chart 5: Hotel Type x Room Assignment Impact
-      const hrRows = overviewExtraData.hotel_room_impact;
-      const hotels = ['City Hotel', 'Resort Hotel'];
-      const sameRoomRates = hotels.map((h) => hrRows.find((r) => r.hotel === h && r.room_changed === 0).cancellation_rate_pct);
-      const changedRoomRates = hotels.map((h) => hrRows.find((r) => r.hotel === h && r.room_changed === 1).cancellation_rate_pct);
+      // Chart 5: Customer Type Risk & Revenue Exposure (replaces room_changed to prevent overlap with Tab 5)
+      const custRows = overviewExtraData.customer_type_risk;
+      const custLabels = custRows.map((r) => r.customer_type);
+      const custRates = custRows.map((r) => r.cancellation_rate_pct);
+      const custColors = custRates.map((r) => (r >= 25 ? '#f43f5e' : (r >= 15 ? '#f59e0b' : '#10b981')));
+      const custCustom = custRows.map((r) =>
+        'Bookings: ' + r.bookings.toLocaleString() +
+        '<br>Avg ADR: $' + r.avg_adr.toFixed(2) +
+        '<br>Revenue at Risk: $' + r.revenue_at_risk_m.toFixed(2) + 'M<br><i>Click bar to fill Predictor</i>'
+      );
 
-      Plotly.newPlot('chart-hotel-room', [
+      Plotly.newPlot('chart-customer-type', [
         {
-          x: hotels,
-          y: sameRoomRates,
+          x: custLabels,
+          y: custRates,
           type: 'bar',
-          name: 'Same Room Assigned (0)',
-          marker: { color: '#f43f5e' },
-          text: sameRoomRates.map((v) => v.toFixed(2) + '%'),
+          name: 'Cancellation Rate (%)',
+          marker: { color: custColors },
+          text: custRows.map((r) => r.cancellation_rate_pct.toFixed(1) + '% ($' + r.revenue_at_risk_m.toFixed(2) + 'M)'),
           textposition: 'outside',
           cliponaxis: false,
           textfont: { color: t.textSecondary },
-          hovertemplate: '<b>%{x} • Same Room</b><br>Cancel Rate: %{y:.2f}%<br><i>Click to simulate</i><extra></extra>'
-        },
-        {
-          x: hotels,
-          y: changedRoomRates,
-          type: 'bar',
-          name: 'Room Upgraded / Changed (1)',
-          marker: { color: '#10b981' },
-          text: changedRoomRates.map((v) => v.toFixed(2) + '%'),
-          textposition: 'outside',
-          cliponaxis: false,
-          textfont: { color: t.textSecondary },
-          hovertemplate: '<b>%{x} • Room Changed</b><br>Cancel Rate: %{y:.2f}%<br><i>Click to simulate</i><extra></extra>'
+          customdata: custCustom,
+          hovertemplate: '<b>%{x}</b><br>Cancel Rate: %{y:.2f}%<br>%{customdata}<extra></extra>'
         }
       ], {
-        barmode: 'group',
-        margin: { t: 36, r: 24, b: 82, l: 68 },
+        margin: { t: 36, r: 24, b: 92, l: 68 },
         paper_bgcolor: t.bgCard,
         plot_bgcolor: t.bgCard,
         xaxis: {
-          title: { text: 'Hotel Property Type', standoff: 14 },
+          title: { text: 'Customer Booking Type', standoff: 14 },
+          tickangle: -45,
           ticks: 'outside',
           ticklen: 6,
           tickcolor: 'rgba(0,0,0,0)',
@@ -2353,19 +2447,21 @@
         },
         yaxis: {
           title: { text: 'Cancellation Rate (%)', standoff: 12 },
-          range: [0, 41],
+          range: [0, 38],
           gridcolor: t.plotGrid,
           automargin: true
         },
-        legend: { orientation: 'h', y: 1.13, x: 0 },
         font: { family: 'Inter, sans-serif', size: 11.5, color: t.textSecondary }
       }, plotlyConfig);
 
-      document.getElementById('chart-hotel-room').on('plotly_click', (ev) => {
-        const pt = ev.points[0];
-        const rcVal = pt.data.name.includes('Changed') ? '1' : '0';
-        applyPreset({ hotel: pt.x, room_changed: rcVal });
-        activateTab('predictor');
+      // Fill Customer Type when a user clicks a bar
+      document.getElementById('chart-customer-type').on('plotly_click', (ev) => {
+        const idx = ev.points[0].pointIndex;
+        const row = custRows[idx];
+        if (row) {
+          applyPreset({ customer_type: row.customer_type, adr: Math.round(row.avg_adr) });
+          activateTab('predictor');
+        }
       });
 
       // Chart 6: Top 8 Source Countries by Revenue Risk & Cancellation Rate
@@ -2486,11 +2582,12 @@
       }).join('');
     }
 
+    // Fill Live Predictor inputs from a clicked Apriori risk rule
     function simulateRule(antecedents) {
       const preset = { room_changed: '0', deposit_type: 'No Deposit' };
       antecedents.forEach((token) => {
         if (token.startsWith('LeadTime_180+')) preset.lead_time = 240;
-        else if (token.startsWith('LeadTime_91-180')) preset.lead_time = 135;
+        else if (token.startsWith('LeadTime_90-179')) preset.lead_time = 135;
         if (token.startsWith('Segment_')) preset.market_segment = token.replace('Segment_', '');
         if (token.startsWith('Channel_')) preset.distribution_channel = token.replace('Channel_', '');
         if (token.startsWith('Deposit_')) preset.deposit_type = token.replace('Deposit_', '');
@@ -2536,12 +2633,12 @@
       const reasonEl = document.getElementById('inspected-model-reason');
       if (isBest) {
         badge.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-500/15 text-emerald-500';
-        badge.textContent = 'Selected Winner';
+        badge.textContent = 'Selected Model';
         reasonEl.textContent = phase3Data.best_model.selection_reason;
       } else {
         badge.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-slate-500/15 theme-subtext';
-        badge.textContent = 'Rejected Candidate';
-        reasonEl.textContent = rej ? rej.rejection_reason : 'Outperformed by the selected winner.';
+        badge.textContent = 'Other Tested Model';
+        reasonEl.textContent = rej ? rej.rejection_reason : 'Scored slightly lower than the selected model.';
       }
 
       triggerFlipAnimation(document.getElementById('model-inspector-card'), 'panel');
