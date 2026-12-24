@@ -151,42 +151,34 @@
       "revenue_at_risk_m": 0.02
     }
   ],
-  "hotel_room_impact": [
+  "customer_type_risk": [
     {
-      "hotel": "City Hotel",
-      "room_changed": 0,
-      "room_status": "Same Room Assigned",
-      "bookings": 47293,
-      "cancellation_rate_pct": 33.24,
-      "avg_adr": 112.43,
-      "revenue_at_risk_m": 6.53
+      "customer_type": "Transient",
+      "bookings": 71861,
+      "cancellation_rate_pct": 30.14,
+      "avg_adr": 110.23,
+      "revenue_at_risk_m": 10.72
     },
     {
-      "hotel": "City Hotel",
-      "room_changed": 1,
-      "room_status": "Room Upgraded / Changed",
-      "bookings": 5980,
-      "cancellation_rate_pct": 5.25,
-      "avg_adr": 101.25,
-      "revenue_at_risk_m": 0.08
+      "customer_type": "Transient-Party",
+      "bookings": 11691,
+      "cancellation_rate_pct": 15.25,
+      "avg_adr": 87.93,
+      "revenue_at_risk_m": 0.5
     },
     {
-      "hotel": "Resort Hotel",
-      "room_changed": 0,
-      "room_status": "Same Room Assigned",
-      "bookings": 26946,
-      "cancellation_rate_pct": 28.47,
-      "avg_adr": 106.43,
-      "revenue_at_risk_m": 4.8
+      "customer_type": "Contract",
+      "bookings": 3135,
+      "cancellation_rate_pct": 16.33,
+      "avg_adr": 92.87,
+      "revenue_at_risk_m": 0.24
     },
     {
-      "hotel": "Resort Hotel",
-      "room_changed": 1,
-      "room_status": "Room Upgraded / Changed",
-      "bookings": 7009,
-      "cancellation_rate_pct": 4.31,
-      "avg_adr": 70.75,
-      "revenue_at_risk_m": 0.07
+      "customer_type": "Group",
+      "bookings": 541,
+      "cancellation_rate_pct": 9.8,
+      "avg_adr": 84.82,
+      "revenue_at_risk_m": 0.02
     }
   ],
   "top_countries_risk": [
