@@ -16,6 +16,12 @@
     "reservation_status",
     "reservation_status_date"
   ],
+  "renamed_columns": {
+    "arrival_date_year": "arrival_year",
+    "arrival_date_month": "arrival_month",
+    "arrival_date_week_number": "arrival_week",
+    "arrival_date_day_of_month": "arrival_date"
+  },
   "engineered_features_added": [
     "total_guests",
     "total_nights",
@@ -29,40 +35,41 @@
   "not_canceled_booking_count": 63220,
   "total_expected_revenue_at_risk": 11478642.98,
   "lead_time_group_summary": {
-    "0-7 days": {
-      "bookings": 18203,
-      "cancellations": 1532,
-      "cancellation_rate_pct": 8.42,
-      "expected_revenue_at_risk": 385212.81
+    "0-6 days": {
+      "bookings": 17014,
+      "cancellations": 1380,
+      "cancellation_rate_pct": 8.11,
+      "expected_revenue_at_risk": 331040.04
     },
-    "8-30 days": {
-      "bookings": 16326,
-      "cancellations": 4145,
-      "cancellation_rate_pct": 25.39,
-      "expected_revenue_at_risk": 1767350.55
+    "7-29 days": {
+      "bookings": 16981,
+      "cancellations": 4130,
+      "cancellation_rate_pct": 24.32,
+      "expected_revenue_at_risk": 1758080.1
     },
-    "31-90 days": {
-      "bookings": 22719,
-      "cancellations": 7279,
-      "cancellation_rate_pct": 32.04,
-      "expected_revenue_at_risk": 3305095.17
+    "30-89 days": {
+      "bookings": 22986,
+      "cancellations": 7377,
+      "cancellation_rate_pct": 32.09,
+      "expected_revenue_at_risk": 3324963.06
     },
-    "91-180 days": {
-      "bookings": 18224,
-      "cancellations": 6380,
-      "cancellation_rate_pct": 35.01,
-      "expected_revenue_at_risk": 3462951.05
+    "90-179 days": {
+      "bookings": 18315,
+      "cancellations": 6388,
+      "cancellation_rate_pct": 34.88,
+      "expected_revenue_at_risk": 3473716.27
     },
     "180+ days": {
-      "bookings": 11756,
-      "cancellations": 4672,
-      "cancellation_rate_pct": 39.74,
-      "expected_revenue_at_risk": 2558033.4
+      "bookings": 11932,
+      "cancellations": 4733,
+      "cancellation_rate_pct": 39.67,
+      "expected_revenue_at_risk": 2590843.51
     }
   },
   "artifacts_generated": [
     "artifacts/missing_values_audit.png",
     "artifacts/lead_time_risk_curve.png",
+    "artifacts/room_changed_risk.png",
     "artifacts/phase1_summary.json"
   ]
 }
